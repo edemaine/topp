@@ -16,6 +16,11 @@ Conway's conjecture is that the number edges cannot exceed $n$.
 * Partial and Related Results:
 The upper bound was lowered from $O(n^{3/2})$ to $2n-3$ in~\cite{lps-ctc-95},
 and further lowered to $(3/2)(n-1)$ in~\cite{cn-bgt-00}.
+Fulek and Pach~\cite{fp-taiub-19} improved the bound to $1.3984n$ for
+$n>3$. Simon's preprint~\cite{s-ctcub-26} gives $\lfloor 4(n-1)/3\rfloor$
+for $n\geq 4$. A subsequent computer-assisted preprint by
+Filkovic~\cite{f-ctcub-26} reports $\lfloor 5(n-1)/4\rfloor$ for
+$n\geq 5$ and verifies Conway's bound for graphs on up to $16$ vertices.
 The conjecture has long been known to be true for straight-line
 thrackles.
 The conjecture was extended in~\cite{cn-bgt-00}
