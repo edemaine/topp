@@ -12,8 +12,11 @@ Attributed to Mohar by J\'anos Pach (23 Nov. 2002).
 See also \cite{ck-lbsus-89} for some of the history.
 %Rosenstiehl and Tarjan \cite{rt-rplbo-86} asked whether polynomial-size
 %universal sets exist.
-* Status/Conjectures: Open.
-Between $\Theta(n)$ and $\Theta(n^2)$.
+* Status/Conjectures: Open. Let $u(n)$ be the minimum size. Scheucher, Schrezenmaier,
+and Steiner~\cite{sss-nupspg-20}, Theorem~1, give the lower bound
+$(1.293-o(1))n$. Gordon's preprint~\cite{g-alups-26}, Theorem~1.1,
+gives an upper bound of $n\exp(O(\sqrt{\log n}))$. It remains open
+whether $u(n)=O(n)$.
 * Motivation: <none>
 * Partial and Related Results:
 By definition, a universal set of points must have size at least~$n$.
@@ -27,10 +30,10 @@ $O(n) \times O(n)$ square grid \cite{fpp-hdpgg-90, s-epgg-90}.
 However, any universal set of points forming a grid
 must have size at least $n/3 \times n/3$ \cite{ck-lbsus-89}.
 
-Stephen Kobourov asks for the smallest value of $n$ for which a universal
-point set of size $n$ does not exist.
-He has checked by exhaustive search that there is a universal point set of size
-$n$ for all $n \leq 14$.
+The first $n$ for which every universal set needs more than $n$ points is
+$11$. Cardinal, Hoffmann, and Kusters~\cite{chk-oupspg-15}, Theorem~3,
+establish equality for $1\le n\le 10$. Scheucher, Schrezenmaier, and
+Steiner~\cite{sss-nupspg-20}, Corollary~3, give $u(11)=12$.
 
 It is now known that there is a universal set of $n$ points if
 one bend per edge is permitted~\cite{ellw-usnpo-10}.
