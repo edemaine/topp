@@ -10,7 +10,13 @@ the edges of the graph is at most $t$ times the Euclidean distance
 between them.
 See below for the definition of the Yao-Yao graph.
 * Origin: \cite{wl-dsbdw-02}(?)
-* Status/Conjectures: Open.
+* Status/Conjectures: The answer depends on the number of cones.
+With the standard common orientation of the cones, Li and
+Zhan~\cite{lz-eayys-16} prove that $YY_{2k}$ has bounded stretch for
+every fixed $k \ge 42$. Jin, Li, and Zhan~\cite{jlz-oyy-18} prove that
+for every fixed odd number of cones at least three, the stretch is
+unbounded over planar point sets. In particular, the conjecture that
+$YY_k$ is a spanner for every sufficiently large $k$ is false.
 * Partial and Related Results:
 The Yao graph $Y_k$~\cite{y-cmstk-82} is defined as follows. At each node $u$,
 any $k$ equally-separated rays originated at $u$ define $k$ cones. In
@@ -26,9 +32,6 @@ of nodes as follows.
 At each node $u$, all \emph{incoming} edges from each cone are discarded, 
 except for the shortest one $\overrightarrow{vu}$. 
 And now the result is treated as an undirected graph.
-Many properties of
-$YY_k$ have been established, but whether
-or not $YY_k$ is a $t$-spanner remains open.
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances: <none>
