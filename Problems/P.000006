@@ -19,8 +19,12 @@ $O((n/\epsilon^3) \log^6 n)$ time~\cite{va-aabnb-99}.
 A special case of considerable interest is bipartite matching,
 in which the points are red or blue and the matching connects
 points of different color.
-Here $O(n^{2+\epsilon})$ has been achieved~\cite{aes-vdsl3-99},
-and a $(1+\epsilon)$-approximation can be found in
+Kaplan et al.~\cite{kmrss-dpvd-20} give an exact algorithm with expected
+running time $O(n^2\lambda_6(\log n)\log^9 n)$, where $\lambda_6$ denotes
+the extremal function for order-six Davenport--Schinzel sequences.
+For integer coordinates in $\{1,\ldots,\Delta\}^2$, Sharathkumar~\cite{s-sqabm-13}
+gives an exact $O(n^{3/2+\delta}\log(n\Delta))$ algorithm for any fixed $\delta>0$.
+A $(1+\epsilon)$-approximation can be found in
 $O((n/\epsilon)^{1.5} \log^5 n)$ time~\cite{va-aabnb-99}.
 * Related Open Problems: <none>
 * Reward: <none>
