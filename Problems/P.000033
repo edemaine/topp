@@ -61,6 +61,14 @@ of $2^{O(n/\lg n)}\lg n$,
 which improves on the above bound $O(2^{2k\lg n})$
 whenever $n \le c k \lg k$ for some $c$.
 
+For a fixed list of positive radicands $a_1,\ldots,a_m$,
+\cite{ehs-ibssr-24} apply the subspace theorem to show that every nonzero
+$E=\sum_i x_i\sqrt{a_i}$ with integer coefficients satisfies
+$|E|\ge\gamma(m\max_i |x_i|)^{-2m}$.
+The positive constant $\gamma$ depends on the radicand list and is
+ineffective. Whether a number of bits polynomial in $k$ and $\lg n$
+suffices uniformly remains open.
+
 At the other extreme,
 Qian and Wang \cite{qw-nubdb-05} show an upper bound on $r(n,k)$
 of $O(n^{-2k+\frac{3}{2}})$.
