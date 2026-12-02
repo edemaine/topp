@@ -11,7 +11,11 @@ vertex ordering with a constant number of pairwise nested edges
 (called a rainbow).
 
 * Origin: Heath, Leighton, and Rosenberg~\cite{hlr-cqsm-92,hr-lgq-92}.
-* Status/Conjectures: Open.
+* Status/Conjectures: Solved. Dujmovi\'{c}, Joret, Micek, Morin, Ueckerdt,
+and Wood~\cite{djmmuw-pghbqn-20} proved that planar graphs have bounded
+queue-number (Theorem~1). Their construction gives an upper bound of
+49 queues (Lemma~18). In a 2026 preprint, Pupyrev~\cite{p-trqlpg-26}
+improved the upper bound to 33 queues (Theorem~1).
 * Partial and Related Results:
 \begin{enumerate}
 \item \cite{hlr-cqsm-92,hr-lgq-92}: Every tree has queue-number $\leq1$.
