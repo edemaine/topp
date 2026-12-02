@@ -9,10 +9,8 @@ Two triangulations are \emph{compatible} if they have the same
 combinatorial structure, i.e., if their face lattices are
 isomorphic.  For compatible triangulations $T_1$ and $T_2$
 of point sets $S_1$ and $S_2$, there is a bijection
-$\phi$ between the points such that $ijk$ 
-is a triangle of $T_1$ empty of points of $S_1$ iff
-$\phi(i) \phi(j) \phi(k)$
-is a triangle of $T_2$ empty of points of $S_2$.
+$\phi$ between the vertex sets that maps the triangular faces
+of $T_1$ bijectively onto those of $T_2$.
 * Origin: \cite{aak-ctps-01} and~\cite{aahk-tct-02}.
 * Status/Conjectures: Open.
 Conjectured in \cite{aahk-tct-02} to be true.
@@ -23,9 +21,13 @@ The answer to the question posed is sometimes {\sc no}
 for points not in general position.
 If the bijection between the points is given and fixed, then
 compatible triangulations do not always exist~\cite{s-jttm-87}.
-When the bijection is not given, the conjecture is
-proven only for point sets with at most three points interior
-to the hull~\cite{aahk-tct-02}.
+Aichholzer et al. proved the conjecture when the point sets have at
+most three interior points and verified it for sets of at most eight
+points~\cite{aahk-tct-02}.
+Theorem 7.2 of Bui's preprint~\cite{b-ecdt-25} gives another case:
+if one set has a generalized double-circle order type, then a compatible
+triangulation exists for every other set with the same total and hull
+sizes, even with a prescribed cyclic correspondence on the hulls.
 Compatible triangulations can always be achieved by the
 addition of at most a linear number of Steiner points.
 * Related Open Problems: <none>
