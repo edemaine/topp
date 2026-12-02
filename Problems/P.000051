@@ -7,7 +7,10 @@ coordinates such that the straight line segments representing
 the edges are pairwise non-crossing. The volume is of the
 bounding box.
 * Origin: Felsner, Liotta, and Wismath \cite{flw-sdrg-02}.
-* Status/Conjectures: Open.
+* Status/Conjectures: Solved by Dujmovi\'{c}, Joret, Micek, Morin, Ueckerdt,
+and Wood~\cite{djmmuw-pghbqn-20}, Theorem~57. They combine a bounded
+track-number for planar graphs with the construction of linear-volume
+three-dimensional grid drawings from bounded track-number.
 * Partial and Related Results:
 \begin{enumerate}
 \item \cite{flw-sdrg-02}: Every $n$-vertex outerplanar graph has a 3D
