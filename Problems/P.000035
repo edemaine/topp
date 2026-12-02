@@ -20,11 +20,14 @@ one obtain an approximation algorithm with better than $O(\log n)$
 performance ratio?
 
 * Origin: \cite{abfms-ftphwusr-01}
-* Status/Conjectures:
-\cite{abfms-ftphwusr-01} conjecture that the freeze-tag problem
-is NP-hard in the
-Euclidean (or $L_1$) plane.  (They show it to be NP-complete in
-star metrics.)
+* Status/Conjectures: Abel, Akitaya, and Yu~\cite{aay-ft2d-17} proved NP-hardness
+in the Euclidean plane. De Oliveira Silva and
+Pedrosa~\cite{sp-ft2d-26} report strong NP-hardness for every fixed
+rational $L_p$ metric in the plane, including $L_1$, and for $L_\infty$.
+The general-metric approximation question also has an affirmative
+answer: the degree-bounded diameter approximation of K\"onemann,
+Levin, and Sinha~\cite{kls-dbd-05} gives an
+$O(\sqrt{\log n})$-approximation for freeze-tag.
 * Motivation:
 What is the most efficient way to ``turn on'' a large swarm of
 robots or to distribute to them a secret or a token that 
