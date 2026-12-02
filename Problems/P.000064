@@ -39,6 +39,12 @@ are known to have grid-unfolding algorithms:
 orthotubes, orthostacks of orthogonally convex slabs,
 and orthogonal terrains.
 See~\cite{o-uop-08}.
+
+Damian and Meijer \cite{dm-eupoc-24} construct edge unfoldings for
+polycubes whose horizontal layers are orthogonally convex. Demaine et al.\
+\cite{ddeo-sphnez-20} exhibit polycubes that admit no edge zipper unfolding,
+where the cuts must form one path along the surface grid edges. Two of
+those examples admit ordinary edge unfoldings, as shown in their Section~5.
 * Related Open Problems: 
 Problem~\ref{Problem.9}: Edge-Unfolding Convex Polyhedra. \\
 Problem~\ref{Problem.42}: Vertex-Unfolding Polyhedra. \\
