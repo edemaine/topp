@@ -8,8 +8,8 @@ including [KaTeX](https://katex.org/) for powerful LaTeX math rendering.
 In particular, this repository builds
 [the official TOPP problem list](https://topp.openproblem.net/)
 via [Netlify](https://www.netlify.com/).
-To build locally, install texlive and run `python2 TOPP.py`
-to make an `html` directory.
+To build locally, install Python 3.10 or later, TeX Live, and Pandoc.
+Run `python3 TOPP.py` from the repository root to build the `html` directory.
 
 ## Submitting Updates
 
