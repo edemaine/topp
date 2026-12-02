@@ -12,7 +12,9 @@ the edges of the graph is at most $t$ times the Euclidean distance
 between them.
 The constant $t$ is the \emph{stretch factor} or \emph{dilation}.
 * Origin: Prosenjit Bose~\cite{do-op07-08}.
-* Status/Conjectures: Now closed: false.  [This entry awaiting updating.]
+* Status/Conjectures: False. Bose, Devroye, L\"offler, Snoeyink, and Verma
+~\cite{bdlsv-adts-11} construct point sets in convex position whose
+Delaunay stretch factor exceeds $1.5810$, hence exceeds $\pi/2$.
 * Partial and Related Results:
 Chew conjectured that the Delaunay triangulation
 is a $t$-spanner~\cite{c-tapga-89} for some constant~$t$.
@@ -29,7 +31,12 @@ $(\pi/2)$-spanner''~\cite[p.~470]{ns-gsn-07}.
 
 This history suggests the special case posed above.
 
-There is a new forthcoming result:~\cite{ckx-oddtp-09}.
+Cui, Kanj, and Xia~\cite{ckx-oddtp-09} gave an upper bound of $2.33$
+for convex position. Tan, Chen, and Jiang~\cite{tcj-rsfd-24} improved
+that upper bound to $1.77$. Mo, Cheng, and Ding's preprint
+~\cite{mcd-sfpdt-26}, Theorem~1.1, reports a general upper bound of
+$1.65$ that also applies in convex position.
+The sharp stretch factor for convex position remains open.
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances: \cite{do-op07-08}.
