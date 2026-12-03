@@ -25,6 +25,11 @@ investigation~\cite{g-urt-04}~\cite{g-Geo} at his
 in August 2003.
 * Partial and Related Results:
 See~\cite{o-cgc46-04} for further explanation.
+
+Aichholzer and Perz~\cite{ap-tcep-19} use a cyclic coloring of
+half-open parallel strips to settle a range of triangle shapes. In
+particular, three colors suffice if the second-longest side is at most
+twice the altitude to the longest side (Theorem~3.1 with $k=3$).
 * Related Open Problems: Problem~\ref{Problem.57}.
 * Reward: Ron Graham offers \$50 for a solution.
 * Appearances: \cite{o-cgc46-04}
