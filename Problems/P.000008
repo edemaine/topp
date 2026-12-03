@@ -3,7 +3,12 @@
 * Statement:
 Is linear programming strongly polynomial?
 * Origin: Nimrod Megiddo~\cite{m-ibeap-82}\cite{m-tgpal-83}.
-* Status/Conjectures: Open.
+* Status/Conjectures: A resolution has been reported.
+OpenAI~\cite{o-splp-26} reports a deterministic strongly polynomial
+algorithm for linear programs with arbitrary real coefficients.
+The accompanying Lean development proves feasibility and optimization
+for rational input, including polynomial bounds on the instruction count
+in the dimensions and on intermediate rational bit lengths in the input size.
 * Partial and Related Results:
 It is known to be weakly polynomial, that is, polynomial in
 the bit complexity of the input data~\cite{k-palp-80,k-nptal-84a}.
