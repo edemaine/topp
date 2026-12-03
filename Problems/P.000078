@@ -3,30 +3,31 @@
 * Problem: Rectangling a Rectangle
 
 * Statement: 
-Do there exist rectangles that may be partitioned into a finite number $n$ of rectangular pieces of equal area but with all perimeters different?
+Do there exist rectangles that can be partitioned into $n>1$
+rectangular pieces of equal area with pairwise distinct perimeters?
  
 * Origin: 
 Posed by R. Nandakumar, Feb. 2012:
-\url{http://nandacumar.blogspot.in/2012/02/packing-rectangles.html}. 
+\url{https://nandacumar.blogspot.com/2012/02/packing-rectangles.html}.
 The phrase ``rectangling a rectangle'' was introduced by Michael
 Brand at
 \url{http://brand.site.co.il/riddles/201203q.html}.
 
-* Status: 
-A partial solution for rectangular pieces with real edge lengths
-is known---a spiral layout of 7 rectangular pieces forming 
-a larger rectangle.  See Brand's web site.
-The question remains open for tiling rectangles with rational edge lengths. 
+* Status/Conjectures:
+Yes for real side lengths. Blanche Descartes~\cite{d-dsrr-71}
+gives a square tiled by seven noncongruent rectangles of equal area.
+Two rectangles of the same area and perimeter have the same unordered
+pair of side lengths. Michael Brand independently gives a seven-piece
+construction and shows how to obtain examples for every $n\ge 7$:
+\url{https://brand.site.co.il/riddles/201203a.html}.
+The rational-side-length version remains open. R. Nandakumar and
+N. Ramana Rao conjecture that no such rational partition exists.
 
-* Conjecture: If all edge lengths of the pieces are required to be
-rational, no such partition is possible
-(R. Nandakumar and N. Ramana Rao).
-
-* Further questions: 
-
-The question may be extended to higher dimensions $d$ in the obvious way.
-The posers believe there is no solution in $\mathbb{R}^d$
-for $d \ge 3$.
+* Partial and Related Results:
+For the higher-dimensional version using equal volumes and pairwise
+distinct boundary measures, take each piece times $[0,1]^{d-2}$.
+If the planar pieces have area $A$ and perimeters $p_i$, the products
+have volume $A$ and boundary measures $p_i+2(d-2)A$.
 
 * Reward: <none>
 * Appearances: <none>
