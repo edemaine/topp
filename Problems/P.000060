@@ -10,7 +10,12 @@ $1/n$-th of the sum of the vertex coordinates.
 Vertices may move only one at a time, but in any
 order and any number of times.
 * Origin: Steve Gray, 2003.
-* Status/Conjectures: Open.
+* Status/Conjectures: Solved for simple polygons in a preprint.
+Guan~\cite[Theorem~1 and Corollary~2]{g-eruVAC-26} shows that a simple
+polygon can be made regular by finitely many vertex-centroid moves,
+with simplicity and orientation preserved throughout.
+The moves can keep each moving vertex on the same side of the
+centroid of the other vertices.
 * Partial and Related Results:
 Let $v(t)$ and $m(t)$ be the positions of
 the moving vertex and centroid as a function of time $t$,
@@ -18,8 +23,10 @@ where $t$ runs from $0$ to $1$ during the vertex translation.
 Let $L$ be the line containing $v(0) m(0)$.
 As $v(t)$ moves on $L$, $m(t)$ remains on $L$.
 
-For $n=3$, a triangle can be made equilateral in two moves.
-Already for $n=4$ the situation is less clear.
+Guan also studies labeled configurations without a simplicity
+constraint. If a vertex at the centroid is immobile, collinear
+configurations stay collinear. All noncollinear configurations
+can be made regular~\cite[Corollary~2]{g-eruVAC-26}.
 
 One could set many other transformational goals besides
 achieving regularity:  scale the polygon by $s > 0$,
@@ -27,9 +34,9 @@ rotate the polygon, etc.
 The notion generalizes to arbitrary dimensions.
 
 A more difficult variant would be to use the area centroid
-rather than the vertex centroid, in which case $m(t)$ does
-not remain on $L$, so that a vertex move would have the flavor
-of pursuit of a moving target.
+rather than the vertex centroid, in which case $m(t)$ moves as the vertex moves.
+Guan's theorem also covers moves along the changing direction
+to the area centroid~\cite[Theorem~1]{g-eruVAC-26}.
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances:
