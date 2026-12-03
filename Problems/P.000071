@@ -33,9 +33,9 @@ This history suggests the special case posed above.
 
 Cui, Kanj, and Xia~\cite{ckx-oddtp-09} gave an upper bound of $2.33$
 for convex position. Tan, Chen, and Jiang~\cite{tcj-rsfd-24} improved
-that upper bound to $1.77$. Mo, Cheng, and Ding's preprint
-~\cite{mcd-sfpdt-26}, Theorem~1.1, reports a general upper bound of
-$1.65$ that also applies in convex position.
+that upper bound to $1.77$. Theorem~1 of the preprint by Mo, Cheng,
+and Ding~\cite{mcd-sfpdt-26} gives a general upper bound of $1.5949$
+that also applies in convex position.
 The sharp stretch factor for convex position remains open.
 * Related Open Problems: <none>
 * Reward: <none>
