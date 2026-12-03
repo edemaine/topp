@@ -21,7 +21,13 @@ Open.
 * Partial and Related Results:
 $f_2(n) = O(n^{4/3})~$~\cite{s-cnhep-97,cegsw-ccbac-90,sst-udep-84},
 and
+the square-lattice construction gives
 $f_2(n) = \Omega(n^{1+c/\log\log n})$~\cite{e-sdnp-46}.
+An OpenAI model found configurations with
+$f_2(n) = \Omega(n^{1+\delta})$ for an absolute $\delta>0$ along
+an unbounded sequence of sizes, disproving Erd\H{o}s's planar
+unit-distance conjecture. See Alon et al.~\cite{abglsstww-rduc-26}
+for a human-verified proof.
 $f_3(n) = O(n^{5/3})$ and
 $f_3(n) = \Omega(n^{4/3} \log \log n)$~\cite{e-sdnpe-60}.  
 For $g_2(n)$, the best result is that 
@@ -31,7 +37,8 @@ correct answer here is $n/\sqrt{\log n}$; this bound is achieved on the grid.
 * Related Open Problems: <none>
 * Reward: 
 Erd\H{o}s offered \$500 to settle whether 
-$f_2(n) < c n^{1+\epsilon}$ for some $c>0$ and for each $\epsilon>0$,
+$f_2(n) < c n^{1+\epsilon}$ for some $c>0$ and for each $\epsilon>0$
+(refuted as described above),
 and \$500 to settle whether
 $g_2(n) = [1+o(1)] cn/\sqrt{\log n}$.
 % T1G on http://www.math.niu.edu/~rusin/known-math/93_back/prizes.erd
