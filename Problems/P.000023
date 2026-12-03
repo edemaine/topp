@@ -6,14 +6,15 @@ are always sufficient
 to illuminate any polygon of $n$ vertices,
 with at most one floodlight placed at each vertex?
 An \emph{$\alpha$-floodlight} is a light of aperture $\alpha$.
-(We consider here ``inward-facing'' floodlights, whose
-defining halfspace lies inside the polygon, locally in the 
-neighborhood of the vertex.  Other models of the problem
-allow general orientations of floodlights or 
-restricted orientations (e.g., ``edge-aligned'').)
+An inward-facing $\pi$-floodlight at a reflex vertex has a viewing
+half-plane contained locally in the polygon. At a convex vertex, its
+half-plane can cover the entire interior angle. Edge-aligned floodlights
+also align their half-plane boundary with an incident edge at reflex
+vertices.
 * Origin: Jorge Urrutia, perhaps first published in~\cite{u-agip-00}.
-* Status/Conjectures: Open.  Now known that the fraction of
-$n$ that always suffices lies between $5/8$ and $2/3$.
+* Status/Conjectures: Open. The worst-case number of inward-facing
+$\pi$-floodlights is at least $9n/14-O(1)$ and at most
+$\lfloor 2n/3\rfloor-1$~\cite{st-avpg-05}.
 * Partial and Related Results:
 It was established in~\cite{eoux-ipvf-95} that
 for any $\alpha < \pi$, there is a polygon that cannot be
@@ -33,16 +34,17 @@ A lower bound of
 Santos,  that $\lfloor 3(n-1)/5\rfloor$ inward-facing floodlights 
 are necessary (or $\lfloor 2(n-2)/5\rfloor$ generally oriented floodlights),
 stood for several years, but
-just recently (Jan.~2002) Urrutia constructed examples,
-based on stitching together copies of Fig.~\ref{p5over8}, that show that
-$5(k+1)/(8k+9)$ (inward-facing) floodlights are necessary for each $k$,
-thus improving the lower bound factor from $0.6$ to $0.625$.
+just recently (Jan.~2002) Urrutia constructed examples by joining copies of Fig.~\ref{p5over8}.
+They require at least $5(k+1)$ inward-facing floodlights on $8k+9$
+vertices, raising the asymptotic lower-bound coefficient to $5/8$.
 Also, Speckmann and T{\'o}th~\cite{st-vpgsp-01}
 showed that $\lfloor n/2\rfloor$ vertex $\pi$-floodlights suffice
 for general orientations, while $\lfloor (2n-c)/3\rfloor$ suffice
 for inward-facing, edge-aligned orientations, 
 where $c$ is the number of convex vertices.
-In particular, this reduced the upper-bound fraction below $1$.
+In their journal paper~\cite{st-avpg-05}, Theorem~3 gives the
+edge-aligned upper bound, and Theorem~12 improves the inward-facing
+lower bound to $9n/14-O(1)$.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%Figure Begin
 \begin{figure}[htbp]
 \centering
