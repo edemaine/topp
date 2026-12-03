@@ -14,6 +14,12 @@ With the restriction that the cuts follow edges,
 any $P$ without a Hamiltonian path in its 1-skeleton
 has no zipper edge-unfolding, e.g., a rhombic dodecahedron.
 (Such polyhedra have been studied, e.g., in~\cite{b-spcp-61}.)
+
+Demaine, Demaine, and Uehara~\cite{ddu-zudp-13} give convex domes
+whose graphs have Hamiltonian paths but for which every cut along a
+Hamiltonian edge path yields an overlapping development (Theorem~2).
+They also show that every nested prismoid has a zipper edge unfolding
+(Theorem~4).
 * Related Open Problems: Problem~\ref{Problem.9}.
 * Reward: <none>
 * Appearances: <none>
