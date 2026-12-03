@@ -9,9 +9,15 @@ of $n$ surfaces in $\R^d$, $d \ge 5$?
 The lower bound of $\Omega(n^d)$ was nearly
 achieved up to $d=3$~\cite[p.~271]{as-dssga-00},
 but a gap remained for $d \ge 4$.
-A recent result~\cite{k-atubv-01}
-covers $d=4$ and achieves $O(n^{2d-4+\epsilon})$ for general $d$,
+Koltun~\cite{k-atubv-01}
+covers $d=4$ and obtains $O(n^{2d-4+\epsilon})$ for general $d$,
 leaving a gap for $d \ge 5$.
+
+Agarwal, Ezra, and Sharir~\cite[Theorem~2.6 and Section~3.2]{aes-ntbvd-26}
+give an output-sensitive bound for the full decomposition in three
+dimensions and a simpler proof of the near-quartic bound in four
+dimensions. If the three-dimensional arrangement has $\mu$ vertices,
+their bound is $O(n^2+\mu)$ up to subpolynomial factors.
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances:
