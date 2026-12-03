@@ -29,6 +29,11 @@ is polynomially solvable when restricted to \emph{thin} grid graphs,
 i.e., grid graphs that do not contain an induced $2 \times 2$ square.
 This problem asks about replacing the thin restriction with the
 solid restriction.
+
+\cite{frs-tspsgg-17} give a solid grid graph in which no minimum-component
+cycle cover is contained in a shortest tour (Theorem~2, Figure~2).
+They also show that if a solid grid graph has a cycle cover, some shortest
+tour contains a longest cycle (Theorem~3).
  
 * Related Open Problems: 
 Minimum-Turn Cycle Cover in Planar Grid Graphs
