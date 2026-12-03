@@ -26,8 +26,10 @@ topological and geometric meshes mentioned above.
 The faces are not necessarily planar, but this is not a
 crucial aspect in applications, such as fluid dynamics simulations.
 
-The question of whether a hexahedral mesh with planar faces
-exists remains open.
+Verhetsel~\cite[Section~6.2]{v-cthmg-24} constructs a geometric mesh
+with planar faces for Schneiders' pyramid, preserving its prescribed
+boundary quadrangulation.
+Existence with planar hexahedral faces remains open in the general case.
 * Related Open Problems: See~\cite{be-fcm-01} 
 for extension of the flipping operation
 described in Problem~\ref{Problem.28} to quadrilateral
