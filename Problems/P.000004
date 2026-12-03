@@ -12,6 +12,10 @@ with the (Euclidean) unit ball
 has complexity $O(n^{2+\epsilon})$~\cite{as-pckum-99},
 as does
 the union of $n$ congruent cubes~\cite{pss-ucc3d-01}.
+Ezra and Sharir~\cite{es-uft3d-09} prove the same bound for the
+union of $n$ tetrahedra of arbitrary sizes whose solid angles are
+all bounded below by a fixed positive constant. Their result also
+gives the bound for cubes of arbitrary side lengths.
 It is widely believed the same should hold true
 for \emph{fat} objects, those with a bounded ratio of
 circumradius to inradius, as it does in $\R^2$~\cite{es-cufop-00}.
