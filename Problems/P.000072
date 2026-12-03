@@ -16,6 +16,12 @@ and open.
 The Kepler-Poinsot great dodecahedron has regular pentagon
 faces, and is immersed, but is not
 homeomorphic to $S^2$ ($V-E+F=-6$).
+If the surface bounds a convex polyhedron and the pentagons are its
+faces, then exactly three faces meet at each vertex, since four angles
+of $108^\circ$ exceed $360^\circ$.  Euler's formula gives twelve faces.
+The classification of convex polyhedra formed by gluing regular
+pentagons identifies the twelve-pentagon case as the regular
+dodecahedron~\cite{alz-clacp-20}.
 * Appearances: Re-posed at Oberwolfach Workshop, Jan. 2009.
 * Categories: polyhedra
 * Entry Revision History:
