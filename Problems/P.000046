@@ -45,9 +45,10 @@ On the other hand, as in 3D, any drawing of $K_5$ uses at least two bends
 on at least one edge \cite{s-dgrg-95}, so two bends is again best possible.
 For planar graphs, we can ask for 2D orthogonal point-drawings that
 have no (proper) crossings.
-For planar graphs of maximum degree four there are drawings with at most
-two bends per edge unless a connected component is the octahedral graph,
-which requires three bends on at least one edge
+In this case, every planar graph of maximum degree at most~4 has such a
+drawing with at most two bends per edge---unless a connected component
+is the octahedral graph, which requires three bends on at least one edge
+(and three bends per edge suffice)
 \cite{bk-bhogd-98,lms-la2ep-98}.
 
 * Related Open Problems: <none>
