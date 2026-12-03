@@ -1,18 +1,21 @@
 * Number: 11
 * Problem: 3SUM Hard Problems
 * Statement:
-Can the class of \emph{3SUM hard} problems
-be solved in subquadratic time?
-These problems can be reduced from the problem
-of determining whether,
-given three sets of integers, $A$, $B$, and $C$ with
-total size $n$, there are elements
-$a \in A$, $b \in B$, and $c \in C$ such that $a+b=c$.
+Which 3SUM-hard geometric problems admit truly subquadratic algorithms,
+running in $O(n^{2-\epsilon})$ time for some constant $\epsilon>0$?
+The base problem, 3SUM, asks whether three sets of numbers $A$, $B$, and
+$C$ of total size $n$ contain elements $a\in A$, $b\in B$, and $c\in C$
+with $a+b=c$. For a 3SUM-hard problem, the reduction goes from 3SUM to
+that problem~\cite{go-copcg-95}.
 * Origin: \cite{go-copcg-95}.
-* Status/Conjectures: Open.
-Subquadratic time algorithms have been found (see~\cite{gp-tdlt-14, gs-ib3kl-17, c-mlfs3-18}), 
-but it is conjectured that 3SUM is unsolvable in $O(n^{2-\epsilon})$ time, 
-even in expectation~\cite{kpp-hlb3c-16}.
+* Status/Conjectures: Open for geometric problems in this class, including
+computing the area of the union of $n$ triangles.
+Alman and Vassilevska Williams~\cite{av-tsst-26} give a deterministic
+$O(n^{1.9992})$-time word-RAM algorithm for 3SUM on polynomially bounded
+integers. Chan, Itakura, Ma, and Yu~\cite{cimy-3sms-26} give a deterministic
+$O(n^{1.9998})$-time algorithm for real inputs (Corollary~5.10).
+These results refute the corresponding 3SUM hypotheses. Transferring these speedups to a geometric problem requires a
+reduction to 3SUM that preserves the polynomial saving.
 * Motivation:
 Many fundamental geometric problems fall in this class,
 e.g., computing the area of the union of $n$ triangles.
@@ -57,5 +60,6 @@ $O\left(\frac{n^2 \left(\lg \lg n\right)^{O(1)}}{\lg^2 n}\right)$-time algorithm
 * Categories: lower bounds
 * Entry Revision History:
 J. O'Rourke, 2 Aug. 2001; Jeff Erickson, 20 June 2002; E. Demaine, 7 July 2005;
-Raphael Clifford, 7 July 2011; J. Mallen, 18 June 2025.
+Raphael Clifford, 7 July 2011; J. Mallen, 18 June 2025;
+R. Pinho, 2 Dec. 2026.
 ---------------------------------------------------------
