@@ -15,6 +15,13 @@ $O(n^{4/3+\epsilon})$ for a certain error
 criterion~\cite{av-eaapc-00}.  In practice, the Douglas-Peucker
 algorithm is often used as a heuristic; it can be implemented to run in time
 $O(n\log n)$~\cite{hs-oidpa-94}.
+
+For global error measured between entire curves, van Kreveld,
+L\"offler, and Wiratma~\cite{klw-opshf-18} prove that finding the
+smallest vertex subsequence under undirected Hausdorff distance is
+NP-hard, even for a non-self-intersecting planar input curve.
+For global Fr\'echet distance, Bringmann and Chaudhury~\cite{bc-pscc-19}
+give an $O(n^3)$-time algorithm in fixed dimension for $L_p$ norms.
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances:
