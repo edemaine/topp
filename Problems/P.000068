@@ -34,15 +34,10 @@ any number of times with any number on the die top.
 That former problem is solved in~\cite{bbddefkst-orcp-07},
 which establishes that, as conjectured, the problem is NP-complete.
 
-The posed problem has no free cells, and in fact the labels are
-all in a rectangular board $R$.  This seems the most interesting
-specific variant, for it is left possible in~\cite{bbddefkst-orcp-07}
-that, if there is a solution for $R$, it is ``uniquely rollable.''
-They establish that there are boards with labeled and
-\emph{blocked} (i.e., forbidden) cells for which rollable
-Hamiltonian cycles are not unique, but they leave open fully labeled boards.
-The uniquely-rollable conjecture is settled for all boards
-with side lengths at most 8.
+The decision complexity for fully labeled rectangles remains open.
+The related uniqueness conjecture for Hamiltonian cycles is false:
+De Biasi's Figure~4 gives a fully labeled rectangle with
+two distinct rollable Hamiltonian cycles~\cite{db-rct-12}.
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances: \cite{do-op05-06}; see above.
