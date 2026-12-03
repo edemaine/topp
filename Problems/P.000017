@@ -7,15 +7,18 @@ vertex visibility graph is $G$, and whose boundary corresponds to $C$.
 * Origin: ElGindy(?)
 * Status/Conjectures: Open.
 * Partial and Related Results:
-The problem is not even known to be in NP~\cite{o-cgc18-93},
-although it is
-for ``pseudo-polygon'' visibility
-graphs~\cite{os-vepvgcr-97}.
+Membership in NP remains open for simple polygons~\cite{o-cgc18-93}.
+For pseudo-polygons, Ameer, Gibson-Lopez, Krohn, and Wang give
+polynomial-time algorithms for recognizing the vertex visibility graph
+with a specified Hamiltonian boundary cycle and for constructing a
+realizing pseudo-polygon (Theorems~6 and~7)~\cite{agkw-vgpprr-22}.
+The reconstruction uses the vertex-edge visibility algorithm of
+O'Rourke and Streinu~\cite{os-vepvgcr-97}.
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances:
 \cite{mo-cgc42-01}
 * Categories: visibility
 * Entry Revision History:
-J. O'Rourke, 2 Aug. 2001.
+J. O'Rourke, 2 Aug. 2001; R. Pinho, 2 Dec. 2026.
 ---------------------------------------------------------
