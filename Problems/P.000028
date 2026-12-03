@@ -15,11 +15,14 @@ of its tetrahedralizations.
 * Partial and Related Results:
 In $\R^2$ the flip graph is connected, providing a
 basis for algorithms to iterate toward the Delaunay triangulation.
-A decade ago, several~\cite{epw-tpstd-90,j-ctddt-91} asked whether the
-same holds in $\R^3$ (when no four points
-are coplanar), but the question remains unresolved.
-It is not even known whether the flip graph might contain an
-isolated node.
+Edelsbrunner et al. and Joe~\cite{epw-tpstd-90,j-ctddt-91} asked whether
+the same holds in $\R^3$ when no four points are coplanar. The question
+remains open for more than eight points.
+
+Khoury~\cite{k-fgeptdc-26} reports a proof of connectivity for configurations of
+four through eight points with no four coplanar. The paths use only
+2-to-3 and 3-to-2 flips and keep every point fixed and present.
+
 Settled in the negative for points in $\R^5$ 
 by Santos~\cite{s-pcstd-00},
 by constructing polytopes with a space of triangulations 
