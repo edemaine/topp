@@ -19,6 +19,11 @@ and for separating two terrain surfaces,
 achieving factors within $O(1)$ or $O(\log n)$ of optimal.
 However, no polynomial-time approximation results
 are known for general surfaces.
+For convex surfaces, Arya and Mount~\cite[Theorem 1]{am-ovsbpa-25}
+show that a convex body $K$ in $\R^3$ of width at least $\epsilon$
+in every direction admits an outer polytope within Hausdorff distance
+$\epsilon$ with $O(\Delta_3(K)/\epsilon)$ facets. Here $\Delta_3(K)$ is
+the diameter of the ball with the same volume as $K$.
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances:
