@@ -9,6 +9,11 @@ in a three-dimensional subdivision of $n$ faces?
 * Partial and Related Results:
 Currently $O(n \log n)$ space and $O(\log^2 n)$ queries
 are achievable~\cite{s-pl-97}.
+For $m$ disjoint axis-aligned boxes, Chan et al.~\cite[Theorem~1]{cnrt-oplrs-22}
+obtain $O(m)$ space and $O(\log m)$ query time on an arithmetic pointer machine.
+For a subdivision into axis-aligned boxes with integer coordinates
+in a universe of size $U$, their Theorem~2 gives linear space and
+$O((\log\log U)^2)$ query time on a word RAM.
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances:
