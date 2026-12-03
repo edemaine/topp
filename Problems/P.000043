@@ -26,12 +26,13 @@ establishing that general unfoldings are more powerful than edge unfoldings.
 (This was known earlier~\cite{bddloorw-uscop-98} but with an example
 using nonconvex faces.)
 
-It is now known that all orthogonal polyhedra 
-(those with all edges
-parallel to coordinate axes)
-have a general unfolding~\cite{dfo-euop-07},
-although the resulting single piece can be exponentially thin
-and long.
+Damian, Flatland, and O'Rourke~\cite{dfo-euop-07} unfold
+genus-zero orthogonal polyhedra with an exponential upper bound on grid refinement.
+Damian et al.~\cite[Theorem~2]{ddfo-ugop-17} give unfoldings
+with linear grid refinement for all orthogonal polyhedra of genus
+at most two. Damian and Flatland~\cite{df-u3pg-23} give
+$7\times 7$ grid unfoldings for 3-separated polycube graphs of
+arbitrary genus.
 See~\cite{o-uop-08} for a survey of progress on orthogonal polyhedra.
 * Related Open Problems:
 Problem~\ref{Problem.9}: Edge-Unfolding Convex Polyhedra. \\
