@@ -45,8 +45,11 @@ for any $n$:
 Deciding 
 whether $P$ has a perfect congruent partition
 appears little explored for $n>2$.
-The case of $n=2$ is solved in~\cite{efir-pptmc-08}
-with an $O(n^3)$ algorithm.
+For a simple input polygon with $m$ vertices, El-Khechen et al.\
+give an $O(m^3)$ algorithm for two mirror-congruent pieces, using an
+implicit representation that can allow nonsimple pieces~\cite[Theorem 15]{efir-pptmc-08}.
+For two properly congruent pieces, related work gives an $O(m^2\log m)$
+algorithm that can also return nonsimple pieces~\cite{ek-dpp-09}.
 
 \item
 If congruence is 
