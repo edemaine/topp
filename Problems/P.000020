@@ -34,7 +34,13 @@ There has been an advance on approximations~\cite{h-astlc-09}:
 Har-Peled designed an algorithm that computes a spanning
 tree of $n$ points $P$ in $\R^d$ whose crossing number
 is $O(\min( t \log n, n^{1-1/d}))$, 
-where $t$ the minimum crossing number of any spanning tree of $P$.
+where $t$ is the minimum crossing number of a spanning tree of $P$.
+
+For the version that counts edges whose endpoints are on opposite sides
+of a hyperplane, Chekuri, Vondr\'ak, and Zenklusen~\cite{cvz-drrmp-09}
+give a randomized $O(\log n/\log\log n)$-approximation in fixed dimension.
+Section~6.1 applies their rounding theorem to the graphic matroid, with
+one constraint per distinct cut induced by a hyperplane.
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances:
