@@ -6,14 +6,11 @@ be found in polynomial time?
 The \emph{weight} of a triangulation is its total edge length.
 * Origin: Perhaps E. L. Lloyd, 1977: \cite{l-tspp-77},
 cited in Garey and Johnson~\cite{gj-cigtn-79}.
-* Status/Conjectures: Just solved by 
-Wolfgang Mulzer and G\"unter Rote, January 2006!
-\url{http://arxiv.org/abs/cs.CG/0601002}.
-Entry to be updated later...
-
-This problem is one
-of the few from Garey and Johnson~\cite[p.~288]{gj-cigtn-79} whose
-complexity status remains unknown.
+* Status/Conjectures: Solved. Mulzer and Rote proved that the
+Euclidean decision problem is strongly NP-hard~\cite[Theorem 8.1]{mr-mwtnh-08}.
+They also proved NP-completeness for the variant in which each edge
+length is rounded up before summing. For the original problem,
+membership in NP remains open~\cite[Section 9.3]{mr-mwtnh-08}.
 * Partial and Related Results:
 The best approximation algorithms achieve a (large) constant times
 the optimal length~\cite{lk-qgtam-96};
