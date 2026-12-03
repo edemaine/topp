@@ -24,6 +24,11 @@ Chinese Postman Problem.
 The problem of finding a minimum-turn tour is shown to be NP-complete,
 even for this special case.
 
+Fekete and Krupke~\cite[Theorem~11]{fk-wgaca-24} prove that finding a
+minimum-turn cycle cover for a specified subset of vertices is NP-hard
+even in thin grid graphs. The covering walks may use any vertices of
+the grid graph.
+
 In 2019, Fekete and Krupke~\cite{fk-ctcctc-19} established that
 finding a minimum-turn cycle cover in a planar grid graph is NP-hard,
 thereby providing an answer to this problem.
