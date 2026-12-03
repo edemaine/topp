@@ -14,8 +14,14 @@ straight-line graphs on an $n$-point set, counts those graphs in time
 $n^{(11 + o(1))\sqrt{n}}$.
 Since simple polygonalizations are exactly 
 non-crossing Hamilton cycles, this framework yields an $n^{O(\sqrt n)}$ 
-algorithm for counting them, improving on Alvarez and 
-Seidel's~\cite{ar-saact-13} $O(n^2 2^n)$ bound for counting triangulations.
+algorithm for counting them.
+
+Eppstein~\cite{e-nchp-24} shows that all simple polygonalizations can be
+listed in time polynomial in the input size and the number of
+polygonalizations (Theorem~9). Exact counting takes polynomial time
+when the number of interior points of the convex hull is bounded, or
+when deleting a bounded number of points makes the set collinear
+(Section~6).
 
 Certain special cases are known (e.g., for
 computing the number of
