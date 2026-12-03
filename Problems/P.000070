@@ -32,6 +32,12 @@ of nodes as follows.
 At each node $u$, all \emph{incoming} edges from each cone are discarded, 
 except for the shortest one $\overrightarrow{vu}$. 
 And now the result is treated as an undirected graph.
+Damian, Molla, and Pinciu~\cite{dmp-spayg-09} construct $YY_4$ graphs
+with arbitrarily large stretch. El Molla's $YY_6$ counterexample works
+in convex position and is reproduced by Damian, Iacono, and
+Winslow~\cite[Section~3]{diw-sptt-20}. Bauer and Damian~\cite{bd-icss-13}
+prove bounded stretch for $YY_{6k}$ for every $k\ge 6$, which includes
+some even cone counts below~84.
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances: <none>
