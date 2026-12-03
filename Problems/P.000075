@@ -12,13 +12,18 @@ proper crossings.)
 * Status/Conjectures: Open.
 * Partial and Related Results:
 Each color class determines a plane subgraph of the complete graph.
-Because one can arrange for $n/2$ pairwise crossing edges,
-$n/2$ is a lower bound.
-The best upper bound is in~\cite{bhrw-pcggp-06}:
-$n - \sqrt{n/12}$.
-It has been conjectured that $(1-\epsilon) n$ is an upper
-bound for some $\epsilon > 0$.
-%Is this David's conjecture, or Ferran's?
+For even $n$, points in convex position admit $n/2$ pairwise crossing
+edges. Some bumpy wheel point sets require at least $n/2+1$ colors,
+by Aichholzer et al.~\cite[Theorem~4]{aoopstsv-epcgg-22}.
+
+Bose et al.~\cite[Problem~16]{bhrw-pcggp-06} asked whether
+$(1-\epsilon)n$ colors suffice for some absolute $\epsilon>0$.
+Gehrunger~\cite[Corollary~2.3]{g-lcfdl-26} answers this in the
+affirmative by finding a crossing family of linear size and applying
+Bose et al.'s plane-tree partition lemma.
+Orthaber and Schnider~\cite[Corollary~9]{os-lcf-26} give an explicit
+asymptotic upper bound of approximately $0.962n$ plane trees.
+The sharp worst-case number of colors remains open.
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances:
