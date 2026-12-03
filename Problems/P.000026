@@ -7,10 +7,16 @@ reconstruct a surface homeomorphic to the original.
 * Origin: Amenta and Bern [?]
 * Status/Conjectures: Open.
 * Partial and Related Results:
-This has recently been accomplished for
-smooth surfaces~\cite{acdl-sahsr-00},
-but remains open for surfaces
-with sharp edges and corners.
+Amenta et al.~\cite{acdl-sahsr-00} give a homeomorphic
+reconstruction from a sufficiently dense sample of a smooth surface.
+For nonsmooth surfaces, Theorem 5.5 of Boissonnat and Oudot~\cite{bo-pgsmls-06}
+gives an isotopy to the original surface for the restricted Delaunay triangulation when the sample
+is dense relative to the Lipschitz radius and the restricted triangles
+satisfy a radius-edge bound. This applies to some piecewise smooth
+surfaces with bounded normal deviation at singularities. The
+restriction uses the original surface, so this theorem leaves open
+the question of reconstruction from sample points alone in the
+presence of general sharp edges and corners.
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances:
