@@ -17,6 +17,10 @@ in the continuous-motion case
 \cite{bs-pdtcm-98}, for both this and
 the corresponding question for intersection area decrease~\cite{c-aidp-96}.
 But now both solved; see above.
+In dimensions $d \ge 3$, Wu and Peng~\cite[Theorem~1]{wp-kp-26}
+prove the corresponding union and intersection volume inequalities for
+up to $d+4$ balls of arbitrary radii. The unrestricted
+higher-dimensional conjecture remains open.
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances:
