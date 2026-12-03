@@ -16,6 +16,10 @@ and Wood~\cite{djmmuw-pghbqn-20} proved that planar graphs have bounded
 queue-number (Theorem~1). Their construction gives an upper bound of
 49 queues (Lemma~18). In a 2026 preprint, Pupyrev~\cite{p-trqlpg-26}
 improved the upper bound to 33 queues (Theorem~1).
+Alam, Bekos, Gronemann, Kaufmann, and Pupyrev~\cite{abgkp-qlp3t-20}
+constructed planar 3-trees that require at least four queues
+(Theorem~2). The smallest universal upper bound for planar graphs
+remains open.
 * Partial and Related Results:
 \begin{enumerate}
 \item \cite{hlr-cqsm-92,hr-lgq-92}: Every tree has queue-number $\leq1$.
