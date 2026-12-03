@@ -24,8 +24,10 @@ these time bounds are all linear in the number of edges, $m$.
 
 But in the geometric setting, the graph is complete, so a time bound linear
 in the number of edges, $m$, is quadratic in the number of points, $n$.
-And indeed the best upper bounds for the Euclidean
-MST approach quadratic for large $d$, e.g.,~\cite{ck-dmpsa-95}.
+Chan and Zheng~\cite{cz-hlsfcdt-24} give an exact randomized algorithm
+with expected running time $O(n^{4/3})$ in dimensions three and four.
+For each fixed $d \ge 3$, their Corollary~6.4 gives expected time
+$O(n^{2\lceil d/2\rceil/(\lceil d/2\rceil+1)})$.
 * Related Open Problems:
 This problem is intimately related to the bichromatic closest
 pair problem~\cite{aesw-emstb-91}.
