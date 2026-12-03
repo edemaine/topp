@@ -34,8 +34,8 @@ of the shortest edge of the tour. Arkin et al.~\cite{acmsy-mst-97}
 introduced it, and Fekete~\cite{f-shmtspgd-99} proved NP-hardness in
 Euclidean dimensions $d\geq 3$. The exact complexity in the plane
 remains open. Kozma and M\"omke~\cite{km-mstdm-17} give an efficient
-polynomial-time approximation scheme in metrics of bounded doubling
-dimension, including the Euclidean plane.
+polynomial-time approximation scheme (EPTAS) in metrics of bounded
+doubling dimension, including the Euclidean plane.
 * Reward: <none>
 * Appearances: \cite{f-shmts-98}, \cite{afjtww-gmtsp-03}
 * Categories:
