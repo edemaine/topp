@@ -2,7 +2,8 @@
 * Problem: Hamiltonian Tetrahedralizations
 * Statement:
 Can every convex polytope in $\R^3$ be partitioned into tetrahedra
-such that the dual graph has a Hamiltonian path?
+using only the vertices of the polytope, so that the dual graph has a
+Hamiltonian path?
 * Origin: \cite{ahms-htfr-96}.
 * Status/Conjectures: Open.
 * Partial and Related Results:
@@ -17,12 +18,12 @@ is not Hamiltonian.  (A pulling tetrahedralization is obtained by joining
 one vertex (the apex) to all other vertices of the polytope.)  It is open
 if the shelling tetrahedralization may be always Hamiltonian.
 
-%New  Sep 2007
-Escalona et al.~\cite{efu-htsp-07} prove the conjecture up to $n=20$:
-every points set of $n \le 20$ points admits a Hamiltonian Tetrahedralization.
-They also detail an algorithm that finds a Hamiltonian Tetrahedralization
-for $n$ points
-by adding $O(n)$ Steiner points.  The algorithm runs in $O(n^{3/2})$ time.
+For $n$ points in general position with $m$ convex hull vertices,
+Escalona, Fabila-Monroy, and Urrutia~\cite{efu-htsp-17} show that no
+Steiner points are needed if $m \le 20$. Their algorithm takes
+$O(m^{3/2}+n\log n)$ time and adds at most
+$\lfloor(m-2)/2\rfloor-1$ interior Steiner points. They also give an
+$84$-point example with no Hamiltonian pulling tetrahedralization.
 
 * Related Open Problems: <none>
 * Reward: <none>
