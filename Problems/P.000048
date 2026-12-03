@@ -34,6 +34,12 @@ The first two of these bounds were improved to
 $\tau_4/\tau \leq 1.143$ and $\tau_3/\tau \leq 1.402$
 by \cite{c-ebdstr-03}.
 
+In arbitrary Euclidean dimension, Zbarsky~\cite{z-oibbdst-14}
+improves the degree-three upper bound to $1.559$ and gives examples
+with ratios tending to $1.447317\ldots$. Han, Ismailescu, and Kim
+report an improved upper bound of $757/500=1.514$
+in~\cite[Theorem 1.1]{hik-dtest-26}.
+
 Now settled by NP-hard proof in~\cite{fh-ed4ms-09}.
 * Reward: <none>
 * Appearances: <none>
