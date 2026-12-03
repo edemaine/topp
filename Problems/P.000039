@@ -24,9 +24,10 @@ and
 $f_2(n) = \Omega(n^{1+c/\log\log n})$~\cite{e-sdnp-46}.
 $f_3(n) = O(n^{5/3})$ and
 $f_3(n) = \Omega(n^{4/3} \log \log n)$~\cite{e-sdnpe-60}.  
-For $g_2(n)$, the best result is that 
-$g_2(n) = \Omega(n^{6/7})$~\cite{st-ddp-01}. Erd\H{o}s conjectured that the
-correct answer here is $n/\sqrt{\log n}$; this bound is achieved on the grid. 
+For planar distinct distances, Guth and Katz~\cite{gk-eddp-15}
+proved $g_2(n) = \Omega(n/\log n)$. The square grid gives
+$g_2(n) = O(n/\sqrt{\log n})$, and the remaining logarithmic
+gap is open.
 
 * Related Open Problems: <none>
 * Reward: 
