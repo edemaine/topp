@@ -51,6 +51,11 @@ Kim~\cite{kk-es-95} and then to $O(n^2\log n)$ by Lambert
 results imply that no superquadratic lower bound is possible in the full
 linear decision tree model.
 
+Kane, Lovett, and Moran~\cite{klm-nldt-19}, Theorem 1.2, give a
+nonuniform linear decision tree of depth $O(n\log^2 n)$ for sorting
+$X+Y$.  Their queries can compare two differences of sums and involve
+at most eight input numbers.  The bound concerns decision-tree depth.
+
 If the input consists of $n$ integers between $-M$ and $M$, an
 algorithm of Seidel based on fast Fourier transforms runs in $O(n +
 M\log M)$ time \cite{e-lblsp-99}.  The $\Omega(n^2)$ lower bounds
