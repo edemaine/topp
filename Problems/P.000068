@@ -27,6 +27,12 @@ This problem was inspired by van Deventer's
 The paper~\cite{bbddefkst-orcp-07} uncovered a rich history to rolling
 cube puzzles going back to the 1960's, which will not be repeated here.
 * Partial and Related Results:
+In an unrefereed preprint, Luka Uljaj reports that deciding whether a die
+admits a spanning path on a fully labeled rectangle is NP-complete~\cite{u-sflrrd-26}.
+The preprint covers a free start and an upper-left corner start with either
+free or prescribed orientation. A Lean formalization and statement guide
+accompany the result~\cite{u-lvrdsp-26}.
+
 The original posed problem labeled an arbitrary connected
 set $S$ of squares, rather than a rectangular board $R$;
 the cells outside of $S$ are \emph{free}, and may be visited
@@ -50,4 +56,5 @@ with side lengths at most 8.
 combinatorial geometry
 * Entry Revision History:
 J. O'Rourke, 17 Jul 2007; 2 Feb 2012.
+Luka Uljaj, 3 Dec 2026, preprint on spanning-path complexity.
 ---------------------------------------------------------
