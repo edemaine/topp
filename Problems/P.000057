@@ -13,13 +13,16 @@ of the infinite
 with every point in the plane a vertex, and an edge between two vertices
 if they are separated by a unit distance.  
 * Origin: 
-Hadwider and Edward Nelson, 1944.
+Hadwiger and Edward Nelson, 1944.
 * Status/Conjectures: Open.
 Erd\H{o}s and de Bruijn showed~\cite{ed-cpigp-51} that
 the chromatic number of the plane is attained for some finite subgraph of $G$.
 This result led to narrowing the answer to %$4$, $5$, $6$, or $7$.
 $4 \le \chi(\mathbb{E}^2) \le 7$.
 For example, the lower bound of $4$ is established by the ``Moser graph.''
+In 2018, de Grey~\cite{g-cnpal-18} raised the lower bound to $5$
+by exhibiting a finite unit-distance graph that is not $4$-colorable,
+so now $5 \le \chi(\mathbb{E}^2) \le 7$.
 
 The knowledge gap for the
 chromatic number of (3D) space is even wider than for the plane:
@@ -38,5 +41,5 @@ has constructed unit-distance graphs with the same property.
 * Appearances: \cite{o-cgc46-04}
 * Categories: combinatorial geometry
 * Entry Revision History:
-J. O'Rourke, 15 Aug. 2004; 6 July 2009.
+J. O'Rourke, 15 Aug. 2004; 6 July 2009; A. Barnes, 7 Dec. 2026.
 ---------------------------------------------------------
