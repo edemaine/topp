@@ -7,12 +7,6 @@ of a set of lines (or line segments) in three dimensions?
 * Status/Conjectures: Open.
 Conjectured to be nearly quadratic.
 * Partial and Related Results:
-Park's preprint~\cite{p-qcvdsr-26} gives an $O(n^2)$ bound on the total
-complexity of the Euclidean nearest-site Voronoi diagram when the lines
-are in general position and all belong to one ruling of a smooth doubly
-ruled real quadric. Theorem~1 also constructs inputs on a fixed
-one-sheeted hyperboloid with $\Omega(n^2)$ vertices.
-
 There is a gap between
 a lower bound of $\Omega(n^2)$ and an upper bound that is
 essentially cubic~\cite{s-atubl-94} for the Euclidean case.
@@ -24,6 +18,11 @@ lines, given by the union of a set of cylinders, have near-quadratic
 complexity~\cite{as-pckum-00}.
 If the lines have at most $c$ distinct orientations, then the complexity is
 $O(c^3 n^{2 + \epsilon})$ for any $\epsilon > 0$~\cite{ks-3devd-03}.
+If the lines are in general position and all belong to one ruling of a
+smooth doubly ruled real quadric, then Park and
+Han~\cite[Theorem~1 and Assumption~3]{ph-qcvdsr-26} prove a tight
+$\Theta(n^2)$ worst-case bound on the total complexity of the Euclidean
+nearest-site (and farthest-site) Voronoi diagram.
 In $d \ge 3$ dimensions, Glisse~\cite{g-lbvdl-21} gives a lower bound
 of $\Omega(n^{\lceil 2d / 3 \rceil})$ for $n$ non-intersecting lines,
 matching the $\Omega(n^2)$ lower bound for $d = 3$.
@@ -37,5 +36,5 @@ straight-line trajectories in space-time.
 * Categories: Voronoi diagrams
 * Entry Revision History:
 J. O'Rourke, 2 Aug. 2001; 13 Dec. 2001; J. Mallen, 4 Sep. 2025;
-E. Demaine, 7 Dec. 2026.
+E. Demaine \& R. Pinho, 7 Dec. 2026.
 ---------------------------------------------------------
