@@ -1,28 +1,24 @@
-#!/usr/bin/python2
-# -*- coding: utf8 -*-
+#!/usr/bin/env python3
 
-from __future__ import nested_scopes
-import fileinput, glob, os, re, shutil, string, sys, time, warnings
-import distutils.spawn
-from UserDict import UserDict
-from UserList import UserList
+import fileinput, glob, os, re, shutil, subprocess, sys, warnings
+from collections import UserDict, UserList
 import remove_url_spaces
 
 home_url = "http://cs.smith.edu/~orourke/TOPP/"
 public_html = "/Users/orourke/public_html/TOPP/"
 front_page_links_to_problems = 1
-warning_file = open ("warnings", "w+")
+warning_file = open ("warnings", "w+", encoding="utf-8")
 #latex2html = "/Users/edemaine/Packages/bin/latex2html"
 #if not os.path.exists (latex2html): latex2html = "latex2html"
 pandoc = 'pandoc'
 #latex = 'latex'
-latex = 'pdflatex'
-bibtex = 'bibtex'
+latex = ['pdflatex']
+bibtex = ['bibtex']
 
 ## Netlify
 if os.environ.get('DEPLOY_URL'):
-  latex = './netlify-latex.sh'
-  bibtex = './netlify-latex.sh bibtex'
+  latex = ['./netlify-latex.sh']
+  bibtex = ['./netlify-latex.sh', 'bibtex']
   pandoc = './netlify-pandoc.sh'
 
 ##############################################################################
@@ -35,15 +31,17 @@ def main ():
   make_numerical_problem_list (problems, "tex/problems_by_number.tex")
   make_categorized_problem_list (problems, "tex/categorized_problem_list.tex")
   make_category_list (problems, "tex/category_list.tex")
-  os.system ("%s master" % latex)
+  subprocess.run ([*latex, 'master'], check=True)
   find_cites (problems, "master.aux")
-  run ("%s master" % bibtex,
-       "Warning", "Error", "couldn't open", "Repeated", "^ : ", "^I", "You're")
+  # BibTeX can write a usable bibliography while reporting errors in individual entries.
+  run ([*bibtex, 'master'],
+       "Warning", "Error", "couldn't open", "Repeated", "^ : ", "^I", "You're",
+       check=False)
   remove_url_spaces.replace_file ("master.bbl")
   bibitems = grab_bibitems ("master.bbl")
   make_problems_latex (problems, "tex/problems.tex", "tex", bibitems)
-  os.system ("%s master" % latex)
-  run ("%s master" % latex, "(Citation|Reference).*undefined")
+  subprocess.run ([*latex, 'master'], check=True)
+  run ([*latex, 'master'], "(Citation|Reference).*undefined")
   #os.system ("dvips -o master.ps master.dvi")
   #os.system ("ps2pdf -dMaxSubsetPct=100 -dCompatibilityLevel=1.2 -dSubsetFonts=true -dEmbedAllFonts=true master.ps")
   #run ("cp master.tex Welcome.tex")
@@ -67,12 +65,15 @@ def main ():
   run_pandoc('tex/problems_by_number.tex', 'html/problems_by_number.html',
     'TOPP: Numerical List of All Problems', header)
 
-  indexbib = open('tex/index_bib.tex', 'w')
-  indexbib.write(bibitems['_begin'])
-  indexbib.write(bibitems['mo-cgc42-01'])
-  indexbib.write(bibitems['_end'])
-  indexbib.close()
-  run ("cat author.tex intro.tex tex/categorized_problem_list.tex tex/index_bib.tex acknowledgments.tex >tex/index.tex")
+  with open('tex/index_bib.tex', 'w', encoding='utf-8') as indexbib:
+    indexbib.write(bibitems['_begin'])
+    indexbib.write(bibitems['mo-cgc42-01'])
+    indexbib.write(bibitems['_end'])
+  with open('tex/index.tex', 'wb') as index:
+    subprocess.run ([
+      'cat', 'author.tex', 'intro.tex', 'tex/categorized_problem_list.tex',
+      'tex/index_bib.tex', 'acknowledgments.tex'
+    ], stdout=index, check=True)
   run_pandoc('tex/index.tex', 'html/index.html',
     'TOPP: The Open Problems Project', '\\section*{The Open Problems Project}')
   # + '''
@@ -80,19 +81,19 @@ def main ():
   #''')
 
   #run ("cp master.ps master.pdf Welcome/")
-  run ("cp master.pdf html/")
-  run ("cp Problems/problem.template html/")
-  run ("ln -f -s index.html html/Welcome.html") # backward compatibility
-  run ("chmod -R a+rX html")
+  run (['cp', 'master.pdf', 'html/'])
+  run (['cp', 'Problems/problem.template', 'html/'])
+  run (['ln', '-f', '-s', 'index.html', 'html/Welcome.html']) # backward compatibility
+  run (['chmod', '-R', 'a+rX', 'html'], check=False)
   #run ("chgrp -R topp Welcome && chmod -R g+rwX Welcome")
 
   if len (sys.argv) > 1:
-    print "Copying files into public_html..."
+    print ("Copying files into public_html...")
     #run ("cp -d -p Welcome/* %s" % public_html)
     copy_files ("html/*", public_html)
 
   if warning_file.tell () > 0:
-    print "*** Warnings from TOPP.py are in the file 'warnings'.  Please inspect. ***"
+    print ("*** Warnings from TOPP.py are in the file 'warnings'.  Please inspect. ***")
 
 ##############################################################################
 
@@ -116,56 +117,50 @@ class Problem (UserDict):
 class Problems (UserDict):
   def category_list (self):
     ## Sort keys (categories) without regard to case.
-    catlist = self.categories.keys ()
-    catlist.sort (lambda x, y: cmp (x.lower (), y.lower ()))
-    return catlist
+    return sorted (self.categories, key=str.lower)
   def problem_numbers (self):
-    """Returns a sorted list of category numbers."""
-    probnums = self.keys ()
-    probnums.sort ()
-    return probnums
+    """Returns a sorted list of problem numbers."""
+    return sorted (self)
 
 class Categories (UserList):
   def __init__ (self, s):
-    return UserList.__init__ (self, map (string.strip, string.join (s, " ").replace (",", ";").split (";")))
+    categories = " ".join (s).replace (",", ";").split (";")
+    super ().__init__ (category.strip () for category in categories)
   def __str__ (self):
-    return string.join (self, "; ")
+    return "; ".join (self)
 
 ##############################################################################
 
 class TOPPWarning (UserWarning): pass
 
 ## Copy all warnings to warning_file.
-def showwarning (*args, **dict):
-  formatted = apply (warnings.formatwarning, args, dict)
+def showwarning (message, category, filename, lineno, file=None, line=None):
+  formatted = warnings.formatwarning (message, category, filename, lineno, line)
   sys.stderr.write (formatted)
   warning_file.write (formatted)
 warnings.showwarning = showwarning
 
-def run (command, *keep):
-  """Run the given command with os.system but with stderr copied to
-  `warning_file`.
+def run (command, *keep, check=True):
+  """Run the given command and copy its combined output to `warning_file`.
 
   If extra options are specified beyond the command, filter to include only
   lines with the specified regular expressions.
 
   """
-  stdin, stdouterr = os.popen4 (command, bufsize = 1)
-  stdin.close ()
-  first = 1
-  if not keep: keep = [""]
-  while 1:
-    line = stdouterr.readline ()
-    if not line: break
-    sys.stdout.write (line)
-    for keeper in keep:
-      if re.search (keeper, line):
+  first = True
+  with subprocess.Popen (
+    command, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+    stderr=subprocess.STDOUT, encoding='utf-8', errors='replace'
+  ) as process:
+    for line in process.stdout:
+      sys.stdout.write (line)
+      if not keep or any (re.search (pattern, line) for pattern in keep):
         if first:
-          warning_file.write ("--- Messages from running: %s\n" % command)
-          first = 0
+          warning_file.write ("--- Messages from running: %s\n" % " ".join (command))
+          first = False
         warning_file.write (line)
-        break
-  stdouterr.close ()
+  if check and process.returncode:
+    raise subprocess.CalledProcessError (process.returncode, command)
 
 def copy_files (src_spec, dest_dir):
   """Copy multiple files specified by glob pattern to target directory.
@@ -186,7 +181,7 @@ def copy_files (src_spec, dest_dir):
     try:
       shutil.copyfile (src, dest)
       ## like shutil.copy but without preserving mode or anything
-    except (IOError, OSError), e:
+    except OSError as e:
       warnings.warn ("Failed to copy %r to %r: %s" % (src, dest, e),
                      TOPPWarning)
     else:
@@ -194,7 +189,7 @@ def copy_files (src_spec, dest_dir):
         copygroup (src, dest)
         shutil.copymode (src, dest)
         shutil.copystat (src, dest)
-      except (IOError, OSError), e:
+      except OSError:
         warnings.warn ("Unable to preserve some modes and/or modification "
                        "times while copying %r to %r" % (src_spec, dest_dir),
                        TOPPWarning)
@@ -214,7 +209,7 @@ none_re = r"\<none\>"
 none_rec = re.compile (none_re)
 
 def read_problems (files):
-  """Read one or more problems in TOPP problem format.
+  r"""Read one or more problems in TOPP problem format.
 
   Reads file(s) in problem format and outputs a dictionary of Problem's,
   indexed by problem number and secondarily indexed by field.
@@ -242,49 +237,48 @@ def read_problems (files):
   def end_problem ():
     problem.cleanup_fields ()
     ## Put problem in numeric index, assuming it has a number.
-    if problem.has_key ('Number'):
+    if 'Number' in problem:
       problems[problem['Number']] = problem
   def warn_where ():
-    return "%s:%d" % (input.filename (), input.filelineno ())
+    return "%s:%d" % (lines.filename (), lines.filelineno ())
 
   problems = Problems ()
 
   for file in files:
     problem = Problem ()
     fname = None
-    input = fileinput.input (file)
-    for line in input:
-      line = line.rstrip ()  ## Trim off trailing whitespace, including newline
-      if problem_sep_rec.match (line):
-        end_problem ()
-        problem = Problem ()
-        fname = None
-      elif field_rec.match (line):
-        ## Beginning of new field
-        match = field_rec.match (line)
-        fname = match.group (1)
-        fvalue = match.group (2) ## Note: leading spaces removed by pattern match.
-        if none_rec.match (fvalue):
-          pass  ## Ignore empty field.
-        elif fname == 'Number':  ## Numeric single-line field
-          problem[fname] = int (fvalue)
-        elif fname == 'Problem':  ## Single-line field
-          problem[fname] = fvalue
-        else:
-          if problem.has_key (fname):
-            warnings.warn ("%s: Field %s occurs a second time in the same problem; second occurrence overwriting first" % (warn_where (), fname), TOPPWarning)
+    with fileinput.FileInput (file, encoding='utf-8') as lines:
+      for line in lines:
+        line = line.rstrip ()  ## Trim off trailing whitespace, including newline
+        if problem_sep_rec.match (line):
+          end_problem ()
+          problem = Problem ()
+          fname = None
+        elif (match := field_rec.match (line)):
+          ## Beginning of new field
+          fname = match.group (1)
+          fvalue = match.group (2) ## Note: leading spaces removed by pattern match.
+          if none_rec.match (fvalue):
+            pass  ## Ignore empty field.
+          elif fname == 'Number':  ## Numeric single-line field
+            problem[fname] = int (fvalue)
+          elif fname == 'Problem':  ## Single-line field
+            problem[fname] = fvalue
           else:
-            problem.fields.append (fname)
-          problem[fname] = [fvalue]
-      else:
-        if problem.has_key (fname):
-          if type (problem[fname]) == type ([]):
-            problem[fname].append (line)
-          elif line:
-            ## Nonblank lines after one-liner are ignored.
-            warnings.warn ("%s: Field %s extends to multiple lines; only first line kept" % (warn_where (), fname), TOPPWarning)
+            if fname in problem:
+              warnings.warn ("%s: Field %s occurs a second time in the same problem; second occurrence overwriting first" % (warn_where (), fname), TOPPWarning)
+            else:
+              problem.fields.append (fname)
+            problem[fname] = [fvalue]
         else:
-          warnings.warn ("%s: Stray line outside of any field" % warn_where (), TOPPWarning)
+          if fname in problem:
+            if type (problem[fname]) == type ([]):
+              problem[fname].append (line)
+            elif line:
+              ## Nonblank lines after one-liner are ignored.
+              warnings.warn ("%s: Field %s extends to multiple lines; only first line kept" % (warn_where (), fname), TOPPWarning)
+          else:
+            warnings.warn ("%s: Stray line outside of any field" % warn_where (), TOPPWarning)
     end_problem ()
 
   return problems
@@ -298,13 +292,13 @@ def process_categories (problems):
 
   problems.categories = {}
   for problem in problems.values ():
-    if not problem.has_key ('Categories'):
+    if 'Categories' not in problem:
       ##continue
       warnings.warn ("Problem %d has no categories specified; listing under Miscellaneous" % problem['Number'], TOPPWarning)
-      problem['Categories'] = 'Miscellaneous'
+      problem['Categories'] = ['Miscellaneous']
     problem['Categories'] = Categories (problem['Categories'])
     for category in problem['Categories']:
-      if problems.categories.has_key (category):
+      if category in problems.categories:
         problems.categories[category].append (problem)
       else:
         problems.categories[category] = [problem]
@@ -316,7 +310,7 @@ auto_disclaimer = "% DO NOT EDIT THIS FILE.  Auto-generated by TOPP.py.\n"
 def make_problems_latex (problems, outname, outdir = None, bibitems = None):
   """Converts set of problems into a LaTeX file."""
 
-  outfile = open (outname, "w")
+  outfile = open (outname, "w", encoding="utf-8")
   outfile.write (auto_disclaimer)
   if bibitems: ## Disable final \bibliography
     outfile.write ("%begin{latexonly}\n")
@@ -325,7 +319,7 @@ def make_problems_latex (problems, outname, outdir = None, bibitems = None):
     outfile.write (bibitems['_commands'])
 
   for probnum in problems.problem_numbers ():
-    if outdir: probfile = open (os.path.join(outdir, 'P%s.tex' % probnum), 'w')
+    if outdir: probfile = open (os.path.join(outdir, 'P%s.tex' % probnum), 'w', encoding='utf-8')
     def write(s):
       outfile.write(s)
       if outdir: probfile.write(s)
@@ -344,7 +338,7 @@ def make_problems_latex (problems, outname, outdir = None, bibitems = None):
     for field in problem.fields:
       if type (problem[field]) == type ([]):
         write ("\\item[%s] %s" %
-               (field, string.join (problem[field] + [""], "\n")))
+               (field, "\n".join (problem[field] + [""])))
       else:
         write ("\\item[%s] %s" % (field, str (problem[field])))
 
@@ -355,7 +349,7 @@ def make_problems_latex (problems, outname, outdir = None, bibitems = None):
     if bibitems and problem.cites:
       write (bibitems['_begin'])
       for tag in problem.cites:
-        if bibitems.has_key (tag):
+        if tag in bibitems:
           write (bibitems[tag])
         else:
           warnings.warn ("Problem %d cites unseen reference %s" % (probnum, tag), TOPPWarning)
@@ -369,7 +363,7 @@ def make_problems_latex (problems, outname, outdir = None, bibitems = None):
 def make_numerical_problem_list (problems, outname):
   """Creates LaTeX file with list of all problems by number."""
 
-  outfile = open (outname, "w")
+  outfile = open (outname, "w", encoding="utf-8")
   outfile.write (auto_disclaimer + """
 \\section{\\label{problems by number}Numerical List of All Problems}
 %%\\refstepcounter{section}
@@ -395,7 +389,7 @@ the problems were entered.
 def make_categorized_problem_list (problems, outname):
   """Creates LaTeX file with list of categories and corresponding problems."""
 
-  outfile = open (outname, "w")
+  outfile = open (outname, "w", encoding="utf-8")
   if front_page_links_to_problems:
     section = "\\subsection"
   else:
@@ -412,14 +406,14 @@ Note that each problem may be classified under several categories.
   for category in problems.category_list ():
     catnum += 1
     outfile.write ("""
-\\item[\label{Category.%d}%s:]
+\\item[\\label{Category.%d}%s:]
 %%begin{latexonly}
 ~
 %%end{latexonly}
 """ % (catnum, category))
     outfile.write ("\\begin{itemize}\n")
     problems_in_cat = problems.categories[category]
-    problems_in_cat.sort (lambda x, y: cmp (x['Problem'], y['Problem']))
+    problems_in_cat.sort (key=lambda problem: problem['Problem'])
     for problem in problems_in_cat:
       text = problem.text_without_number_focus ()
       outfile.write ("  \\item \\htmlref{%s}{Problem.%d}\n" %
@@ -436,7 +430,7 @@ Note that each problem may be classified under several categories.
 def make_category_list (problems, outname):
   """Creates LaTeX file with list of categories."""
 
-  outfile = open (outname, "w")
+  outfile = open (outname, "w", encoding="utf-8")
   if front_page_links_to_problems: outfile.close (); return
   outfile.write (auto_disclaimer + """
 \\html{%
@@ -465,7 +459,7 @@ or
   catnum = 0
   for category in problems.category_list ():
     catnum += 1
-    outfile.write ("  \\item \htmlref{%s}{Category.%d}\n" % (category, catnum))
+    outfile.write ("  \\item \\htmlref{%s}{Category.%d}\n" % (category, catnum))
   outfile.write ("""
 \\end{itemize}
 }% \\html
@@ -494,21 +488,21 @@ def grab_bibitems (bblfile):
 
   bibitems = {'_begin': "", '_commands': "", '_end': ""}
   key = None
-  for line in fileinput.input (bblfile):
-    ## Store lines for later use.
-    if beginbiblio_rec.match (line):
-      bibitems['_begin'] += line
-    elif newcommand_rec.match (line):
-      bibitems['_commands'] += line
-    elif endbiblio_rec.match (line):
-      bibitems['_end'] += line
-      break
-    elif bibitem_rec.match (line):
-      match = bibitem_rec.match (line)
-      key = match.group (1)
-      bibitems[key] = line
-    elif key is not None:
-      bibitems[key] += line
+  with open (bblfile, encoding='utf-8') as bibliography:
+    for line in bibliography:
+      ## Store lines for later use.
+      if beginbiblio_rec.match (line):
+        bibitems['_begin'] += line
+      elif newcommand_rec.match (line):
+        bibitems['_commands'] += line
+      elif endbiblio_rec.match (line):
+        bibitems['_end'] += line
+        break
+      elif (match := bibitem_rec.match (line)):
+        key = match.group (1)
+        bibitems[key] = line
+      elif key is not None:
+        bibitems[key] += line
   return bibitems
 
 ##############################################################################
@@ -526,17 +520,16 @@ def find_cites (problems, auxfile):
   each problem to the list of references cited by that problem."""
 
   problem = None
-  for line in fileinput.input (auxfile):
-    if problem_marker_rec.match (line):
-      match = problem_marker_rec.match (line)
-      problem = problems[int (match.group (1))]
-      problem.cites = []
-    elif citation_rec.match (line):
-      match = citation_rec.match (line)
-      if problem is not None:
-        problem.cites.append (match.group (1))
-      else:
-        warnings.warn ("Citation %s used before a problem began; potentially dangerous" % match.group (1), TOPPWarning)
+  with open (auxfile, encoding='utf-8') as aux:
+    for line in aux:
+      if (match := problem_marker_rec.match (line)):
+        problem = problems[int (match.group (1))]
+        problem.cites = []
+      elif (match := citation_rec.match (line)):
+        if problem is not None:
+          problem.cites.append (match.group (1))
+        else:
+          warnings.warn ("Citation %s used before a problem began; potentially dangerous" % match.group (1), TOPPWarning)
   for problem in problems.values ():
     ## Sort and remove duplicate citations
     problem.cites.sort ()
@@ -549,8 +542,9 @@ def find_cites (problems, auxfile):
 tempfile = 'temp.tex'
 
 def run_pandoc(infile, outfile, title, prefix = ''):
-  print 'pandoc %s -> %s' % (infile, outfile)
-  tex = prefix + open(infile, 'r').read()
+  print ('pandoc %s -> %s' % (infile, outfile), flush=True)
+  with open(infile, encoding='utf-8') as source:
+    tex = prefix + source.read()
   tex = re.sub(r'%begin{latexonly}(?:.|\n)*?%end{latexonly}', '', tex)
   tex = re.sub(r'\\label\s*{((Problem|Category)\.(\d+)|problems by number|categorized problem list)}', '', tex)
   tex = re.sub(r'\\author\s*{((?:[^{}]|{[^{}]*})*)}', r'\\subsubsection*{\1}', tex)
@@ -575,7 +569,7 @@ def run_pandoc(infile, outfile, title, prefix = ''):
   cites = {}
   def bibitem(match):
     cites[match.group(2)] = match.group(1)
-    return '\item[\label{%s}]' % match.group(1)
+    return r'\item[\label{%s}]' % match.group(1)
   tex = re.sub(r'\\bibitem\s*\[([^][]*)\]\s*{([^{}]*)}', bibitem, tex)
   def cite(match):
     out = []
@@ -588,15 +582,20 @@ def run_pandoc(infile, outfile, title, prefix = ''):
   tex = re.sub(r'\\cite\s*(?:\[([^][]*)\]\s*)?{([^{}]*)}', cite, tex)
   def includegraphics(match):
     #run ("convert figs/%s.pdf html/%s.png" % (match.group(2), match.group(2)))
-    run ("cp figs/%s.png html/%s.png" % (match.group(2), match.group(2)))
+    image = match.group(2) + '.png'
+    run (['cp', os.path.join('figs', image), os.path.join('html', image)])
     return match.group(0)[:-1] + '.png}'
   tex = re.sub(r'\\includegraphics\s*(?:\[([^][]*)\]\s*)?{([^{}]*)}', includegraphics, tex)
   #print tex
-  temp = open(tempfile, 'w')
-  temp.write(tex)
-  temp.close()
-  os.system ("%s -d pandoc.defaults -i %s -o %s -M title=%s" % (pandoc, tempfile, outfile, repr(title)))
-  os.remove(tempfile)
+  with open(tempfile, 'w', encoding='utf-8') as temp:
+    temp.write(tex)
+  try:
+    subprocess.run ([
+      pandoc, '-d', 'pandoc.defaults', '-i', tempfile, '-o', outfile,
+      '-M', 'title=' + title
+    ], check=True)
+  finally:
+    os.remove(tempfile)
 
 ##############################################################################
 

@@ -1,4 +1,4 @@
-#!/d/edemaine/bin/python
+#!/usr/bin/env python3
 
 """Remove whitespace from \\url{...} commands.
 
@@ -23,10 +23,11 @@ Written by Erik Demaine on March 9, 2002.
 import os, re, string, sys
 
 url_rec = re.compile (r"\\url\{[^{}]*\}", re.MULTILINE)
+whitespace_table = str.maketrans ("", "", string.whitespace)
 
 def remove_whitespace (urlspec):
   """Remove whitespace from a given string (such as '\\url{...}')."""
-  return string.translate (urlspec, string.maketrans ("", ""), string.whitespace)
+  return urlspec.translate (whitespace_table)
 
 def fix_string (text):
   """Remove whitespace from \\url{...} commands in a given string."""
@@ -35,30 +36,30 @@ def fix_string (text):
 def replace_file (filename):
   """Remove whitespace from contents of a file, and replace that file.
 
-  The file is specifed by name.  The original is renamed with an extra ~
+  The file is specified by name.  The original is renamed with an extra ~
   suffix, and then the original name is written with the new contents.
   If the latter operation fails, the file is renamed back.
   """
-  file = open (filename, "r")
-  text = file.read ()
-  file.close ()
+  with open (filename, encoding="utf-8", errors="surrogateescape", newline="") as file:
+    text = file.read ()
   text = fix_string (text)
-  os.rename (filename, filename + "~")
+  backup = os.fsdecode (filename) + "~"
+  os.replace (filename, backup)
   try:
-    file = open (filename, "w")
-    file.write (text)
-    file.close ()
-  except IOError:
-    os.rename (filename + "~", filename)
+    with open (filename, "w", encoding="utf-8", errors="surrogateescape", newline="") as file:
+      file.write (text)
+  except OSError:
+    os.replace (backup, filename)
     raise
 
 def replace_args ():
   """Calls replace_file with the script's arguments."""
   if len (sys.argv) <= 1:
-    print """Usage: python remove_url_spaces.py filename.bbl ...
+    print ("""Usage: python3 remove_url_spaces.py filename.bbl ...
 Removes whitespace from \\url{...} commands in the specified files.
-Backups are stored in filename.bbl~."""
+Backups are stored in filename.bbl~.""")
   else:
-    map (replace_file, sys.argv[1:])
+    for filename in sys.argv[1:]:
+      replace_file (filename)
 
 if __name__ == '__main__': replace_args ()

@@ -89,5 +89,5 @@ if [ "$1" = bibtex ]; then
   shift
   bibtex "$@"
 else
-  python "$TEXLIVEONFLY" -a "-interaction=nonstopmode" "$@"
+  python3 "$TEXLIVEONFLY" -a "-interaction=nonstopmode" "$@"
 fi
