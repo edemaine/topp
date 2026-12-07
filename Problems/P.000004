@@ -1,25 +1,38 @@
 * Number: 4
 * Problem: Union of Fat Objects in 3D
 * Statement:
-What is the complexity of the union of ``fat'' objects
+What is the complexity of the union of $n$ ``fat'' objects
 in $\R^3$?
+For example, one standard setting~\cite{es-cufop-00,aps-sugo-08}
+considers convex objects of constant description complexity with a
+bounded ratio of circumradius to inradius.
 * Origin: Uncertain, pending investigation.
-* Status/Conjectures: Open. 
-Conjectured to be nearly quadratic.
+* Status/Conjectures: Open.
+Conjectured to be nearly quadratic, e.g., $O(n^{2+\epsilon})$
+for any $\epsilon > 0$.
 * Partial and Related Results:
-The Minkowski sum of polyhedra of $n$ vertices
-with the (Euclidean) unit ball
-has complexity $O(n^{2+\epsilon})$~\cite{as-pckum-99},
-as does
-the union of $n$ congruent cubes~\cite{pss-ucc3d-01}.
-It is widely believed the same should hold true
-for \emph{fat} objects, those with a bounded ratio of
-circumradius to inradius, as it does in $\R^2$~\cite{es-cufop-00}.
+In $\R^3$, an $O(n^{2+\epsilon})$ bound (for any $\epsilon > 0$) is
+known for the union of:
+\begin{itemize}
+\item the Minkowski sums of $n$ pairwise-disjoint triangles (e.g., the
+      faces of polyhedra with $n$ vertices) with the Euclidean unit
+      ball~\cite{as-pckum-99};
+\item $n$ congruent cubes~\cite{pss-ucc3d-01};
+\item $n$ tetrahedra of arbitrary sizes whose solid angles are all
+      bounded below by a fixed positive constant, and hence also $n$
+      cubes of arbitrary side lengths~\cite{es-uft3d-09}.
+\end{itemize}
+In $\R^2$, the analogous nearly linear bound $O(n^{1+\epsilon})$ (for
+any $\epsilon > 0$) holds for the union of $n$ fat convex objects of
+constant description complexity~\cite{es-cufop-00}.
+For a broader survey of union complexity bounds, including fat objects
+in $\R^2$ and $\R^3$, see~\cite{aps-sugo-08}.
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances:
 \cite{mo-cgc42-01}
 * Categories: combinatorial geometry
 * Entry Revision History:
-J. O'Rourke, 1 Aug. 2001; 1 Jan. 2003 (B. Aronov comment).
+J. O'Rourke, 1 Aug. 2001; 1 Jan. 2003 (B. Aronov comment);
+R. Pinho \& E. Demaine, 4 Dec. 2026.
 ---------------------------------------------------------
