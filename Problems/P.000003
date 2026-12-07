@@ -9,16 +9,18 @@ Conjectured to be nearly quadratic.
 * Partial and Related Results:
 There is a gap between
 a lower bound of $\Omega(n^2)$ and an upper bound that is
-essentially cubic~\cite{s-atubl-94} for the Euclidean case
-(and yet is
-quadratic for polyhedral metrics for points in 3D~\cite{bsty-vdhdc-98}).
-The ``level sets'' of the Voronoi diagram of lines, given by the union of
-a set of cylinders, indeed has near-quadratic complexity~\cite{as-pckum-00}. 
-If the lines have at most $c$ distinct orientations, then the complexity is 
+essentially cubic~\cite{s-atubl-94} for the Euclidean case.
+For polyhedral convex distance functions, however, the complexity is
+known to be nearly quadratic: $O(n^2 \alpha(n) \log n)$ and
+$\Omega(n^2 \alpha(n))$~\cite{ckstw-vdlpc-98}.
+In the Euclidean case, the ``level sets'' of the Voronoi diagram of
+lines, given by the union of a set of cylinders, have near-quadratic
+complexity~\cite{as-pckum-00}.
+If the lines have at most $c$ distinct orientations, then the complexity is
 $O(c^3 n^{2 + \epsilon})$ for any $\epsilon > 0$~\cite{ks-3devd-03}.
-A recent result~\cite{g-lbvdl-21} gives a lower bound of 
-$\Omega(n^{\lceil 2d / 3 \rceil})$ for lines in dimensions $d > 2$, 
-which matches the previously stated lower bound for $d = 3$.
+In $d \ge 3$ dimensions, Glisse~\cite{g-lbvdl-21} gives a lower bound
+of $\Omega(n^{\lceil 2d / 3 \rceil})$ for $n$ non-intersecting lines,
+matching the $\Omega(n^2)$ lower bound for $d = 3$.
 * Related Open Problems:
 This problem is closely related to Problem~\ref{Problem.2},
 because points moving in the plane with constant velocity yield
@@ -28,5 +30,6 @@ straight-line trajectories in space-time.
 \cite{mo-cgc42-01}
 * Categories: Voronoi diagrams
 * Entry Revision History:
-J. O'Rourke, 2 Aug. 2001; 13 Dec. 2001; J. Mallen, 4 Sep. 2025.
+J. O'Rourke, 2 Aug. 2001; 13 Dec. 2001; J. Mallen, 4 Sep. 2025;
+E. Demaine, 7 Dec. 2026.
 ---------------------------------------------------------
