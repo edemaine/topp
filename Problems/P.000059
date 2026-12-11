@@ -36,6 +36,10 @@ It is conjectured in~\cite{do-prpcp1-03} that, as with the
 equilateral triangle case, no finite partition achieves the
 optimal ratio, but rather optimality can be approached as
 closely as desired as the number of pieces goes to infinity.
+
+When pieces may be nonconvex and have curved boundaries, Damian and
+O'Rourke~\cite{do-prpcp2-04} attain the optimal ratio
+$(1+\sqrt{2})/2$ with a partition into $13$ pieces.
 * Categories: packing, meshing
 * Entry Revision History:
 J. O'Rourke, 16 Aug. 2004.
