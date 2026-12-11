@@ -22,21 +22,20 @@ dimensional analogs of this question?
 
 * Origin: Posed by R. Nandakumar and N. Ramana Rao, June 2007.
 
-* Status/Conjectures: Open. 
-The originators tend to believe every convex polygon allows a
-fair convex partition into $n$ pieces for any $n$.
-There have been recent advances in 2010: 
-Aronov and Hubard
-% http://arxiv.org/abs/1010.4611
-\cite{ah-cevsa-10},
-and independently Karasev
-% http://arxiv.org/abs/1011.4762v2
-\cite{k-esm-10},
-have established the conjecture for any prime power, $n=p^k$.
-% http://arxiv.org/abs/1002.0122
-% http://arxiv.org/abs/1012.3106
-% http://arxiv.org/abs/0812.2241v2
-% http://arxiv.org/abs/0812.2241v6
+* Status/Conjectures: The existence question has been solved affirmatively.
+Akopyan, Avvakumov, and Karasev~\cite[Theorem~1.1]{aak-cfp-26} proved
+that every planar convex body can be partitioned into any integer
+number $n \ge 2$ of convex pieces of equal area and equal perimeter
+(extending earlier proofs for prime powers $n = p^k$ by Aronov and
+Hubard~\cite{ah-cevsa-10} and independently Karasev~\cite{k-esm-10}).
+More generally, in $\mathbb{R}^d$ ($d \ge 2$), they proved that every
+convex body can be partitioned into any $n \ge 2$ convex pieces of
+equal volume and equal surface area (equalizing any $d-1$ absolutely
+continuous measures and one continuous function of convex
+bodies)~\cite[Theorem~7.1]{aak-cfp-26}.
+The optimization questions (minimizing total cut length or sum of
+perimeters) and higher-dimensional analogs equalizing multiple
+non-additive functions remain open.
 
 * Partial and Related Results:
 
@@ -65,5 +64,5 @@ of a weaker result---that any polygon allows fair partitioning for any $n$
 * Appearances:<none>
 * Categories: polygons, partitioning
 * Entry Revision History:
-R. Nandakumar and N. Ramana Rao, 14 Jul 2007, 17 Sep 2007; J. O'Rourke, 1 Jan 2009; 23 Jan 2009; 30 Dec 2010, 16 Oct 2020.
+R. Nandakumar and N. Ramana Rao, 14 Jul 2007, 17 Sep 2007; J. O'Rourke, 1 Jan 2009; 23 Jan 2009; 30 Dec 2010, 16 Oct 2020; R. Pinho, 11 Dec. 2026.
 ---------------------------------------------------------
