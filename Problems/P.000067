@@ -9,21 +9,33 @@ call it a \emph{fair convex partitioning}.
 Given any positive integer $n$, can any convex polygon 
 be convex fair partitioned into $n$ pieces?
 
-How does one find a fair convex partition that minimizes the total length
-of the cut segments, or minimizes the sum of the perimeters of the pieces?
+If the answer is ``Not always,'' 
+how does one decide the possibility of such a partitioning 
+for a given polygon and a given $n$? 
+And if a fair convex partition exists for a specific polygon,
+how does one find a fair partitioning
+that minimizes the total length of the cut segments,
+or minimizes the sum of the perimeters of the pieces?
 
 And finally, what could one say about higher 
 dimensional analogs of this question?
 
 * Origin: Posed by R. Nandakumar and N. Ramana Rao, June 2007.
 
-* Status/Conjectures: The planar existence question is solved. Akopyan, Avvakumov,
-and Karasev~\cite{aak-cfp-26}, Theorem~1.1, prove that every planar
-convex body has a convex partition into any prescribed number of pieces
-with equal areas and equal perimeters. The optimization and
-higher-dimensional questions are separate. Earlier results of
-Aronov and Hubard~\cite{ah-cevsa-10} and Karasev~\cite{k-esm-10}
-established the existence assertion for prime-power numbers of pieces.
+* Status/Conjectures: The existence question has been solved affirmatively.
+Akopyan, Avvakumov, and Karasev~\cite[Theorem~1.1]{aak-cfp-26} proved
+that every planar convex body can be partitioned into any integer
+number $n \ge 2$ of convex pieces of equal area and equal perimeter
+(extending earlier proofs for prime powers $n = p^k$ by Aronov and
+Hubard~\cite{ah-cevsa-10} and independently Karasev~\cite{k-esm-10}).
+More generally, in $\mathbb{R}^d$ ($d \ge 2$), they proved that every
+convex body can be partitioned into any $n \ge 2$ convex pieces of
+equal volume and equal surface area (equalizing any $d-1$ absolutely
+continuous measures and one continuous function of convex
+bodies)~\cite[Theorem~7.1]{aak-cfp-26}.
+The optimization questions (minimizing total cut length or sum of
+perimeters) and higher-dimensional analogs equalizing multiple
+non-additive functions remain open.
 
 * Partial and Related Results:
 
@@ -52,5 +64,5 @@ of a weaker result---that any polygon allows fair partitioning for any $n$
 * Appearances:<none>
 * Categories: polygons, partitioning
 * Entry Revision History:
-R. Nandakumar and N. Ramana Rao, 14 Jul 2007, 17 Sep 2007; J. O'Rourke, 1 Jan 2009; 23 Jan 2009; 30 Dec 2010, 16 Oct 2020.
+R. Nandakumar and N. Ramana Rao, 14 Jul 2007, 17 Sep 2007; J. O'Rourke, 1 Jan 2009; 23 Jan 2009; 30 Dec 2010, 16 Oct 2020; R. Pinho, 11 Dec. 2026.
 ---------------------------------------------------------
