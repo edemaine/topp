@@ -2,35 +2,35 @@
 * Number: 74
 * Problem: Slicing Axes-Parallel Rectangles
 * Statement: 
-Let us say that two rectangles in the place are
+Let us say that two rectangles in the plane are
 independent if both their $x$- and $y$-axis projections are disjoint.  A
 set of rectangles is then independent if the rectangles are pairwise
 independent.  Suppose that a collection of axes-parallel rectangles
 contains no independent set of size $m$ or greater.  What is the minimal
 number, $f(m)$, of horizontal and vertical lines needed to slice every
-rectangle in the collection?
+rectangle in the collection? Count a line that meets a rectangle
+only along its boundary as a slice.
 * Origin: Vincent Vatter, Jun 2009.
-* Status/Conjectures: 
-It was known that $f(m)$ exists and is at most exponential.
-An advance was made
-in 2010 by
-Werner and Lenz, 
-who established a quadratic upper bound, $O(m^2)$,
-in~\cite{wl-pbrsn-10}.
-They also uncovered a long history of the problem under
-other names, e.g., ``$d$-separated interval piercing.''
-In fact, the result was already established by Tardos and Karolyi
-earlier.  See the cited paper for more details.
+* Status/Conjectures:
+Solved. For $m\geq 1$, $f(m)=2(m-1)$.
+The two projections of a rectangle form a separated $2$-interval on
+separate copies of the real line. Independent rectangles correspond to
+disjoint $2$-intervals, and a piercing point on either line corresponds
+to a vertical or horizontal line. As Pablo Sober\'on pointed out,
+Kaiser's Theorem~1.4~\cite{k-tdi-97} applies and gives
+$f(m)\leq 2(m-1)$.
 
-But, as pointed out by Pablo Sober\'on,
-apparently an earlier result~\cite[Thm.~1.4]{k-tdi-97},
-established $f(m) \le 2 m$.
-This largely solves the problem.
-
+For the lower bound, take the three rectangles
+$[0,2]\times[0,2]$, $[1,3]\times[4,6]$, and $[4,5]\times[1,5]$.
+Every pair has intersecting projections on at least one axis, yet
+neither axis has a point common to all three projections. Take $m-1$ translated
+copies whose projections are disjoint between copies on both axes.
+An independent set uses at most one rectangle per copy, and each copy
+needs at least two lines.
 * Motivation: <none>
-* Partial and Related Results: The problem arises in the study of
-permutation classes, see~\cite{v-spc-08}, where
-it was proved that $f(m)$ exists and is at most exponential.
+* Partial and Related Results:
+Vatter~\cite{v-spc-08} gave an exponential bound in his study of
+permutation classes. The later preprint~\cite{wl-pbrsn-10} was withdrawn.
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances: <none>
