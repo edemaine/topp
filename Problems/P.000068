@@ -42,19 +42,22 @@ which establishes that, as conjectured, the problem is NP-complete.
 
 The posed problem has no free cells, and in fact the labels are
 all in a rectangular board $R$.  This seems the most interesting
-specific variant, for it is left possible in~\cite{bbddefkst-orcp-07}
-that, if there is a solution for $R$, it is ``uniquely rollable.''
-They establish that there are boards with labeled and
+specific variant, for~\cite{bbddefkst-orcp-07} conjectured that, if
+there is a solution for $R$, it is ``uniquely rollable'' (verified for
+boards with side lengths at most~$8$).
+They established that there are boards with labeled and
 \emph{blocked} (i.e., forbidden) cells for which rollable
-Hamiltonian cycles are not unique, but they leave open fully labeled boards.
-The uniquely-rollable conjecture is settled for all boards
-with side lengths at most 8.
+Hamiltonian cycles are not unique.
+De Biasi~\cite{db-rct-12} disproved the uniquely rollable conjecture
+with a fully labeled $30 \times 9$ rectangle admitting two distinct
+rollable Hamiltonian cycles, and proved NP-completeness for rollable
+Hamiltonian cycles on labeled boards with blocked cells (and no free cells).
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances: \cite{do-op05-06}; see above.
 * Categories:
 combinatorial geometry
 * Entry Revision History:
-J. O'Rourke, 17 Jul 2007; 2 Feb 2012.
-Luka Uljaj, 3 Dec 2026, preprint on spanning-path complexity.
+J. O'Rourke, 17 Jul 2007; 2 Feb 2012; R. Pinho \& E. Demaine, 11 Dec. 2026;
+L. Uljaj, 3 Dec. 2026.
 ---------------------------------------------------------
