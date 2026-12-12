@@ -6,11 +6,16 @@ algorithm significantly simpler than that of Chazelle~\cite{c-tsplt-91a}?
 * Origin: Implicit since Chazelle's 1990 linear-time algorithm.
 * Status/Conjectures: Open.
 * Partial and Related Results:
-Simple randomized algorithms that are close to linear-time
+Simple randomized algorithms that are close to linear time
 are known~\cite{s-sfira-91},
-and a recent randomized linear-time
-algorithm~\cite{agr-lttsp-00} avoids much of the intricacies
+and a randomized linear-time
+algorithm~\cite{agr-lttsp-00} avoids many of the intricacies
 of Chazelle's algorithm.
+
+For an $n$-vertex polygon with $h \ge 1$ holes, Chan~\cite{c-tphot-26}
+gives an optimal deterministic $O(n + h \log h)$-time triangulation
+algorithm, but it uses Chazelle's simple-polygon algorithm as a
+black-box subroutine.
 * Related Open Problems:
 Relatedly, is there a simple linear-time algorithm for
 computing a shortest path in a simple polygon, without
@@ -20,5 +25,5 @@ first applying a more complicated triangulation algorithm?
 \cite{mo-cgc42-01}
 * Categories: triangulations
 * Entry Revision History:
-J. O'Rourke, 2 Aug. 2001; 28 Aug. 2001.
+J. O'Rourke, 2 Aug. 2001; 28 Aug. 2001; R. Pinho, 3 Dec. 2026.
 ---------------------------------------------------------
