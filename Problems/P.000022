@@ -6,21 +6,36 @@ be found in subquadratic time?
 * Origin: Mitchell [?].
 * Status/Conjectures: Open.
 * Partial and Related Results:
-The algorithm of \cite{mrw-mlpop-92} takes near-quadratic time in the
-worst case. Mitchell, Polishchuk, and Sysikaski~\cite{mps-mlpr-14}
-prove that the exact unrestricted-orientation problem is 3SUM-hard,
-even in rectilinear domains with holes. Thus a truly subquadratic
-algorithm would imply one for 3SUM. They also give a subquadratic-time
-approximation algorithm for the unrestricted problem.
+The best known exact algorithm is that of Mitchell, Rote, and
+Woeginger~\cite{mrw-mlpop-92}, which runs in near-quadratic
+$O(n^2 \alpha^2(n) \log n)$ time in the worst case.
+Mitchell, Polishchuk, and Sysikaski~\cite{mps-mlpr-14} proved that
+determining the unrestricted-orientation link distance (even deciding
+whether a $3$-link path exists, Theorem~2.1, or obtaining a
+$(2-\varepsilon)$-approximation, Corollary~2.2) is 3SUM-hard via a reduction
+from finding three collinear points on three parallel lines, even in
+rectilinear domains with holes.
+Although the base 3SUM problem was solved in truly subquadratic time in
+October 2026 (see Problem~\ref{Problem.11}), it remains open whether
+exact 2D minimum-link paths can be found in subquadratic time.
+Mitchell, Polishchuk, and Sysikaski~\cite[Theorem~2.7]{mps-mlpr-14} also gave
+a subquadratic-time $O(\sqrt{h})$-approximation algorithm running in
+$O(n \sqrt{h} + n \log n + h^{3/2} \log h)$ time for an $n$-vertex polygonal
+domain with $h$ holes.
 
 In three dimensions, Kostitsyna, L\"offler, Polishchuk, and
-Staals~\cite{klps-ocmlpp-17} prove NP-hardness for unrestricted
-minimum-link paths in polyhedral domains.
-* Related Open Problems: <none>
+Staals~\cite{klps-ocmlpp-17} proved that computing an unrestricted
+minimum-link path in a polyhedral domain (and similarly on a terrain) is
+weakly NP-hard via a reduction from 2-Partition (Corollary~12) and admits no
+FPTAS unless $\mathrm{P} = \mathrm{NP}$, while admitting a PTAS (Theorem~15).
+Whether the 3D problem is strongly NP-hard or admits a pseudopolynomial-time
+algorithm remains open.
+* Related Open Problems:
+Problem~\ref{Problem.11} (3SUM-hard problems).
 * Reward: <none>
 * Appearances:
 \cite{mo-cgc42-01}
 * Categories: shortest paths
 * Entry Revision History:
-J. O'Rourke, 2 Aug. 2001.
+J. O'Rourke, 2 Aug. 2001; R. Pinho \& E. Demaine, 12 Dec. 2026.
 ---------------------------------------------------------
