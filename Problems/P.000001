@@ -27,6 +27,12 @@ in the limit).
 * Reward: <none>
 * Appearances:
 \cite{mo-cgc42-01}
+
+For the convex-polygon Steiner variant, Eppstein and Hadizadeh
+\cite[Theorem 1.1]{eh-mwstip-26} give an example where one interior
+Steiner point yields a lower weight than any triangulation using only
+boundary Steiner points. They ask whether the convex-polygon variant
+admits a polynomial-time algorithm.
 * Categories: triangulations
 * Entry Revision History:
 J. O'Rourke, 31 Jul. 2001; J. O'Rourke, 3 Jan. 2006.
