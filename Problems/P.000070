@@ -10,13 +10,15 @@ the edges of the graph is at most $t$ times the Euclidean distance
 between them.
 See below for the definition of the Yao-Yao graph.
 * Origin: \cite{wl-dsbdw-02}(?)
-* Status/Conjectures: The answer depends on the number of cones.
-With the standard common orientation of the cones, Li and
-Zhan~\cite{lz-eayys-16} prove that $YY_{2k}$ has bounded stretch for
-every fixed $k \ge 42$. Jin, Li, and Zhan~\cite{jlz-oyy-18} prove that
-for every fixed odd number of cones at least three, the stretch is
-unbounded over planar point sets. In particular, the conjecture that
-$YY_k$ is a spanner for every sufficiently large $k$ is false.
+* Status/Conjectures: Mostly solved: the answer depends on the parity of
+the number of cones $k$ (with a common cone orientation).
+Li and Zhan~\cite{lz-eayys-16} proved that $YY_k$ is a spanner for every
+even $k \ge 84$, whereas Jin, Li, and Zhan~\cite{jlz-oyy-18} proved that
+$YY_k$ is not a spanner for any odd $k \ge 3$.
+Together with the small-$k$ results below, only the $30$ even values
+$k = 8$, $10$, $12$, $14$, $16$, $18$, $20$, $22$, $24$, $26$, $28$, $30$,
+$32$, $34$, $38$, $40$, $44$, $46$, $50$, $52$, $56$, $58$, $62$, $64$,
+$68$, $70$, $74$, $76$, $80$, and $82$ remain open.
 * Partial and Related Results:
 The Yao graph $Y_k$~\cite{y-cmstk-82} is defined as follows. At each node $u$,
 any $k$ equally-separated rays originated at $u$ define $k$ cones. In
@@ -32,17 +34,17 @@ of nodes as follows.
 At each node $u$, all \emph{incoming} edges from each cone are discarded, 
 except for the shortest one $\overrightarrow{vu}$. 
 And now the result is treated as an undirected graph.
-Damian, Molla, and Pinciu~\cite{dmp-spayg-09} construct $YY_4$ graphs
-with arbitrarily large stretch. El Molla's $YY_6$ counterexample works
-in convex position and is reproduced by Damian, Iacono, and
-Winslow~\cite[Section~3]{diw-sptt-20}. Bauer and Damian~\cite{bd-icss-13}
-prove bounded stretch for $YY_{6k}$ for every $k\ge 6$, which includes
-some even cone counts below~84.
+Damian, Molla, and Pinciu~\cite{dmp-spayg-09} showed that $YY_4$ is not
+a spanner, and El Molla showed that $YY_6$ is not a spanner even in
+convex position (reproduced in~\cite[Section~3]{diw-sptt-20}).
+Bauer and Damian~\cite{bd-icss-13} proved that $YY_{6k}$ is a spanner
+for every $k \ge 6$ (covering multiples of $6$ from $36$ up to~$78$
+below Li and Zhan's threshold of~$84$).
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances: <none>
 * Categories:
 spanners, geometric graphs
 * Entry Revision History:
-J. O'Rourke, 29 Dec. 2008.
+J. O'Rourke, 29 Dec. 2008; R. Pinho \& E. Demaine, 11 Dec. 2026.
 ---------------------------------------------------------
