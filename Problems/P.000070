@@ -25,10 +25,12 @@ any $k$ equally-separated rays originated at $u$ define $k$ cones. In
 each cone, choose the shortest edge $uv$ among all edges from $u$,
 if there are any, and add a directed edge $\overrightarrow{uv}$ to $Y_k$.
 The undirected $Y_k$ is a spanner for every $k \ge 4$
-with a common cone orientation. Bose et al.~\cite{bddossw-pi2ay-10}
-proved this for $k=4$, and Barba et al.~\cite{bbdfkorstvxx-nisry-15}
+with a common cone orientation: Bose et al.~\cite{bddossw-pi2ay-10}
+proved this for $k=4$ and $k \ge 7$ (improving earlier bounds for larger~$k$),
+Damian and Raudonis~\cite{dr-ygstg-12} proved this for $k=6$,
+and Barba et al.~\cite[Theorem~4]{bbdfkortvx-nisry-15}
 completed the classification by proving a stretch bound of $2+\sqrt{3}$
-for $Y_5$ (Theorem~4).
+for $k=5$.
 The Yao-Yao graph $YY_k$~\cite{wl-dsbdw-02} starts
 with the directed Yao graph, and reduces the maximum degree
 of nodes as follows.
