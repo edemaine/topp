@@ -1,40 +1,63 @@
 ---------------------------------------------------------
 * Number: 74
-* Problem: Slicing Axes-Parallel Rectangles
+* Problem: Slicing Axis-Parallel Rectangles
 * Statement: 
-Let us say that two rectangles in the plane are
-independent if both their $x$- and $y$-axis projections are disjoint.  A
+Call two rectangles in the plane \emph{independent}
+if both their $x$- and $y$-axis projections are disjoint.  A
 set of rectangles is then independent if the rectangles are pairwise
-independent.  Suppose that a collection of axes-parallel rectangles
+independent.  Suppose that a collection of axis-parallel rectangles
 contains no independent set of size $m$ or greater.  What is the minimal
-number, $f(m)$, of horizontal and vertical lines needed to slice every
-rectangle in the collection? Count a line that meets a rectangle
-only along its boundary as a slice.
+number $f(m)$ of horizontal and vertical lines needed to slice (hit) every
+rectangle in the collection?
 * Origin: Vincent Vatter, Jun 2009.
 * Status/Conjectures:
-Solved. For $m\geq 1$, $f(m)=2(m-1)$.
-The two projections of a rectangle form a separated $2$-interval on
-separate copies of the real line. Independent rectangles correspond to
-disjoint $2$-intervals, and a piercing point on either line corresponds
-to a vertical or horizontal line. As Pablo Sober\'on pointed out,
-Kaiser's Theorem~1.4~\cite{k-tdi-97} applies and gives
-$f(m)\leq 2(m-1)$.
+Solved: $f(m) = 2(m-1)$ for all $m \ge 1$.
+For closed rectangles (where a line meeting a rectangle only along its
+boundary counts as a slice), the $x$- and $y$-projections of each rectangle
+form a separated $2$-interval on two disjoint copies of the real line;
+independent rectangles correspond to pairwise disjoint $2$-intervals, and
+a piercing point on either line corresponds to a vertical or horizontal line.
+Tardos~\cite[Theorem~1.2]{t-t2ita-95} proved that any family of separated
+$2$-intervals with at most $\nu$ pairwise disjoint members can be pierced by
+at most $2\nu$ points, which gives $f(m) \le 2(m-1)$.
+Kaiser~\cite[Theorem~1.4]{k-tdi-97} generalized this bound to separated
+$d$-intervals (at most $(d^2 - d)\nu$ piercing points), again showing
+$f(m) \le 2(m-1)$ for $d = 2$.
 
-For the lower bound, take the three rectangles
-$[0,2]\times[0,2]$, $[1,3]\times[4,6]$, and $[4,5]\times[1,5]$.
-Every pair has intersecting projections on at least one axis, yet
-neither axis has a point common to all three projections. Take $m-1$ translated
-copies whose projections are disjoint between copies on both axes.
-An independent set uses at most one rectangle per copy, and each copy
-needs at least two lines.
+K\'arolyi and Tardos~\cite[Theorem~2.6]{kt-pcmi-96} gave a matching lower
+bound of $d\nu$ for separated $d$-intervals, yielding $f(m) \ge 2(m-1)$ for
+$d = 2$.
+Concretely, for $d = 2$, the three rectangles
+$[0,1] \times [0,1]$, $[0,1] \times [2,3]$, and $[2,3] \times [0,3]$
+(Figure~\ref{rectangle-slicing})
+have pairwise intersecting projections on at least one axis, yet neither axis
+has a point common to all three projections, so piercing them requires at
+least two lines.
+Translating $m-1$ copies of this construction along a diagonal so that
+their axial projections are disjoint gives a collection with no independent
+set of size~$m$ requiring at least $2(m-1)$ lines.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%Figure Begin
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.5\linewidth]{rectangle-slicing}
+\caption{Three rectangles with pairwise intersecting axial projections
+(so no two are independent) that cannot be sliced by a single horizontal or
+vertical line.}
+\label{rectangle-slicing}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%Figure End
 * Motivation: <none>
 * Partial and Related Results:
-Vatter~\cite{v-spc-08} gave an exponential bound in his study of
-permutation classes. The later preprint~\cite{wl-pbrsn-10} was withdrawn.
+The problem arises in the study of permutation classes~\cite{v-spc-08},
+where Vatter proved that $f(m)$ exists and is at most exponential.
+Werner and Lenz~\cite{wl-pbrsn-10} later gave an $O(m^2)$ upper bound and
+uncovered the earlier literature on separated $d$-interval piercing (including
+K\'arolyi and Tardos~\cite{kt-pcmi-96}, Tardos~\cite{t-t2ita-95}, and
+Kaiser~\cite{k-tdi-97}), after which their preprint was withdrawn.
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances: <none>
 * Categories: combinatorial geometry
 * Entry Revision History:
-V. Vatter, 24 June 2009; J.O'Rourke, 16 Mar. 2012; P. Sober\'on, 3 May 2012.
+V. Vatter, 24 June 2009; J. O'Rourke, 16 Mar. 2012; P. Sober\'on, 3 May 2012; R. Pinho \& E. Demaine, 12 Dec. 2026.
 ---------------------------------------------------------

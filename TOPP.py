@@ -540,9 +540,12 @@ def run_pandoc(infile, outfile, title, prefix = ''):
   tex = re.sub(r'\\cite\s*(?:\[([^][]*)\]\s*)?{([^{}]*)}', cite, tex)
   def includegraphics(match):
     #run ("convert figs/%s.pdf html/%s.png" % (match.group(2), match.group(2)))
-    image = match.group(2) + '.png'
-    run (['cp', os.path.join('figs', image), os.path.join('html', image)])
-    return match.group(0)[:-1] + '.png}'
+    for ext in ('.svg', '.png'):
+      image = match.group(2) + ext
+      if os.path.exists (os.path.join('figs', image)):
+        run (['cp', os.path.join('figs', image), os.path.join('html', image)])
+        return match.group(0)[:-1] + ext + '}'
+    raise FileNotFoundError ("Missing figure %s (.svg or .png) in figs/" % match.group(2))
   tex = re.sub(r'\\includegraphics\s*(?:\[([^][]*)\]\s*)?{([^{}]*)}', includegraphics, tex)
   #print tex
   with open(tempfile, 'w', encoding='utf-8') as temp:
