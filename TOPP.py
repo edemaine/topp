@@ -1,18 +1,16 @@
 #!/usr/bin/env python3
 
-import fileinput, glob, os, re, shutil, subprocess, sys, warnings
+import fileinput, glob, os, re, subprocess, sys, warnings
 from collections import UserDict, UserList
 import remove_url_spaces
 
-home_url = "http://cs.smith.edu/~orourke/TOPP/"
-public_html = "/Users/orourke/public_html/TOPP/"
 front_page_links_to_problems = 1
 warning_file = open ("warnings", "w+", encoding="utf-8")
 #latex2html = "/Users/edemaine/Packages/bin/latex2html"
 #if not os.path.exists (latex2html): latex2html = "latex2html"
 pandoc = 'pandoc'
 #latex = 'latex'
-latex = ['pdflatex']
+latex = ['pdflatex', '-interaction=nonstopmode']
 bibtex = ['bibtex']
 
 ## Netlify
@@ -33,10 +31,8 @@ def main ():
   make_category_list (problems, "tex/category_list.tex")
   subprocess.run ([*latex, 'master'], check=True)
   find_cites (problems, "master.aux")
-  # BibTeX can write a usable bibliography while reporting errors in individual entries.
   run ([*bibtex, 'master'],
-       "Warning", "Error", "couldn't open", "Repeated", "^ : ", "^I", "You're",
-       check=False)
+       "Warning", "Error", "couldn't open", "Repeated", "^ : ", "^I", "You're")
   remove_url_spaces.replace_file ("master.bbl")
   bibitems = grab_bibitems ("master.bbl")
   make_problems_latex (problems, "tex/problems.tex", "tex", bibitems)
@@ -87,13 +83,12 @@ def main ():
   run (['chmod', '-R', 'a+rX', 'html'], check=False)
   #run ("chgrp -R topp Welcome && chmod -R g+rwX Welcome")
 
-  if len (sys.argv) > 1:
-    print ("Copying files into public_html...")
-    #run ("cp -d -p Welcome/* %s" % public_html)
-    copy_files ("html/*", public_html)
-
   if warning_file.tell () > 0:
-    print ("*** Warnings from TOPP.py are in the file 'warnings'.  Please inspect. ***")
+    warning_file.flush ()
+    warning_file.seek (0)
+    sys.stderr.write (warning_file.read ())
+    print ("*** Warnings from TOPP.py are shown above and saved in 'warnings'. ***", file=sys.stderr)
+    sys.exit (1)
 
 ##############################################################################
 
@@ -161,43 +156,6 @@ def run (command, *keep, check=True):
         warning_file.write (line)
   if check and process.returncode:
     raise subprocess.CalledProcessError (process.returncode, command)
-
-def copy_files (src_spec, dest_dir):
-  """Copy multiple files specified by glob pattern to target directory.
-
-  Attempts to preserve mode and modification times, and produces one unique
-  warning if this happens.
-
-  Doesn't preserve links of any kind, but that seems safest in the context
-  of LaTeX2HTML's hard links.
-
-  """
-  if not os.path.isdir (dest_dir):
-    warnings.warn ("%r is not a directory; failing to copy %r there" %
-                   (dest_dir, src_spec), TOPPWarning)
-    return
-  for src in glob.glob (src_spec):
-    dest = os.path.join (dest_dir, os.path.basename (src))
-    try:
-      shutil.copyfile (src, dest)
-      ## like shutil.copy but without preserving mode or anything
-    except OSError as e:
-      warnings.warn ("Failed to copy %r to %r: %s" % (src, dest, e),
-                     TOPPWarning)
-    else:
-      try:
-        copygroup (src, dest)
-        shutil.copymode (src, dest)
-        shutil.copystat (src, dest)
-      except OSError:
-        warnings.warn ("Unable to preserve some modes and/or modification "
-                       "times while copying %r to %r" % (src_spec, dest_dir),
-                       TOPPWarning)
-
-def copygroup (src, dest):
-  src_stat = os.stat (src)
-  dest_stat = os.stat (dest)
-  os.chown (dest, dest_stat.st_uid, src_stat.st_gid)
 
 ##############################################################################
 
@@ -528,7 +486,7 @@ def find_cites (problems, auxfile):
       elif (match := citation_rec.match (line)):
         if problem is not None:
           problem.cites.append (match.group (1))
-        else:
+        elif match.group (1) != 'mo-cgc42-01':
           warnings.warn ("Citation %s used before a problem began; potentially dangerous" % match.group (1), TOPPWarning)
   for problem in problems.values ():
     ## Sort and remove duplicate citations
