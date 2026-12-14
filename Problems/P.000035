@@ -20,11 +20,14 @@ one obtain an approximation algorithm with better than $O(\log n)$
 performance ratio?
 
 * Origin: \cite{abfms-ftphwusr-01}
-* Status/Conjectures:
-\cite{abfms-ftphwusr-01} conjecture that the freeze-tag problem
-is NP-hard in the
-Euclidean (or $L_1$) plane.  (They show it to be NP-complete in
-star metrics.)
+* Status/Conjectures: Solved.
+As conjectured in~\cite{abfms-ftphwusr-01}, the planar problem is
+strongly NP-hard under Euclidean distance~\cite{aay-ft2d-17}, and more
+generally under every fixed rational $L_p$ distance ($1 \le p < \infty$,
+including $L_1$) and under $L_\infty$~\cite{ps-ft2d-26}.
+In general metric spaces, K\"onemann, Levin, and Sinha~\cite{kls-dbd-05}
+gave an $O(\sqrt{\log n})$-approximation algorithm.
+Constant-factor approximation remains open.
 * Motivation:
 What is the most efficient way to ``turn on'' a large swarm of
 robots or to distribute to them a secret or a token that 
@@ -38,7 +41,7 @@ For geometric instances ($L_p$ metrics) in fixed dimension,
 they give an efficient PTAS.  For general metric spaces,
 they give an $O(\log n)$-approximation algorithm.  They also
 give improved approximation methods for other special cases (star
-graphs, ultrametrics)
+graphs, ultrametrics).
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances: 
@@ -47,5 +50,5 @@ and by Joseph Mitchell during the open problem session at the
 Fall Workshop on Computational Geometry, Brooklyn, NY, Nov. 2--3, 2001.
 * Categories: optimization; scheduling; robotics
 * Entry Revision History:
-E. Demaine, 20 Nov. 2001; J. Mitchell, 21 Nov. 2001.
+E. Demaine, 20 Nov. 2001; J. Mitchell, 21 Nov. 2001; R. Pinho, 11 Dec. 2026.
 -----------------------------------------------------------
