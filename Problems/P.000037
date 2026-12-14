@@ -20,20 +20,30 @@ columns.''
 * Status/Conjectures: Open.
 * Motivation: <none>
 * Partial and Related Results:
-Let $t(n)$ be the number of fixed $n$-ominoes, counted up to translation.
-Klarner's constant $\lambda$ satisfies
-$$\lim_{n\to\infty}t(n)^{1/n}=\lambda$$
-by~\cite[Thm.~12.3.1]{k-p-97}, so $t(n)=\lambda^{n+o(n)}$.
-Barequet, Rote, and Shalah~\cite{brs-lambda4-16} give
-$\lambda>4.0025$, and Barequet and Shalah~\cite{bs-iubgcpp-22} give
-$\lambda\leq 4.5252$. Bui's preprint~\cite{b-cabnp-26} reports
-$\lambda\leq 4.5238$. The exact value remains open.
+Asymptotically,
+Klarner~\cite[Thm.~12.3.1]{k-p-97} showed
+that the number $t(n)$ of fixed $n$-ominoes (factoring out just translations)
+satisfies $t(n) = \lambda^{n + o(n)}$, i.e.,
+$$\lim_{n \to \infty} [t(n)]^{1/n} = \lambda$$
+for ``Klarner's constant'' $\lambda$.
+Currently it is known that $4.0025 < \lambda \le 4.5238$,
+while the precise value of $\lambda$ remains open
+(empirically $\lambda \approx 4.0626$).
+Barequet, Rote, and Shalah~\cite{brs-lambda4-16} proved the lower bound
+$\lambda > 4.0025$.
+On the upper-bound side, Barequet and Barequet~\cite{bb-ubp-15} proved
+$\lambda < 4.5685$, Barequet and Shalah~\cite{bs-iubgcpp-22} improved to
+$\lambda \le 4.5252$, and Bui~\cite[Theorem~2]{b-cabnp-26} improved to
+$\lambda \le 4.5238$ using a concise system of convolution-type recurrences.
 
-\cite{oeis-a001168} lists the counts of fixed polyominoes, and
-\cite{s-oeis-A000105} lists free polyominoes. Jensen~\cite{j-cp-03}
-enumerated fixed polyominoes through $n=56$, and Barequet and
-Ben-Shachar~\cite{bb-cpr-24} extended the enumeration to $n=70$.
-Their corrigendum~\cite{bbs-cprca-26} corrects the count for $n=67$.
+Exact counts for small~$n$ are cataloged in the OEIS for fixed~\cite{oeis-a001168}
+and free~\cite{s-oeis-A000105} polyominoes.
+Jensen~\cite{j-cp-03} enumerated fixed polyominoes for $n \le 56$, and
+Barequet and Ben-Shachar~\cite{bb-cpr-24} extended the enumeration to
+$n \le 70$ (with a corrigendum~\cite{bbs-cprca-26} correcting the count for
+$n = 67$).
+Most recently, Shirakawa, Kase, and Uehara~\cite{sku-cp72-26} extended the
+exact counts of fixed, chiral (one-sided), and free polyominoes to $n \le 72$.
 See also~\cite{e-gj-poa} for related links.
 * Related Open Problems:
 There are many related problems involving 
@@ -48,5 +58,5 @@ All of these problems are also open.
 * Categories: combinatorial geometry
 * Entry Revision History:
 E. Demaine \& J. O'Rourke, 30 Nov. 2001; E. Demaine, 28 Aug. 2002; 
-G. Barequet, 4 Dec. 2015; J. Mallen, 18 June 2025.
+G. Barequet, 4 Dec. 2015; J. Mallen, 18 June 2025; R. Pinho \& E. Demaine, 14 Dec. 2026.
 ---------------------------------------------------------
