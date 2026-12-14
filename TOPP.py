@@ -518,6 +518,7 @@ def run_pandoc(infile, outfile, title, prefix = ''):
 ''', tex)
   tex = re.sub(r'\\end\s*{thebibliography}', r'\\end{description}', tex)
   tex = re.sub(r'\\newblock\b', r'', tex)
+  tex = re.sub(r'\\epsilon\b', r'\\varepsilon', tex)
   tex = re.sub(r'{\\etalchar{\+}}', r'+', tex)
   tex = re.sub(r"{\\'e}", r'é', tex)
   tex = re.sub(r"{\\'o}", r'ó', tex)
