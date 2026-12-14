@@ -3,7 +3,7 @@
 * Statement:
 Is it true that every two sets of $n$ planar points 
 in general position with the
-same number points on their convex hulls have
+same number of points on their convex hulls have
 compatible triangulations?
 Two triangulations are \emph{compatible} if they have the same
 combinatorial structure, i.e., if their face lattices are
@@ -17,23 +17,32 @@ Conjectured in \cite{aahk-tct-02} to be true.
 * Motivation:
 Morphing.
 * Partial and Related Results:
+Aichholzer et al.~\cite{aahk-tct-02} proved the conjecture when the point
+sets have at most three interior points and verified it for sets of at most
+eight points.
+Bui~\cite[Theorem~7.2]{b-ecdt-25} proved another special case: if one of the
+point sets has a generalized double-circle order type (a convex polygon with
+a shallow inward-bowing convex chain of interior points placed just inside
+each hull edge, generalizing the double circle with one point per edge),
+then a compatible triangulation exists with every other point set having the
+same total and convex-hull sizes, even with a prescribed
+cyclic-order-preserving bijection on the convex hulls.
+
 The answer to the question posed is sometimes {\sc no}
-for points not in general position.
+for points not in general position~\cite{aahk-tct-02}.
 If the bijection between the points is given and fixed, then
 compatible triangulations do not always exist~\cite{s-jttm-87}.
-Aichholzer et al. proved the conjecture when the point sets have at
-most three interior points and verified it for sets of at most eight
-points~\cite{aahk-tct-02}.
-Theorem 7.2 of Bui's preprint~\cite{b-ecdt-25} gives another case:
-if one set has a generalized double-circle order type, then a compatible
-triangulation exists for every other set with the same total and hull
-sizes, even with a prescribed cyclic correspondence on the hulls.
-Compatible triangulations can always be achieved by the
-addition of at most a linear number of Steiner points.
+For simple polygons with a fixed boundary correspondence,
+$\Theta(n^2)$ Steiner points are always sufficient and sometimes
+necessary~\cite{ass-ctsp-93}.
+Without a fixed bijection, compatible triangulations can always be
+achieved by adding at most a linear number of Steiner
+points~\cite{aahk-tct-02}, improved to at most $n/10 + 3$ Steiner points
+by Danciger, Devadoss, and Sheehy~\cite{dds-ctpp-06}.
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances: <none>
 * Categories: triangulations
 * Entry Revision History:
-J. O'Rourke, 1 Jan. 2002.
+J. O'Rourke, 1 Jan. 2002; R. Pinho \& E. Demaine, 14 Dec. 2026.
 ---------------------------------------------------------
