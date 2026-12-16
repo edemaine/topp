@@ -13,34 +13,50 @@ See also \cite{ck-lbsus-89} for some of the history.
 %Rosenstiehl and Tarjan \cite{rt-rplbo-86} asked whether polynomial-size
 %universal sets exist.
 * Status/Conjectures: Open.
-Between $\Theta(n)$ and $\Theta(n^2)$.
+Between $(1.293 - o(1))n$ \cite[Theorem~1]{sss-nupspg-20}
+and $n \cdot 2^{O(\sqrt{\log n})}$ \cite[Theorem~1]{g-alups-26}.
 * Motivation: <none>
 * Partial and Related Results:
 By definition, a universal set of points must have size at least~$n$.
 Chrobak and Karloff \cite{ck-lbsus-89} proved the stronger result that
 any universal set of points must have at least $1.098n$ points.
+This lower bound was improved to $1.235n$ (for sufficiently large~$n$) by
+Kurowski \cite{k-lbnpd-04} and to $(1.293 - o(1))n$ by
+Scheucher, Schrezenmaier, and Steiner \cite[Theorem~1]{sss-nupspg-20}
+(even for stacked triangulations).
 
-On the other side, it is well-known that there are universal sets of
-points of size $O(n^2)$.
-In particular, every planar graph can be drawn on the
-$O(n) \times O(n)$ square grid \cite{fpp-hdpgg-90, s-epgg-90}.
+On the other side, the grid-drawing results of de~Fraysseix, Pach, and
+Pollack \cite{fpp-hdpgg-90} and Schnyder \cite{s-epgg-90} give universal
+sets of points of size $O(n^2)$, namely an $O(n) \times O(n)$
+square grid.
 However, any universal set of points forming a grid
 must have size at least $n/3 \times n/3$ \cite{ck-lbsus-89}.
+Bannister, Cheng, Devanny, and Eppstein \cite{bcde-sups-14} reduced
+universal point sets to superpatterns for $213$-avoiding permutations,
+obtaining an upper bound of $n^2/4 - \Theta(n)$ points.
+Building on that reduction via layered interval representations of
+ordered rooted forests, Gordon \cite[Theorem~1]{g-alups-26} constructed
+universal point sets of size $n \cdot 2^{O(\sqrt{\log n})} = n^{1+o(1)}$.
 
-Stephen Kobourov asks for the smallest value of $n$ for which a universal
+Stephen Kobourov asked for the smallest value of $n$ for which a universal
 point set of size $n$ does not exist.
-He has checked by exhaustive search that there is a universal point set of size
-$n$ for all $n \leq 14$.
+Cardinal, Hoffmann, and Kusters \cite{chk-oupspg-15} showed that a universal
+point set of size~$n$ exists for $1 \le n \le 10$ (Theorem~3) and does not
+exist for $n \ge 15$ (Theorem~1).
+Scheucher, Schrezenmaier, and Steiner \cite[Corollary~3]{sss-nupspg-20}
+settled the question by showing that no universal set of size~$11$ exists
+and that the minimum size for $n = 11$ is~$12$, so $n = 11$ is the smallest
+such value.
 
 It is now known that there is a universal set of $n$ points if
 one bend per edge is permitted~\cite{ellw-usnpo-10}.
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances:
-Posed by Stephen Koborouv during an open-problem session at the DIMACS Workshop
+Posed by Stephen Kobourov during an open-problem session at the DIMACS Workshop
 on Computational Geometry (12th Annual Fall Workshop on Computational
 Geometry), Nov. 2002.
 * Categories: graphs; point sets; graph drawing
 * Entry Revision History:
-E. Demaine, 23 Nov. 2002; 20 Sep. 2003 (thanks to Sergio Cabello); J. O'Rourke, 29 Mar 2010 (thanks to Michael Hoffmann).
+E. Demaine, 23 Nov. 2002; 20 Sep. 2003 (thanks to Sergio Cabello); J. O'Rourke, 29 Mar 2010 (thanks to Michael Hoffmann); R. Pinho \& E. Demaine, 12 Dec. 2026.
 ---------------------------------------------------------
