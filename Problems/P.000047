@@ -9,7 +9,10 @@ A \emph{hinged dissection} is a dissection where the pieces are hinged
 at vertices and the reassembling is achieved by rotating the pieces
 about their hinges in the plane of the polygons.
 * Origin: \cite{ddeff-hdpp-03}, \cite[p.~3]{f-hdst-02}.
-* Status/Conjectures:  Now settled: Hinged dissections exist~\cite{aacddk-hde-08}.  Update to this entry soon.
+* Status/Conjectures: Solved. Abbott et al.~\cite[Theorem 1]{aacddk-hde-12}
+construct a common vertex-hinged dissection for any finite collection of
+equal-area polygons. The same chain of pieces can move continuously in the
+plane between the target shapes without the interiors of its pieces overlapping.
 * Partial and Related Results:
 There are two main partial results.
 First, any two \emph{polyominoes} of the same area
@@ -26,8 +29,11 @@ Both of these results interpret the problem as
 ignoring possible intersections between
 the pieces as they hinge,
 following what Frederickson calls the ``wobbly-hinged'' model.
-This freedom may not be necessary, although this seems not to
-be established in the literature.
+Abbott et al.~\cite[Theorem 9]{aacddk-hde-12} show that a hinged figure
+can be refined so that any two configurations of the refinement are connected
+by a continuous non-self-intersecting motion. For a pair of equal-area
+polygons on a rational grid, their algorithm uses a pseudopolynomial number
+of pieces and takes pseudopolynomial time.
 
 Many specific examples of hinged dissections can be found in \cite{f-hdst-02}.
 * Related Open Problems: <none>
