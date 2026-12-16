@@ -5,13 +5,14 @@ What is the maximum number of combinatorial changes
 possible in a Euclidean Voronoi diagram of a set of $n$ points each moving
 along a line at unit speed in two dimensions?
 * Origin: Unknown (to JOR).  Perhaps Michael Atallah?
-* Status/Conjectures: 
-Long conjectured to be nearly quadratic. Solved now:
-\cite{r-okdt-15}.
-Natan Rubin proved an upper bound of $O(n^{2+\epsilon})$,
-and a quadratic lower bound is known.
+* Status/Conjectures:
+The conjectured near-quadratic bound is established. Natan Rubin
+proved an upper bound of $O(n^{2+\epsilon})$ for every fixed
+$\epsilon>0$~\cite{r-okdt-15}, and a quadratic lower bound is known.
+Whether the maximum is $O(n^2)$ remains open.
 * Partial and Related Results:
-See~\cite{r-okdt-15} for a review of earlier work, now superceded.
+See~\cite{r-okdt-15} for earlier bounds and for the correspondence
+between changes in the Voronoi diagram and its dual Delaunay triangulation.
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances:
