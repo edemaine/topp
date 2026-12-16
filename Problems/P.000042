@@ -14,7 +14,13 @@ An important subproblem here is whether all convex polyhedra have
 vertex-unfoldings;
 a negative answer would also resolve Problem \ref{Problem.9}.
 * Origin: \cite{deeho-vusm-02}
-* Status/Conjectures: Open.
+* Status/Conjectures:
+The general question has a negative answer. Abel, Demaine, and
+Demaine~\cite[Theorems~3 and~4]{add-tcvup-11} construct
+vertex-ununfoldable polyhedra whose graphs are those of convex
+polyhedra. Their examples are also star-shaped.
+The question for convex polyhedra remains open, as does the question
+for polyhedra with convex faces.
 * Motivation: <none>
 * Partial and Related Results:
 All simplicial polyhedra have vertex-unfoldings \cite{deeho-vusm-02}.
