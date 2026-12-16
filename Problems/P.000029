@@ -5,7 +5,7 @@ Can every convex polytope in $\R^3$ be partitioned into tetrahedra
 using only the vertices of the polytope, so that the dual graph has a
 Hamiltonian path?
 * Origin: \cite{ahms-htfr-96}.
-* Status/Conjectures: Open.
+* Status/Conjectures: Open. Solved for maximum vertex degree~$4$~\cite{ah-nvhtc-26}.
 * Partial and Related Results:
 Every convex polygon has such a \emph{Hamiltonian triangulation},
 but not every nonconvex polygon does~\cite{ahms-htfr-96}.
@@ -27,11 +27,16 @@ needed when $m \le 20$, and construct an $84$-point convex polytope
 with no Hamiltonian pulling tetrahedralization (improving the $92$-point
 example of~\cite{cdw-htcp-05}).
 
+Abdul-Hadi~\cite{ah-nvhtc-26} solved the problem for maximum degree~$4$:
+every convex polytope in $\R^3$ whose vertices all have degree at most~$4$
+admits a Hamiltonian tetrahedralization using only its own vertices,
+even allowing nonsimplicial facets and without assuming general position.
+
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances:
 \cite{mo-cgc42-01}
 * Categories: triangulations, polyhedra
 * Entry Revision History:
-J. O'Rourke, 2 Aug. 2001; 13 Dec. 2001; J. Mitchell, 27 Oct. 2005; J. O'Rourke, 30 Sep. 2007; R. Pinho \& E. Demaine, 16 Dec. 2026.
+J. O'Rourke, 2 Aug. 2001; 13 Dec. 2001; J. Mitchell, 27 Oct. 2005; J. O'Rourke, 30 Sep. 2007; R. Pinho, N. Abdul-Hadi, \& E. Demaine, 16 Dec. 2026.
 ---------------------------------------------------------
