@@ -19,7 +19,11 @@ must be added in the worst-case in terms of the number $n$ of pseudosegments.
 Perhaps~\cite{c-lac-00}, \cite{aacs-lalsp-98}, or Boris Aronov?
 * Status/Conjectures: Open.
 * Partial and Related Results:
-Chan~\cite{c-lac-00} has proved an upper bound of $O(n \log n)$.
+For $x$-monotone pseudosegments, Chan~\cite[Theorem~3.3]{c-lac-03}
+obtains $O(n \log n)$ extendible pieces by subdividing at the
+$x$-coordinates of canonical interval endpoints in a segment tree.
+This construction allows cuts away from crossings of the original
+pseudosegments.
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances:
