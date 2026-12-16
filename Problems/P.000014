@@ -7,8 +7,8 @@ less than $\Theta(n \log n)$?
 * Origin: Paterson and Yao~\cite{py-ebsph-90}.
 * Status/Conjectures: Solved by Csaba T\'{o}th~\cite{t-bppdl-09,t-bppdl-11}.
 * Partial and Related Results:
-The upper bound of $O(n\log n)$
-was established by Paterson and Yao~\cite{py-ebsph-90}.
+Paterson and Yao~\cite{py-ebsph-90} give a complete BSP of size
+$O(n\log n)$ and height $O(\log n)$ (Theorem~3).
 T\'{o}th~\cite{t-nbpp-01} improved the
 trivial $\Omega(n)$
 lower bound to
