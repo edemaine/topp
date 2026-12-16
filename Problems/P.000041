@@ -56,13 +56,21 @@ algorithm of Seidel based on fast Fourier transforms runs in $O(n +
 M\log M)$ time \cite{e-lblsp-99}.  The $\Omega(n^2)$ lower bounds
 require exponentially large integers.
 
-A closely related problem does have a subquadratic 
-solution:
-find a minimum element of $X+Y$, the so-called
-\emph{min-convolution} problem,
-posed by Jeff Erickson~\cite{do-op05-06}.
-See~\cite{bcdehilt-ncxy-06} for the result and a discussion of connections
-to the sorting problem.
+Several closely related problems on the $X+Y$ matrix do have
+slightly subquadratic solutions.
+Viewing $X = \langle x_0, \dots, x_{n-1} \rangle$ and
+$Y = \langle y_0, \dots, y_{n-1} \rangle$ as indexed sequences, the
+\emph{$(\min,+)$ convolution} computes the minimum element in each
+antidiagonal of the $n \times n$ matrix $X+Y$: entry $k$ is
+$\min_{i+j=k}(x_i+y_j)$ over $0 \le i, j < n$.
+Answering an open question of Jeff Erickson~\cite{do-op05-06},
+Bremner et al.~\cite{bcdehilt-ncxy-06} give subquadratic real-RAM
+algorithms for both $(\min,+)$ convolution ($O(n^2/\log n)$ time)
+and \emph{$(\mathrm{median},+)$ convolution} (computing the median
+of each antidiagonal of $X+Y$ in $O(n^2(\log\log n)^2/\log n)$ time).
+In the nonuniform linear decision tree model, they obtain
+$O(n\sqrt{n})$ and $O(n\sqrt{n\log n})$ bounds, respectively, using
+Fredman's theorem above.
 
 * Related Open Problems:
 The decision version of this problem---does the set $X+Y$ have $n^2$
@@ -74,5 +82,5 @@ see Problem \ref{Problem.11}.
 * Categories: lower bounds
 * Entry Revision History:
 E. Demaine, 6 June 2002; Jeff Erickson, 20 June 2002;
-J. O'Rourke, 20 Aug. 2006.
+J. O'Rourke, 20 Aug. 2006; R. Pinho \& E. Demaine, 3 Dec. 2026.
 ---------------------------------------------------------
