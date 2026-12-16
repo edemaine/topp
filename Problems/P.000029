@@ -13,17 +13,19 @@ The existence of a Hamiltonian path permits faster rendering
 on a graphics screen via pipelining.
 
 Chin, Ding, and Wang~\cite{cdw-htcp-05} have shown that examples
-exist for which the {\em pulling} tetrahedralization of a convex polytope
+exist for which the \emph{pulling} tetrahedralization of a convex polytope
 is not Hamiltonian.  (A pulling tetrahedralization is obtained by joining
 one vertex (the apex) to all other vertices of the polytope.)  It is open
 if the shelling tetrahedralization may be always Hamiltonian.
 
-For $n$ points in general position with $m$ convex hull vertices,
-Escalona, Fabila-Monroy, and Urrutia~\cite{efu-htsp-17} show that no
-Steiner points are needed if $m \le 20$. Their algorithm takes
-$O(m^{3/2}+n\log n)$ time and adds at most
-$\lfloor(m-2)/2\rfloor-1$ interior Steiner points. They also give an
-$84$-point example with no Hamiltonian pulling tetrahedralization.
+For $n$ points in general position in $\R^3$ with $m$ convex-hull vertices,
+Escalona, Fabila-Monroy, and Urrutia~\cite{efu-htsp-17} give an
+$O(m^{3/2} + n \log n)$-time algorithm that computes a Hamiltonian
+tetrahedralization by adding at most $\lfloor (m-2)/2 \rfloor - 1$
+interior Steiner points. They also prove that no Steiner points are
+needed when $m \le 20$, and construct an $84$-point convex polytope
+with no Hamiltonian pulling tetrahedralization (improving the $92$-point
+example of~\cite{cdw-htcp-05}).
 
 * Related Open Problems: <none>
 * Reward: <none>
@@ -31,5 +33,5 @@ $84$-point example with no Hamiltonian pulling tetrahedralization.
 \cite{mo-cgc42-01}
 * Categories: triangulations, polyhedra
 * Entry Revision History:
-J. O'Rourke, 2 Aug. 2001; 13 Dec. 2001; J. Mitchell, 27 Oct. 2005; J. O'Rourke, 30 Sep. 2007.
+J. O'Rourke, 2 Aug. 2001; 13 Dec. 2001; J. Mitchell, 27 Oct. 2005; J. O'Rourke, 30 Sep. 2007; R. Pinho \& E. Demaine, 16 Dec. 2026.
 ---------------------------------------------------------
