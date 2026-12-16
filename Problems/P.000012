@@ -45,6 +45,13 @@ until the problem was finally solved in optimal $O(\log n)$ amortized time
 by the same authors \cite{bj-dpch-02,j-dpch-02}.
 Both the Chan and the Brodal and Jacob structures support
 extreme-point, tangent, and gift-wrapping queries.
+
+For line-stabbing queries with arbitrary point insertions and deletions,
+Chan~\cite{c-tpdch-12}, Section~2, gives expected query time and amortized
+update time $2^{O(\sqrt{\log\log n\,\log\log\log n})}\log n$.
+For a simple polygonal path, Brewer, Brodal, and Wang~\cite{bbw-dchsp-26},
+Section~3.3, give $O(\log n)$ worst-case line-stabbing
+queries and $O(1)$ worst-case updates at either end of the path.
 * Related Open Problems: Problem~\ref{Problem.63}.
 * Reward: <none>
 * Appearances:
