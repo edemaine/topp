@@ -12,28 +12,31 @@ A grid graph is \emph{solid} if it
 does not have any holes, i.e., its complement in the planar integer lattice
 is connected.
 * Origin:
-\cite{ips-hpgg-82} show that the problem is NP-complete in general
+Itai, Papadimitriou, and Szwarcfiter~\cite{ips-hpgg-82} show that the problem is NP-complete in general
 planar grid graphs. 
 * Status/Conjectures: Open.
 * Motivation: 
 * Partial and Related Results:
-\cite{ul-hcsgg-97} show that Hamiltonicity of a solid grid graph
+Umans and Lenhart~\cite{ul-hcsgg-97} show that Hamiltonicity of a solid grid graph
 can be decided in polynomial time.
 Thus we can decide whether there is a tour of length equal to the
 number of vertices.
 In contrast, deciding Hamiltonicity is NP-hard in general planar grid graphs
 \cite{ips-hpgg-82}.
 
-\cite{abdfms-octtc-01} observe that finding the shortest tour
+Arkin et al.~\cite{abdfms-octtc-01} observe that finding the shortest tour
 is polynomially solvable when restricted to \emph{thin} grid graphs,
 i.e., grid graphs that do not contain an induced $2 \times 2$ square.
 This problem asks about replacing the thin restriction with the
 solid restriction.
 
-\cite{frs-tspsgg-17} give a solid grid graph in which no minimum-component
-cycle cover is contained in a shortest tour (Theorem~2, Figure~2).
-They also show that if a solid grid graph has a cycle cover, some shortest
-tour contains a longest cycle (Theorem~3).
+Fekete, Rieck, and Scheffer~\cite{frs-tspsgg-17} construct a solid grid graph
+in which no cycle cover (2-factor) with the minimum number of components is
+contained in a shortest tour (Theorem~2), and show that connecting such a
+cycle cover can yield tours arbitrarily longer than optimal. On the other
+hand they show that, whenever a solid grid graph has a cycle cover, some
+shortest tour contains a longest cycle (Theorem~3), and conjecture the same
+for all solid grid graphs.
  
 * Related Open Problems: 
 Minimum-Turn Cycle Cover in Planar Grid Graphs
@@ -49,5 +52,5 @@ Mentioned in \cite{abdfms-octtc-01}.
 traveling salesman; optimization; point sets; graphs
 * Entry Revision History:
 S. P. Fekete, 20 Dec. 2003;
-E. Demaine, 16 May 2004.
+E. Demaine, 16 May 2004; R. Pinho \& E. Demaine, 16 Dec. 2026.
 ---------------------------------------------------------
