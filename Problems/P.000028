@@ -15,13 +15,14 @@ of its tetrahedralizations.
 * Partial and Related Results:
 In $\R^2$ the flip graph is connected, providing a
 basis for algorithms to iterate toward the Delaunay triangulation.
-Edelsbrunner et al. and Joe~\cite{epw-tpstd-90,j-ctddt-91} asked whether
-the same holds in $\R^3$ when no four points are coplanar. The question
-remains open for more than eight points.
+Edelsbrunner, Preparata, and West~\cite{epw-tpstd-90} and Joe~\cite{j-ctddt-91}
+asked whether the same holds in $\R^3$ (when no four points are coplanar),
+but the question remains unresolved for $n \ge 9$ points; it is not even known
+whether the flip graph can contain an isolated node.
 
-Khoury~\cite{k-fgeptdc-26} reports a proof of connectivity for configurations of
-four through eight points with no four coplanar. The paths use only
-2-to-3 and 3-to-2 flips and keep every point fixed and present.
+Khoury~\cite[Theorem~1]{k-fgeptdc-26} proved connectivity for all
+configurations of $n \le 8$ points in $\R^3$ with no four coplanar,
+using only 2-to-3 and 3-to-2 flips (keeping all points as vertices).
 
 Settled in the negative for points in $\R^5$ 
 by Santos~\cite{s-pcstd-00},
@@ -50,5 +51,6 @@ J. O'Rourke, 2 Aug. 2001;
 E. Demaine, 10 Dec. 2001;
 J. O'Rourke, 18 Feb. 2002 (thanks to D. Eppstein);
 E. Demaine, 2 Aug. 2004 (thanks to M. Murphy); J. O'Rourke, 20 Aug 2006.
-J. O'Rourke, 22 Dec 2008 (thanks to L. Pournin).
+J. O'Rourke, 22 Dec 2008 (thanks to L. Pournin);
+R. Pinho \& E. Demaine, 16 Dec. 2026.
 ---------------------------------------------------------
