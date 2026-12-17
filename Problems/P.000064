@@ -34,11 +34,32 @@ can be edge-unfolded.)
 The posed question is among the most specific whose answer would
 make progress.
 
-Only a few narrow subclasses of orthogonal polyhedra 
-are known to have grid-unfolding algorithms:  
+Several subclasses of orthogonal polyhedra
+are known to have grid-unfolding algorithms (with no refinement beyond the
+vertex or cube grid), including
 orthotubes, orthostacks of orthogonally convex slabs,
-and orthogonal terrains.
-See~\cite{o-uop-08}.
+well-separated orthotrees, and orthogonal terrains; see~\cite{o-uop-08}.
+Most recently, Damian and Meijer~\cite{dm-eupoc-25} gave a grid-unfolding
+algorithm for all genus-zero polycubes whose horizontal layers are
+orthogonally convex.
+
+Allowing refinement of the grid faces (subdividing each grid face into a
+finer grid of rectangles), a sequence of results reduced the refinement
+needed to unfold all genus-zero orthogonal polyhedra from exponential
+(Damian, Flatland, and O'Rourke~\cite{dfo-euop-07}) to quadratic
+(Damian, Demaine, and Flatland~\cite{ddf-uopqr-14}) to linear
+(Chang and Yen~\cite{cy-uoplr-15}).
+Damian, Demaine, Flatland, and O'Rourke~\cite{ddfo-ug2op-17} then extended
+linear refinement to all orthogonal polyhedra of genus at most~$2$.
+For orthotrees of unit cubes (\emph{polycube trees}),
+Damian and Flatland~\cite{df-uptcr-21} achieved constant ($4 \times 4$)
+refinement.
+
+An \emph{edge zipper unfolding} is a restricted edge unfolding whose cuts
+along cube edges form a single path.
+Demaine, Demaine, Eppstein, and O'Rourke~\cite{ddeo-sphnez-20} constructed
+an infinite family of genus-zero polycubes that admit no edge zipper
+unfolding.
 * Related Open Problems: 
 Problem~\ref{Problem.9}: Edge-Unfolding Convex Polyhedra. \\
 Problem~\ref{Problem.42}: Vertex-Unfolding Polyhedra. \\
@@ -47,5 +68,5 @@ Problem~\ref{Problem.43}: General Unfolding of Nonconvex Polyhedra.
 * Appearances: \cite{do-gfalop-07}
 * Categories: folding and unfolding; polyhedra
 * Entry Revision History:
-J. O'Rourke, 14 Jul 2006, 16 Jul 2007.
+J. O'Rourke, 14 Jul 2006, 16 Jul 2007; R. Pinho \& E. Demaine, 16 Dec. 2026.
 ---------------------------------------------------------
