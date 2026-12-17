@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 395" width="390" height="395">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#333333"/>
+    </marker>
+    <style>
+      .grid { stroke: #e4e7ec; stroke-width: 1; }
+      .axis { stroke: #333333; stroke-width: 1.4; fill: none; }
+      .tick { stroke: #333333; stroke-width: 1.2; }
+      .tick-label { font-family: "Times New Roman", Times, Georgia, serif; font-size: 14px; fill: #333333; }
+      .axis-label { font-family: "Times New Roman", Times, Georgia, serif; font-size: 17px; font-style: italic; fill: #222222; }
+      .rect-name { font-family: "Times New Roman", Times, Georgia, serif; font-size: 18px; font-style: italic; font-weight: bold; }
+      .rect-sub { font-style: normal; font-size: 13px; }
+      .rect-coords { font-family: "Times New Roman", Times, Georgia, serif; font-size: 13px; fill: #1f2937; }
+      .proj-label { font-family: "Times New Roman", Times, Georgia, serif; font-size: 15px; fill: #374151; }
+      .proj-var { font-style: italic; }
+      .proj-bar { stroke-width: 4; stroke-linecap: butt; }
+      .proj-cap { stroke-width: 1.8; }
+    </style>
+  </defs>
+
+  <!-- White background -->
+  <rect x="0" y="0" width="390" height="395" fill="#ffffff"/>
+
+  <!-- Coordinate mapping: origin (0,0) -> (95, 305), scale = 88 px/unit -->
+  <!-- x in [0,3] -> [95, 359], y in [0,3] -> [305, 41] -->
+
+  <!-- Light coordinate grid -->
+  <g class="grid">
+    <line x1="95"  y1="41"  x2="95"  y2="305"/>
+    <line x1="183" y1="41"  x2="183" y2="305"/>
+    <line x1="271" y1="41"  x2="271" y2="305"/>
+    <line x1="359" y1="41"  x2="359" y2="305"/>
+    <line x1="95"  y1="305" x2="359" y2="305"/>
+    <line x1="95"  y1="217" x2="359" y2="217"/>
+    <line x1="95"  y1="129" x2="359" y2="129"/>
+    <line x1="95"  y1="41"  x2="359" y2="41"/>
+  </g>
+
+  <!-- Axes -->
+  <line class="axis" x1="92" y1="305" x2="375" y2="305" marker-end="url(#arrow)"/>
+  <line class="axis" x1="95" y1="308" x2="95"  y2="22"  marker-end="url(#arrow)"/>
+  <text class="axis-label" x="380" y="310">x</text>
+  <text class="axis-label" x="95"  y="15" text-anchor="middle">y</text>
+
+  <!-- X ticks & labels -->
+  <g>
+    <line class="tick" x1="95"  y1="301" x2="95"  y2="309"/>
+    <line class="tick" x1="183" y1="301" x2="183" y2="309"/>
+    <line class="tick" x1="271" y1="301" x2="271" y2="309"/>
+    <line class="tick" x1="359" y1="301" x2="359" y2="309"/>
+    <text class="tick-label" x="95"  y="324" text-anchor="middle">0</text>
+    <text class="tick-label" x="183" y="324" text-anchor="middle">1</text>
+    <text class="tick-label" x="271" y="324" text-anchor="middle">2</text>
+    <text class="tick-label" x="359" y="324" text-anchor="middle">3</text>
+  </g>
+
+  <!-- Y ticks & labels -->
+  <g>
+    <line class="tick" x1="91" y1="217" x2="99" y2="217"/>
+    <line class="tick" x1="91" y1="129" x2="99" y2="129"/>
+    <line class="tick" x1="91" y1="41"  x2="99" y2="41"/>
+    <text class="tick-label" x="84" y="222" text-anchor="end">1</text>
+    <text class="tick-label" x="84" y="134" text-anchor="end">2</text>
+    <text class="tick-label" x="84" y="46"  text-anchor="end">3</text>
+  </g>
+
+  <!-- R1 = [0,1] x [0,1] -->
+  <rect x="95" y="217" width="88" height="88"
+        fill="#93c5fd" fill-opacity="0.55" stroke="#1d4ed8" stroke-width="2.2"/>
+  <text class="rect-name" x="141" y="254" text-anchor="end" fill="#1d4ed8">R</text>
+  <text class="rect-name rect-sub" x="143" y="258" text-anchor="start" fill="#1d4ed8">1</text>
+  <text class="rect-coords" x="139" y="280" text-anchor="middle">[0, 1] &#xD7; [0, 1]</text>
+
+  <!-- R2 = [0,1] x [2,3] -->
+  <rect x="95" y="41" width="88" height="88"
+        fill="#fdba74" fill-opacity="0.55" stroke="#c2410c" stroke-width="2.2"/>
+  <text class="rect-name" x="141" y="78" text-anchor="end" fill="#c2410c">R</text>
+  <text class="rect-name rect-sub" x="143" y="82" text-anchor="start" fill="#c2410c">2</text>
+  <text class="rect-coords" x="139" y="104" text-anchor="middle">[0, 1] &#xD7; [2, 3]</text>
+
+  <!-- R3 = [2,3] x [0,3] -->
+  <rect x="271" y="41" width="88" height="264"
+        fill="#86efac" fill-opacity="0.55" stroke="#15803d" stroke-width="2.2"/>
+  <text class="rect-name" x="317" y="166" text-anchor="end" fill="#15803d">R</text>
+  <text class="rect-name rect-sub" x="319" y="170" text-anchor="start" fill="#15803d">3</text>
+  <text class="rect-coords" x="315" y="192" text-anchor="middle">[2, 3] &#xD7; [0, 3]</text>
+
+  <!-- x-projections below x-axis -->
+  <g>
+    <!-- R1: [0,1] -->
+    <line class="proj-bar" x1="95"  y1="342" x2="183" y2="342" stroke="#1d4ed8"/>
+    <line class="proj-cap" x1="95"  y1="337" x2="95"  y2="347" stroke="#1d4ed8"/>
+    <line class="proj-cap" x1="183" y1="337" x2="183" y2="347" stroke="#1d4ed8"/>
+    <!-- R2: [0,1] -->
+    <line class="proj-bar" x1="95"  y1="356" x2="183" y2="356" stroke="#c2410c"/>
+    <line class="proj-cap" x1="95"  y1="351" x2="95"  y2="361" stroke="#c2410c"/>
+    <line class="proj-cap" x1="183" y1="351" x2="183" y2="361" stroke="#c2410c"/>
+    <!-- R3: [2,3] -->
+    <line class="proj-bar" x1="271" y1="342" x2="359" y2="342" stroke="#15803d"/>
+    <line class="proj-cap" x1="271" y1="337" x2="271" y2="347" stroke="#15803d"/>
+    <line class="proj-cap" x1="359" y1="337" x2="359" y2="347" stroke="#15803d"/>
+    <text class="proj-label proj-var" x="193" y="382" text-anchor="end">x</text>
+    <text class="proj-label" x="194" y="382" text-anchor="start">-projections</text>
+  </g>
+
+  <!-- y-projections left of y-axis -->
+  <g>
+    <!-- R1: [0,1] -->
+    <line class="proj-bar" x1="58" y1="217" x2="58" y2="305" stroke="#1d4ed8"/>
+    <line class="proj-cap" x1="53" y1="217" x2="63" y2="217" stroke="#1d4ed8"/>
+    <line class="proj-cap" x1="53" y1="305" x2="63" y2="305" stroke="#1d4ed8"/>
+    <!-- R2: [2,3] -->
+    <line class="proj-bar" x1="58" y1="41"  x2="58" y2="129" stroke="#c2410c"/>
+    <line class="proj-cap" x1="53" y1="41"  x2="63" y2="41"  stroke="#c2410c"/>
+    <line class="proj-cap" x1="53" y1="129" x2="63" y2="129" stroke="#c2410c"/>
+    <!-- R3: [0,3] -->
+    <line class="proj-bar" x1="44" y1="41"  x2="44" y2="305" stroke="#15803d"/>
+    <line class="proj-cap" x1="39" y1="41"  x2="49" y2="41"  stroke="#15803d"/>
+    <line class="proj-cap" x1="39" y1="305" x2="49" y2="305" stroke="#15803d"/>
+    <g transform="translate(22, 173) rotate(-90)">
+      <text class="proj-label proj-var" x="-35" y="0" text-anchor="end">y</text>
+      <text class="proj-label" x="-34" y="0" text-anchor="start">-projections</text>
+    </g>
+  </g>
+</svg>

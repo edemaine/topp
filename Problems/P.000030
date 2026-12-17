@@ -12,10 +12,22 @@ Another phrasing is that nonincident edges cross exactly once,
 and no incident edges share an interior point.
 * Origin: Conway, late 1960's.
 * Status/Conjectures: Open.
-Conway's conjecture is that the number edges cannot exceed $n$.
+Conway's conjecture is that the number of edges cannot exceed $n$,
+verified for $n \le 16$~\cite[Theorem~1.1]{f-ctcub-26}.
+The best known general upper bound is $\lfloor 5(n-1)/4 \rfloor$
+for $n \ge 5$~\cite[Theorem~1.2]{f-ctcub-26}.
 * Partial and Related Results:
 The upper bound was lowered from $O(n^{3/2})$ to $2n-3$ in~\cite{lps-ctc-95},
 and further lowered to $(3/2)(n-1)$ in~\cite{cn-bgt-00}.
+Fulek and Pach~\cite[Theorem~1]{fp-taiub-19} improved the bound to
+$1.3984n$ for $n > 3$.
+Simon~\cite{s-ctcub-26} and independently Tomar~\cite{t-tnf43-26}
+improved it to $\lfloor 4(n-1)/3 \rfloor$ for $n \ge 4$.
+Filkovi\'c~\cite{f-ctcub-26} gave a computer-assisted proof (with
+Lean-checked SAT certificates) verifying Conway's bound for all graphs
+on at most $16$ vertices (Theorem~1.1) and deducing an upper bound of
+$\lfloor 5(n-1)/4 \rfloor$ for $n \ge 5$, or $\lfloor 5(n-2)/4 \rfloor$
+for bipartite graphs with $n \ge 10$ (Theorem~1.2).
 The conjecture has long been known to be true for straight-line
 thrackles.
 The conjecture was extended in~\cite{cn-bgt-00}
@@ -28,6 +40,7 @@ See~\cite[Sec.~9.5]{bmp-rpdg-05} for a recent discussion and further references.
 \cite{mo-cgc42-01, w-tp-thrackle}
 * Categories: graphs; combinatorial geometry; graph drawing; geometric graphs
 * Entry Revision History:
-J. O'Rourke, 2 Aug. 2001; 13 Dec. 2001; 18 Feb. 2002 (thanks to David Eppstein).
-E. Demaine, 28 May 2002 (thanks to Stephan Wehner); J. O'Rourke, 22 Sep. 2005.
+J. O'Rourke, 2 Aug. 2001; 13 Dec. 2001; 18 Feb. 2002 (thanks to David Eppstein);
+E. Demaine, 28 May 2002 (thanks to Stephan Wehner); J. O'Rourke, 22 Sep. 2005;
+R. Pinho \& E. Demaine, 13 Dec. 2026.
 ---------------------------------------------------------
