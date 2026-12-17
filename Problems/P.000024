@@ -9,17 +9,35 @@ in time nearly linear in $n$?
 The goal is to compute a simplification
 that uses the fewest vertices of the original curve
 while approximating it according to some prescribed error criterion.
-Quadratic-time algorithms have been known for some time
-\cite{cc-apcmn-96} and a recent algorithm achieves time
-$O(n^{4/3+\epsilon})$ for a certain error
-criterion~\cite{av-eaapc-00}.  In practice, the Douglas-Peucker
-algorithm is often used as a heuristic; it can be implemented to run in time
-$O(n\log n)$~\cite{hs-oidpa-94}.
+Classical formulations measure \emph{local} error, requiring each
+shortcut segment of the simplified curve to stay within the error
+threshold of the subcurve it replaces.
+For such criteria, quadratic-time algorithms have long been
+known~\cite{cc-apcmn-96}, and Agarwal and Varadarajan~\cite{av-eaapc-00}
+achieve $O(n^{4/3+\epsilon})$ time for a certain error criterion.
+In practice, the Douglas--Peucker algorithm is often used as a
+heuristic; it can be implemented to run in $O(n\log n)$
+time~\cite{hs-oidpa-94}.
+
+By contrast, \emph{global} error criteria measure the distance between
+the entire original curve and the entire simplified curve at once
+(without requiring each shortcut segment to stay close to the specific
+subcurve it replaces).
+For global undirected Hausdorff distance, van Kreveld, L\"offler, and
+Wiratma~\cite{klw-opshf-18} prove that finding the smallest vertex
+subsequence is NP-hard, even for a non-self-intersecting planar input
+curve.
+Bringmann and Chaudhury~\cite[Theorem~1]{bc-pscc-19} give an
+$O(n^3)$-time algorithm for global Fr\'echet distance in fixed dimension
+(and $O(n^3 d^{O(1)})$ in $\R^d$) under $L_p$ norms; in high dimensions,
+they also give conditional $n^{3-o(1)}$ lower bounds for
+$p \in [1,\infty)$ with $p \neq 2$ for local Hausdorff, local Fr\'echet,
+and global Fr\'echet simplification~\cite[Theorem~2]{bc-pscc-19}.
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances:
 \cite{mo-cgc42-01}
 * Categories: simplification
 * Entry Revision History:
-J. O'Rourke, 2 Aug. 2001.
+J. O'Rourke, 2 Aug. 2001; R. Pinho \& E. Demaine, 6 Dec. 2026.
 ---------------------------------------------------------
