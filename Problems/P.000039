@@ -19,19 +19,50 @@ particularly for $d=2$ and $d=3$.
 Open.
 * Motivation: <none>
 * Partial and Related Results:
-$f_2(n) = O(n^{4/3})~$~\cite{s-cnhep-97,cegsw-ccbac-90,sst-udep-84},
-and
+For planar unit distances, the classical bounds were
+$f_2(n) = O(n^{4/3})$~\cite{sst-udep-84,cegsw-ccbac-90,s-cnhep-97}
+and the square-lattice lower bound
 $f_2(n) = \Omega(n^{1+c/\log\log n})$~\cite{e-sdnp-46}.
-$f_3(n) = O(n^{5/3})$ and
-$f_3(n) = \Omega(n^{4/3} \log \log n)$~\cite{e-sdnpe-60}.  
-For $g_2(n)$, the best result is that 
-$g_2(n) = \Omega(n^{6/7})$~\cite{st-ddp-01}. Erd\H{o}s conjectured that the
-correct answer here is $n/\sqrt{\log n}$; this bound is achieved on the grid. 
+Both bounds were improved by polynomial factors in 2026.
+In May 2026, an OpenAI preprint~\cite[Theorem~1.1]{oai-ppsud-26} disproved
+Erd\H{o}s's planar unit-distance conjecture by constructing point sets
+with $f_2(n) = \Omega(n^{1+\delta})$ for an absolute constant $\delta > 0$
+along an unbounded sequence of sizes.
+Alon et al.~\cite[Theorem~1.1]{abglsstww-rduc-26} gave a simplified,
+human-verified proof of this result.
+Sawin~\cite{s-elbud-26} sharpened the construction to an explicit lower
+bound of $f_2(n) > n^{1.014}$ for arbitrarily large $n$.
+In September 2026, an OpenAI preprint~\cite[Theorem~1.1]{oai-pspud-26}
+proved a power saving on the upper bound, showing
+$f_2(n) = O(n^{4/3 - \delta'})$ for an absolute but nonexplicit constant
+$\delta' > 0$, accompanied by a complete Lean formalization.
+
+For unit distances in three dimensions, Erd\H{o}s~\cite{e-sdnpe-60} proved
+$f_3(n) = \Omega(n^{4/3} \log\log n)$ and $f_3(n) = O(n^{5/3})$.
+Clarkson et al.~\cite{cegsw-ccbac-90} improved the upper bound to
+$O(n^{3/2 + \epsilon})$, and Zahl~\cite{z-b32bu-19} (with erratum by
+Sharir and Zahl~\cite{sz-eb32b-23}) broke the $3/2$ barrier by proving
+$f_3(n) = O(n^{295/197 + \epsilon})$ for any $\epsilon > 0$.
+
+For planar distinct distances, Guth and Katz~\cite{gk-eddp-15}
+proved $g_2(n) = \Omega(n/\log n)$, improving earlier bounds such as
+$\Omega(n^{6/7})$~\cite{st-ddp-01}. The square grid gives
+$g_2(n) = O(n/\sqrt{\log n})$~\cite{e-sdnp-46}, which Erd\H{o}s
+conjectured to be tight, leaving a $\sqrt{\log n}$ gap.
+
+For distinct distances in three dimensions, the integer lattice gives
+$g_3(n) = O(n^{2/3})$~\cite{e-sdnp-46} (and $g_d(n) = O(n^{2/d})$ in
+$\R^d$). In August 2026, Tidor, Yu, and Zakharov~\cite{tyz-eddp3-26}
+proved $g_3(n) = n^{2/3 - o(1)}$, matching the lattice exponent up to
+subpolynomial factors. In September 2026, an OpenAI
+preprint~\cite{oai-heddc-26} presented a proof of the sharp bound
+$g_d(n) = \Omega(n^{2/d})$ for every fixed $d \ge 3$.
 
 * Related Open Problems: <none>
 * Reward: 
 Erd\H{o}s offered \$500 to settle whether 
-$f_2(n) < c n^{1+\epsilon}$ for some $c>0$ and for each $\epsilon>0$,
+$f_2(n) < c n^{1+\epsilon}$ for some $c>0$ and for each $\epsilon>0$
+(refuted as described above),
 and \$500 to settle whether
 $g_2(n) = [1+o(1)] cn/\sqrt{\log n}$.
 % T1G on http://www.math.niu.edu/~rusin/known-math/93_back/prizes.erd
@@ -39,5 +70,5 @@ $g_2(n) = [1+o(1)] cn/\sqrt{\log n}$.
 * Appearances: \cite[pp.~150-1]{cfg-upg-90}.
 * Categories: combinatorial geometry
 * Entry Revision History:
-S. Venkatasubramanian, 12 Feb. 2002.
+S. Venkatasubramanian, 12 Feb. 2002; R. Pinho \& E. Demaine, 17 Dec. 2026.
 ---------------------------------------------------------
