@@ -13,10 +13,10 @@ These lines correspond to vertices of the space of lines that
 avoid the balls' interiors. The complexity of that space is
 relevant to visibility and optimization.
 * Partial and Related Results:
-In~\cite{aaks-laub3-05} it is established that
+Agarwal, Aronov, Koltun, and Sharir~\cite{aaks-laub3-05} established that
 the number is $O(n^{3 + \epsilon})$ for any $\epsilon > 0$.
 The general-position condition matters: for four centers on a
-line, every parallel line at distance one is a common tangent.
+line, every parallel line at distance~$1$ is a common tangent.
 The best lower bound is $\Omega(n^2)$, which can be achieved,
 for example, as follows.
 
@@ -36,16 +36,22 @@ $L_3/L_4$ group, is tangent to four balls.
 This gives $\Omega(n^2)$ lines. The selected tangencies persist
 under a sufficiently small generic perturbation of the centers.
 (The same bound can be achieved with disjoint balls with a similar
-arrangement, but the analysis is slight more complex.)
+arrangement, but the analysis is slightly more complex.)
 
 The problem is also interesting if all balls are
 disjoint; it is not clear if disjointness affects the
 answer asymptotically.
+
+For balls of arbitrary radii, the complexity of the space of free lines
+(and the number of lines tangent to four balls while avoiding the others)
+is nearly settled: Rubin~\cite{r-lab3r-12} extended the $O(n^{3+\epsilon})$
+upper bound to arbitrary-radius balls, while Glisse and
+Lazard~\cite{gl-csfll-12} proved an $\Omega(n^3)$ lower bound.
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances: \cite{aaks-laub3-05}.
 * Categories:
 combinatorial geometry
 * Entry Revision History:
-J. O'Rourke, 25 Aug. 2005.
+J. O'Rourke, 25 Aug. 2005; R. Pinho \& E. Demaine, 17 Dec. 2026.
 ---------------------------------------------------------
