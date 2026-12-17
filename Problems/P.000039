@@ -19,17 +19,27 @@ particularly for $d=2$ and $d=3$.
 Open.
 * Motivation: <none>
 * Partial and Related Results:
-$f_2(n) = O(n^{4/3})~$~\cite{s-cnhep-97,cegsw-ccbac-90,sst-udep-84},
-and
-the square-lattice construction gives
+For planar unit distances, the classical bounds were
+$f_2(n) = O(n^{4/3})$~\cite{sst-udep-84,cegsw-ccbac-90,s-cnhep-97}
+and the square-lattice lower bound
 $f_2(n) = \Omega(n^{1+c/\log\log n})$~\cite{e-sdnp-46}.
-An OpenAI model found configurations with
-$f_2(n) = \Omega(n^{1+\delta})$ for an absolute $\delta>0$ along
-an unbounded sequence of sizes, disproving Erd\H{o}s's planar
-unit-distance conjecture. See Alon et al.~\cite{abglsstww-rduc-26}
-for a human-verified proof.
-$f_3(n) = O(n^{5/3})$ and
-$f_3(n) = \Omega(n^{4/3} \log \log n)$~\cite{e-sdnpe-60}.  
+Both bounds were improved by polynomial factors in 2026.
+In May 2026, an OpenAI preprint~\cite[Theorem~1.1]{oai-ppsud-26} disproved
+Erd\H{o}s's planar unit-distance conjecture by constructing point sets
+with $f_2(n) = \Omega(n^{1+\delta})$ for an absolute constant $\delta > 0$
+along an unbounded sequence of sizes.
+Alon et al.~\cite[Theorem~1.1]{abglsstww-rduc-26} gave a simplified,
+human-verified proof of this result.
+Sawin~\cite{s-elbud-26} sharpened the construction to an explicit lower
+bound of $f_2(n) > n^{1.014}$ for arbitrarily large $n$.
+In September 2026, an OpenAI preprint~\cite[Theorem~1.1]{oai-pspud-26}
+proved a power saving on the upper bound, showing
+$f_2(n) = O(n^{4/3 - \delta'})$ for an absolute but nonexplicit constant
+$\delta' > 0$, accompanied by a complete Lean formalization.
+
+In three dimensions, $f_3(n) = O(n^{5/3})$ and
+$f_3(n) = \Omega(n^{4/3} \log \log n)$~\cite{e-sdnpe-60}.
+
 For $g_2(n)$, the best result is that 
 $g_2(n) = \Omega(n^{6/7})$~\cite{st-ddp-01}. Erd\H{o}s conjectured that the
 correct answer here is $n/\sqrt{\log n}$; this bound is achieved on the grid. 
@@ -46,5 +56,5 @@ $g_2(n) = [1+o(1)] cn/\sqrt{\log n}$.
 * Appearances: \cite[pp.~150-1]{cfg-upg-90}.
 * Categories: combinatorial geometry
 * Entry Revision History:
-S. Venkatasubramanian, 12 Feb. 2002.
+S. Venkatasubramanian, 12 Feb. 2002; R. Pinho \& E. Demaine, 17 Dec. 2026.
 ---------------------------------------------------------
