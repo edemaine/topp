@@ -37,13 +37,26 @@ proved a power saving on the upper bound, showing
 $f_2(n) = O(n^{4/3 - \delta'})$ for an absolute but nonexplicit constant
 $\delta' > 0$, accompanied by a complete Lean formalization.
 
-In three dimensions, $f_3(n) = O(n^{5/3})$ and
-$f_3(n) = \Omega(n^{4/3} \log \log n)$~\cite{e-sdnpe-60}.
+For unit distances in three dimensions, Erd\H{o}s~\cite{e-sdnpe-60} proved
+$f_3(n) = \Omega(n^{4/3} \log\log n)$ and $f_3(n) = O(n^{5/3})$.
+Clarkson et al.~\cite{cegsw-ccbac-90} improved the upper bound to
+$O(n^{3/2 + \epsilon})$, and Zahl~\cite{z-b32bu-19} (with erratum by
+Sharir and Zahl~\cite{sz-eb32b-23}) broke the $3/2$ barrier by proving
+$f_3(n) = O(n^{295/197 + \epsilon})$ for any $\epsilon > 0$.
 
 For planar distinct distances, Guth and Katz~\cite{gk-eddp-15}
-proved $g_2(n) = \Omega(n/\log n)$. The square grid gives
-$g_2(n) = O(n/\sqrt{\log n})$, and the remaining logarithmic
-gap is open.
+proved $g_2(n) = \Omega(n/\log n)$, improving earlier bounds such as
+$\Omega(n^{6/7})$~\cite{st-ddp-01}. The square grid gives
+$g_2(n) = O(n/\sqrt{\log n})$~\cite{e-sdnp-46}, which Erd\H{o}s
+conjectured to be tight, leaving a $\sqrt{\log n}$ gap.
+
+For distinct distances in three dimensions, the integer lattice gives
+$g_3(n) = O(n^{2/3})$~\cite{e-sdnp-46} (and $g_d(n) = O(n^{2/d})$ in
+$\R^d$). In August 2026, Tidor, Yu, and Zakharov~\cite{tyz-eddp3-26}
+proved $g_3(n) = n^{2/3 - o(1)}$, matching the lattice exponent up to
+subpolynomial factors. In September 2026, an OpenAI
+preprint~\cite{oai-heddc-26} presented a proof of the sharp bound
+$g_d(n) = \Omega(n^{2/d})$ for every fixed $d \ge 3$.
 
 * Related Open Problems: <none>
 * Reward: 
