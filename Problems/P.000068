@@ -20,7 +20,8 @@ What is the computational complexity of solving an instance of this problem?
 * Origin: Version posed by O'Rourke at the
 2005 \emph{Canadian Conference on Computational Geometry}~\cite{do-op05-06},
 and subsequently substantially developed and embellished in~\cite{bbddefkst-orcp-07}.
-* Status/Conjectures: Open.
+* Status/Conjectures: Solved: proved NP-complete by Luka Uljaj~\cite{u-sflrrd-26}
+(for Hamiltonian paths; Hamiltonian cycles remain open).
 * Motivation:
 This problem was inspired by van Deventer's
 ``Rolling block mazes''~\cite{vD-rbm-04}.
@@ -36,18 +37,30 @@ which establishes that, as conjectured, the problem is NP-complete.
 
 The posed problem has no free cells, and in fact the labels are
 all in a rectangular board $R$.  This seems the most interesting
-specific variant, for it is left possible in~\cite{bbddefkst-orcp-07}
-that, if there is a solution for $R$, it is ``uniquely rollable.''
-They establish that there are boards with labeled and
+specific variant, for~\cite{bbddefkst-orcp-07} conjectured that, if
+there is a solution for $R$, it is ``uniquely rollable'' (verified for
+boards with side lengths at most~$8$).
+They established that there are boards with labeled and
 \emph{blocked} (i.e., forbidden) cells for which rollable
-Hamiltonian cycles are not unique, but they leave open fully labeled boards.
-The uniquely-rollable conjecture is settled for all boards
-with side lengths at most 8.
+Hamiltonian cycles are not unique.
+De Biasi~\cite{db-rct-12} disproved the uniquely rollable conjecture
+with a fully labeled $30 \times 9$ rectangle admitting two distinct
+rollable Hamiltonian cycles, and proved NP-completeness for rollable
+Hamiltonian cycles on labeled boards with blocked cells (and no free cells).
+
+In December 2026, Uljaj~\cite{u-sflrrd-26} proved that deciding whether
+a standard die admits a Hamiltonian path on a fully labeled rectangle is
+NP-complete, either with a free start or with an upper-left corner start
+(with free or prescribed initial orientation), accompanied by a
+Lean formalization.
+The complexity of deciding whether a fully labeled rectangle admits a
+rollable Hamiltonian cycle remains open.
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances: \cite{do-op05-06}; see above.
 * Categories:
 combinatorial geometry
 * Entry Revision History:
-J. O'Rourke, 17 Jul 2007; 2 Feb 2012.
+J. O'Rourke, 17 Jul 2007; 2 Feb 2012;
+R. Pinho, L. Uljaj, \& E. Demaine, 11 Dec. 2026.
 ---------------------------------------------------------
