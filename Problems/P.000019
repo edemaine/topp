@@ -10,19 +10,21 @@ The lower bound of $\Omega(n^d)$ was nearly
 achieved up to $d=3$~\cite[p.~271]{as-dssga-00},
 but a gap remained for $d \ge 4$.
 Koltun~\cite{k-atubv-01}
-covers $d=4$ and obtains $O(n^{2d-4+\epsilon})$ for general $d$,
+covered $d=4$ with a near-quartic $O(n^{4+\epsilon})$ bound and obtained
+$O(n^{2d-4+\epsilon})$ for general $d \ge 4$ (for any $\epsilon > 0$),
 leaving a gap for $d \ge 5$.
 
-Agarwal, Ezra, and Sharir~\cite[Theorem~2.6 and Section~3.2]{aes-ntbvd-26}
-give an output-sensitive bound for the full decomposition in three
-dimensions and a simpler proof of the near-quartic bound in four
-dimensions. If the three-dimensional arrangement has $\mu$ vertices,
-their bound is $O(n^2+\mu)$ up to subpolynomial factors.
+For $d = 3$ and $d = 4$ (with $n$ constant-complexity semi-algebraic surfaces),
+Agarwal, Ezra, and Sharir~\cite{aes-ntbvd-26} gave a simpler proof of
+Koltun's $O(n^{4+\epsilon})$ bound in $\R^4$ (Section~3.2), an
+$O(n^{3+\epsilon})$ bound for lower envelopes in $\R^4$ (Theorem~3.1),
+and an output-sensitive bound of $O((n^2 + \mu) n^\epsilon)$ in $\R^3$
+when the arrangement has $\mu$ vertices (Theorem~2.6), for any $\epsilon > 0$.
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances:
 \cite{mo-cgc42-01}
 * Categories: combinatorial geometry
 * Entry Revision History:
-J. O'Rourke, 2 Aug. 2001.
+J. O'Rourke, 2 Aug. 2001; R. Pinho \& E. Demaine, 17 Dec. 2026.
 ---------------------------------------------------------
