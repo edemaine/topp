@@ -15,9 +15,10 @@ This problem is one
 of the few from Garey and Johnson~\cite[p.~288]{gj-cigtn-79} whose
 complexity status remains unknown.
 * Partial and Related Results:
-The best approximation algorithms achieve a (large) constant times
-the optimal length~\cite{lk-qgtam-96};
-good heuristics are known~\cite{dmm-naefm-95}.
+Levcopoulos and Krznaric give a constant-factor approximation~\cite{lk-qgtam-96}.
+Remy and Steger~\cite{rs-qptasmwt-09} give a quasi-polynomial-time
+approximation scheme for arbitrary planar point sets.
+Practical heuristics are also known~\cite{dmm-naefm-95}.
 If Steiner points are allowed, again constant-factor
 approximations are known~\cite{e-amwst-94,cl-qrsam-98},
 but it is open to decide even if a minimum-weight Steiner triangulation
