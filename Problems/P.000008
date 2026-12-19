@@ -2,8 +2,8 @@
 * Problem: Linear Programming: Strongly Polynomial?
 * Statement:
 Is linear programming strongly polynomial?
-* Origin: Nimrod Megiddo~\cite{m-ibeap-82}\cite{m-tgpal-83}.
-* Status/Conjectures: Open.
+* Origin: Nimrod Megiddo~\cite{m-ibeap-82,m-tgpal-83}.
+* Status/Conjectures: Solved positively in November 2026 by OpenAI~\cite{oai-splp-26}.
 * Partial and Related Results:
 It is known to be weakly polynomial, that is, polynomial in
 the bit complexity of the input data~\cite{k-palp-80,k-nptal-84a}.
@@ -14,12 +14,24 @@ in strongly polynomial linear time
 (linear in the input size),
 established in dimensions 2 and 3 in~\cite{d-ltatt-84}
 and for all dimensions in~\cite{m-lpltw-84}.
+
+In November 2026, an OpenAI preprint~\cite[Theorem~1]{oai-splp-26} presented
+a deterministic strongly polynomial algorithm for linear programming with
+arbitrary real coefficients, using a number of arithmetic operations
+polynomial in the numbers of variables and constraints, with intermediate
+rational bit lengths polynomial in the binary input length on rational
+inputs. The accompanying Lean formalization verifies the rational case
+(strongly polynomial feasibility and optimization on a fixed rational RAM),
+while the arbitrary-real case is proved only in the preprint. The preprint
+also extends the method to strongly polynomial algorithms for convex
+quadratic programming (monotone linear complementarity) and deterministic
+turn-based mean-payoff games.
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances:
-\cite{mo-cgc42-01}
+Smale's ninth problem (for arbitrary real coefficients)~\cite{s-mpnc-98}; \cite{mo-cgc42-01}.
 * Categories: linear programming
 * Entry Revision History:
 J. O'Rourke, 2 Aug 2001, 16 Jul 2007;
-E. Demaine, 12 Mar 2010.
+E. Demaine, 12 Mar 2010; R. Pinho \& E. Demaine, 16 Dec. 2026.
 ---------------------------------------------------------
