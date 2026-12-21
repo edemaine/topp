@@ -51,6 +51,13 @@ John A. Anderson (\url{johnaa333@netzero.net}) has an unpublished proof
 $$
 r(n,k) \; \ge \; [4  k^2  n]^{1/2 - 2^{2k-2}} \;.
 $$
+Dubickas~\cite[Theorem~1]{d-aetsr-24} gave a published proof of this bound
+(more generally for $m$th roots).
+When the $2k$ radicands ($k \ge 4$) have distinct square-free parts,
+Aymone, Figueredo, Iyer, and T\'afula~\cite[Corollary~1.2]{afit-qlisr-26}
+improved the dependence on $k$ via Rademacher moment estimates, showing that
+the nonzero difference is at least
+$e^{(2^{2k-1}-1)/(2k) - 1/2} (2 k n)^{1/2 - 2^{2k-2}}$.
 %Note that, specializing to $k=2$ yields
 %$$
 %r(n,k) \; \ge \; [16  n]^{1/2 - 2^2}  = \Omega( 1/n^{7/2} ) \;.
@@ -58,8 +65,20 @@ $$
 Cheng et al.~\cite{cmsc-bssrl-09} establish an upper bound on $-\lg r(n,k)$
 of $2^{O(n/\lg n)}\lg n$,
 %~\cite{c-cssrs-06},
-which improves on the above bound $O(2^{2k\lg n})$
+which improves on the above bound $O(2^{2k}\lg n)$
 whenever $n \le c k \lg k$ for some $c$.
+
+For a fixed list of positive integers $a_1, \dots, a_m$,
+Eisenbrand, Haeberle, and Singer~\cite[Theorem~6]{ehs-ibssr-24} applied
+Schmidt's subspace theorem to show that every nonzero integer linear
+combination $E = \sum_{i=1}^m x_i \sqrt{a_i}$ satisfies
+$|E| \ge \gamma (m \max_i |x_i|)^{-2m}$
+(and the exponent $2m$ can be decreased to $m + \epsilon$ for any
+$\epsilon > 0$), where $\gamma > 0$ is an ineffective constant depending
+on $a_1, \dots, a_m$ (and $\epsilon$).
+This bound is singly exponential in $m$ for fixed radicands and nearly tight
+in $\max_i |x_i|$~\cite[Theorem~7]{ehs-ibssr-24}, though whether a number of
+bits polynomial in $k$ and $\lg n$ suffices uniformly remains open.
 
 At the other extreme,
 Qian and Wang \cite{qw-nubdb-05} show an upper bound on $r(n,k)$
@@ -86,9 +105,25 @@ A slight variation on the problem is to ask
 $\sqrt{a} + \sqrt{b}$ be to an integer; 
 Dana Angluin and Sarah Eisenstat~\cite{ae-hc-04} proved
 a bound of $\Theta(1/n^{3/2})$ on this integrality gap.
+For general $k$, Steinerberger~\cite{s-ssrci-24} showed that the minimum
+nonzero distance of $\sum_{i=1}^k \sqrt{a_i}$ ($1 \le a_i \le n$) to an
+integer is $O_k(n^{-c k^{1/3}})$ for an absolute constant $c > 0$, which
+Iyer~\cite{i-dssrm-24} improved to $O_k(n^{-k/2})$.
+Korsky~\cite[Proposition~5.2]{k-iasr-26} gave explicit constructions
+achieving $O_k(n^{-(k-1/2)})$ for $k = 2, 3, 4$ (matching $k = 2$ and
+conjectured for all $k$), and used the subspace theorem to prove an
+ineffective $O_{k,\epsilon}(n^{-k/2+\epsilon})$ bound for approximating any
+real target modulo~$1$~\cite[Theorem~1.1]{k-iasr-26}.
 
 Related, \cite{b-csrpt-91} gives a polynomial-time Monte Carlo algorithm to
 decide whether a sum of radicals is zero.
+For deciding the sign, Allender, B\"urgisser, Kjeldgaard-Pedersen, and
+Miltersen~\cite{abkm-cna-09} reduced the sum of square roots problem to
+$\mathrm{PosSLP}$ and placed it in
+$\mathrm{P}^{\mathrm{PP}^{\mathrm{PP}^{\mathrm{PP}}}} \subseteq \mathrm{C}_4\mathrm{P}$
+(the fourth level of the counting hierarchy),
+improving on the $\mathrm{PSPACE}$ upper bound from the existential theory
+of the reals.
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances:
@@ -102,5 +137,5 @@ E. Demaine, J. O'Rourke, 19 Nov. 2001; J. O'Rourke, 3 Dec. 2001; 13 Aug. 2003;
 18 Aug. 2003; 30 Aug. 2003; 7 Dec. 2003; E. Demaine, 9 Feb. 2004
 (thanks to Raimund Seidel); J. O'Rourke, 10 Mar. 2004; J. Mitchell, 30 Sep. 2004; J. Mitchell, 1 Oct. 2004; J. Mitchell, 27 Oct. 2005;
 J. O'Rourke, 30 Dec. 2005 (thanks to Marc Glisse);
-J. O'Rourke, 16 May 2006; E. Demaine, 9 Sep. 2009.
+J. O'Rourke, 16 May 2006; E. Demaine, 9 Sep. 2009; R. Pinho \& E. Demaine, 14 Dec. 2026.
 ---------------------------------------------------------
