@@ -7,10 +7,9 @@ between two center points increases, can the area of
 their union increase?  
 * Origin: Kneser (1955) and Poulsen (1954).
 * Status/Conjectures:
-Solved by K. Bezdek and R. Connelly.
-See
-\htmladdnormallinkfoot{their web page}{http://www.math.cornell.edu/~connelly/kneser.html}.
-(Update as of 3 Aug. 2000.)
+Solved by Bezdek and Connelly~\cite{bc-pda-02}. The area of the union
+cannot increase under a contraction of the centers, even for disks of
+unequal radii. The area of their common intersection cannot decrease.
 * Partial and Related Results:
 Previously only settled
 in the continuous-motion case
