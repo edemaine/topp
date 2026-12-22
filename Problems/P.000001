@@ -19,10 +19,11 @@ The best approximation algorithms achieve a (large) constant times
 the optimal length~\cite{lk-qgtam-96};
 good heuristics are known~\cite{dmm-naefm-95}.
 If Steiner points are allowed, again constant-factor
-approximations are known~\cite{e-amwst-94,cl-qrsam-98},
-but it is open to decide even if a minimum-weight Steiner triangulation
-exists (the minimum might be approached only
-in the limit).
+approximations are known~\cite{e-amwst-94,cl-qrsam-98}.
+Bishop~\cite[Theorem 1.1]{b-mwstne-20} gives a five-point example
+with three collinear points whose infimum is unattained by any finite
+Steiner triangulation. Attainment for point sets in general position
+remains open.
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances:
