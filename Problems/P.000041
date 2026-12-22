@@ -72,6 +72,11 @@ In the nonuniform linear decision tree model, they obtain
 $O(n\sqrt{n})$ and $O(n\sqrt{n\log n})$ bounds, respectively, using
 Fredman's theorem above.
 
+Mundhra~\cite{m-eaess-25} claims a quadratic-time algorithm in a
+preprint.  For $x_i=i$ and $y_j=nj$ ($0\le i,j<n$), the forward scan
+in Algorithm 1 makes $\Theta(n^3)$ advances.  In row $i$ it scans
+past $i+1$ entries between each successive pair of insertions.
+
 * Related Open Problems:
 The decision version of this problem---does the set $X+Y$ have $n^2$
 unique elements?---is 3SUM-hard \cite{bh-pctmh-01};
