@@ -8,10 +8,15 @@ for $n$ points in $\R^d$?
 * Partial and Related Results:
 The lower bound is $\Omega( n \log f + f )$ for $f$ facets
 (the output size).
-The best upper bound
-to date is $O( n \log f + (nf)^{1-\delta} \log^{O(1)} n )$
+For any fixed dimension, Chan gives the upper bound
+$O( n \log f + (nf)^{1-\delta} \log^{O(1)} n )$
 with $\delta = 1/( \lfloor d/2 \rfloor + 1)$~\cite{c-osrch-96},
 which is optimal for sufficiently small $f$.
+
+For points in general position, Chan, Snoeyink, and Yap give
+$O((n+f)\log^2 f)$ time and $O(n+f)$ space in four
+dimensions~\cite{csy-pddp-97}.  Amato and Ramos give
+$O((n+f)\log^3 f)$ time in five dimensions~\cite{ar-cvddpc-96}.
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances:
