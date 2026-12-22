@@ -36,6 +36,14 @@ It is conjectured in~\cite{do-prpcp1-03} that, as with the
 equilateral triangle case, no finite partition achieves the
 optimal ratio, but rather optimality can be approached as
 closely as desired as the number of pieces goes to infinity.
+A preprint~\cite{k-oarcps-26} reports a proof of this conjecture: the infimum
+of the ratio over all finite convex partitions of the square is
+$1.28868\ldots$, the lower end of the interval above, and it is not attained.
+It also gives a $1169$-piece partition achieving $1.28910$.
+Earlier in 2026, a draft of Kriebel~\cite{k-scrfr-26} gave a $121$-piece partition
+achieving $1.29552$ and reported that the boundary of the square
+can be covered with ratios arbitrarily close to the lower bound,
+leaving the interior open.
 
 When pieces may be nonconvex and have curved boundaries, Damian and
 O'Rourke~\cite{do-prpcp2-04} attain the optimal circularity
