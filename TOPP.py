@@ -509,45 +509,42 @@ def find_cites (problems, auxfile):
 
 tempfile = 'temp.tex'
 
+pandoc_macros = r'''
+\renewcommand{\author}[1]{\subsubsection*{#1}}
+\renewcommand{\and}{, }
+\newenvironment{thebibliography}[1]{\section*{Bibliography}\begin{description}}{\end{description}}
+\newcommand{\newblock}{{}}
+\renewcommand{\epsilon}{\varepsilon}
+\newcommand{\etalchar}[1]{\textsuperscript{#1}}
+\newcommand{\problem}[1]{}
+\newenvironment{htmlonly}{}{}
+'''
+
 def run_pandoc(renderer, infile, outfile, title, prefix = ''):
   print ('pandoc %s -> %s' % (infile, outfile), flush=True)
   with open(infile, encoding='utf-8') as source:
-    tex = prefix + source.read()
+    tex = pandoc_macros + prefix + source.read()
   tex = re.sub(r'%begin{latexonly}(?:.|\n)*?%end{latexonly}', '', tex)
   tex = re.sub(r'\\label\s*{((Problem|Category)\.(\d+)|problems by number|categorized problem list)}', '', tex)
-  tex = re.sub(r'\\author\s*{((?:[^{}]|{[^{}]*})*)}', r'\\subsubsection*{\1}', tex)
-  tex = re.sub(r'\\and\b', ', ', tex)
   tex = re.sub(r'(Problem[\s~]*|)\\ref\s*{Problem\.(\d+)}', r'\\href{P\2.html}{\1\2}', tex)
-  tex = re.sub(r'\\htmlref\s*{([^{}]*)}\s*{Problem\.(\d+)}', r'\\href{P\2.html}{\1}', tex)
   tex = re.sub(r'\\htmlref\s*{([^{}]*)}\s*{([^{}]*)}', (lambda match: '\\href{%s}{%s}' % (match.group(2).replace(' ','_').replace('Problem.','P')+'.html', match.group(1))), tex)
-  tex = re.sub(r'\\htmladdnormallink\s*{([^{}]*)}\s*{([^{}]*)}', r'\\href{\2}{\1}', tex)
   tex = re.sub(r'\\hyperref\s*{([^{}]*)}\s*{([^{}]*)}\s*{([^{}]*)}\s*{([^{}]*)}', (lambda match: '\\href{%s}{%s}' % (match.group(4).replace(' ','_').replace('Problem.','P')+'.html', match.group(1))), tex)
-  tex = re.sub(r'\\begin\s*{thebibliography}\s*{[^{}]*}', r'''
-\\section*{Bibliography}
-\\begin{description}
-''', tex)
-  tex = re.sub(r'\\end\s*{thebibliography}', r'\\end{description}', tex)
-  tex = re.sub(r'\\newblock\b', r'', tex)
-  tex = re.sub(r'\\epsilon\b', r'\\varepsilon', tex)
-  tex = re.sub(r'{\\etalchar{\+}}', r'+', tex)
-  tex = re.sub(r"{\\'e}", r'é', tex)
-  tex = re.sub(r"{\\'o}", r'ó', tex)
-  tex = re.sub(r'{\\"o}', r'ö', tex)
-  tex = re.sub(r'{\\"u}', r'ü', tex)
   cites = {}
   def bibitem(match):
-    label = re.sub(r'[{}]', '', match.group(1))
-    cites[match.group(2)] = label
-    return r'\item[{\label{%s}[%s]}]' % (label, label)
+    label, key = match.group(1), match.group(2)
+    cites[key] = label
+    return r'\item[{\label{%s}[%s]}]' % (key, label)
   tex = re.sub(r'\\bibitem\s*\[([^][]*)\]\s*{([^{}]*)}', bibitem, tex)
   def cite(match):
     out = []
     for part in match.group(2).split(','):
       part = part.strip()
-      if part in cites: part = cites[part]
-      out.append('\\ref{%s}' % part)
+      if part in cites:
+        out.append(r'\href{#%s}{%s}' % (part, cites[part]))
+      else:
+        out.append(part)
     if match.group(1): out.append(match.group(1))
-    return ', '.join(out)
+    return '{}[%s]' % ', '.join(out)
   tex = re.sub(r'\\cite\s*(?:\[([^][]*)\]\s*)?{([^{}]*)}', cite, tex)
   def includegraphics(match):
     #run ("convert figs/%s.pdf html/%s.png" % (match.group(2), match.group(2)))

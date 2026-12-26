@@ -24,6 +24,7 @@ $endif$
     ul > li > p:last-child { margin-bottom: 0; }
     figure { text-align: center; }
     figcaption { text-align: left; }
+    span.smallcaps { font-variant: small-caps; }
   </style>
 $for(css)$
   <link rel="stylesheet" href="$css$">
