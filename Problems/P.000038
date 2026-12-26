@@ -28,7 +28,7 @@ then a compatible triangulation exists with every other point set having the
 same total and convex-hull sizes, even with a prescribed
 cyclic-order-preserving bijection on the convex hulls.
 
-The answer to the question posed is sometimes {\sc no}
+The answer to the question posed is sometimes \textsc{no}
 for points not in general position~\cite{aahk-tct-02}.
 If the bijection between the points is given and fixed, then
 compatible triangulations do not always exist~\cite{s-jttm-87}.
