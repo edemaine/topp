@@ -43,40 +43,15 @@ def main ():
   #run ("cp master.tex Welcome.tex")
   #run ("cp master.aux Welcome.aux")
 
-  header = '\\section*{\\href{./}{The Open Problems Project}}\n\n'
-  #footer = "The Open Problems Project - %s" % time.strftime ("%B %d, %Y")
-  #os.system ("%s -noreuse -split 4 -toc_depth 3 -link 0 -image_type gif -no_math -html_version 3.2,math,latin1,unicode -local_icons -accent_images=normalsize -nofootnode -address '%s' -init_file dot_latex2html-init -custom_titles Welcome.tex" % (latex2html, footer))
-        ## -no_navigation
-  if not os.path.isdir('html'): os.mkdir('html')
-  for probnum in problems.problem_numbers ():
-    problem = problems[probnum]
-    prefix = header
-    if probnum+1 in problems:
-      prefix += '\\textbf{Next:} \\href{P%d.html}{%s}\n\n' % (probnum+1, problems[probnum+1].text_with_number_focus())
-    if probnum-1 in problems:
-      prefix += '\\textbf{Previous:} \\href{P%d.html}{%s}\n\n' % (probnum-1, problems[probnum-1].text_with_number_focus())
-    run_pandoc('tex/P%s.tex' % probnum, 'html/P%s.html' % probnum,
-      'TOPP: ' + problem.text_with_number_focus(), prefix)
+  os.makedirs('html', exist_ok=True)
+  # Pandoc reads and writes files, leaving its two standard streams free
+  # for the Lua filter to talk directly to the same KaTeX process on each page.
+  with subprocess.Popen(['node', 'render-math.mjs'], stdin=subprocess.PIPE,
+                        stdout=subprocess.PIPE) as renderer:
+    make_html(problems, bibitems, renderer)
+  if renderer.returncode:
+    raise subprocess.CalledProcessError(renderer.returncode, renderer.args)
 
-  run_pandoc('tex/problems_by_number.tex', 'html/problems_by_number.html',
-    'TOPP: Numerical List of All Problems', header)
-
-  with open('tex/index_bib.tex', 'w', encoding='utf-8') as indexbib:
-    indexbib.write(bibitems['_begin'])
-    indexbib.write(bibitems['mo-cgc42-01'])
-    indexbib.write(bibitems['_end'])
-  with open('tex/index.tex', 'wb') as index:
-    subprocess.run ([
-      'cat', 'author.tex', 'intro.tex', 'tex/categorized_problem_list.tex',
-      'tex/index_bib.tex', 'acknowledgments.tex'
-    ], stdout=index, check=True)
-  run_pandoc('tex/index.tex', 'html/index.html',
-    'TOPP: The Open Problems Project', '\\section*{The Open Problems Project}')
-  # + '''
-  #<h2>edited by <a href="http://erikdemaine.org/">Erik D. Demaine</a>, <a href="http://www.ams.sunysb.edu/~jsbm/">Joseph~S.~B.~Mitchell</a>, <a href="
-  #''')
-
-  #run ("cp master.ps master.pdf Welcome/")
   run (['cp', 'master.pdf', 'html/'])
   run (['cp', 'Problems/problem.template', 'html/'])
   run (['ln', '-f', '-s', 'index.html', 'html/Welcome.html']) # backward compatibility
@@ -90,6 +65,41 @@ def main ():
     print ("*** Warnings from TOPP.py are shown above and saved in 'warnings'. ***", file=sys.stderr)
     sys.exit (1)
 
+def make_html(problems, bibitems, renderer):
+  header = '\\section*{\\href{./}{The Open Problems Project}}\n\n'
+  #footer = "The Open Problems Project - %s" % time.strftime ("%B %d, %Y")
+  #os.system ("%s -noreuse -split 4 -toc_depth 3 -link 0 -image_type gif -no_math -html_version 3.2,math,latin1,unicode -local_icons -accent_images=normalsize -nofootnode -address '%s' -init_file dot_latex2html-init -custom_titles Welcome.tex" % (latex2html, footer))
+        ## -no_navigation
+  os.makedirs('html', exist_ok=True)
+  for probnum in problems.problem_numbers ():
+    problem = problems[probnum]
+    prefix = header
+    if probnum+1 in problems:
+      prefix += '\\textbf{Next:} \\href{P%d.html}{%s}\n\n' % (probnum+1, problems[probnum+1].text_with_number_focus())
+    if probnum-1 in problems:
+      prefix += '\\textbf{Previous:} \\href{P%d.html}{%s}\n\n' % (probnum-1, problems[probnum-1].text_with_number_focus())
+    run_pandoc(renderer, 'tex/P%s.tex' % probnum, 'html/P%s.html' % probnum,
+      'TOPP: ' + problem.text_with_number_focus(), prefix)
+
+  run_pandoc(renderer, 'tex/problems_by_number.tex', 'html/problems_by_number.html',
+    'TOPP: Numerical List of All Problems', header)
+
+  with open('tex/index_bib.tex', 'w', encoding='utf-8') as indexbib:
+    indexbib.write(bibitems['_begin'])
+    indexbib.write(bibitems['mo-cgc42-01'])
+    indexbib.write(bibitems['_end'])
+  with open('tex/index.tex', 'wb') as index:
+    subprocess.run ([
+      'cat', 'author.tex', 'intro.tex', 'tex/categorized_problem_list.tex',
+      'tex/index_bib.tex', 'acknowledgments.tex'
+    ], stdout=index, check=True)
+  run_pandoc(renderer, 'tex/index.tex', 'html/index.html',
+    'TOPP: The Open Problems Project', '\\section*{The Open Problems Project}')
+  # + '''
+  #<h2>edited by <a href="http://erikdemaine.org/">Erik D. Demaine</a>, <a href="http://www.ams.sunysb.edu/~jsbm/">Joseph~S.~B.~Mitchell</a>, <a href="
+  #''')
+
+  #run ("cp master.ps master.pdf Welcome/")
 ##############################################################################
 
 class Problem (UserDict):
@@ -499,7 +509,7 @@ def find_cites (problems, auxfile):
 
 tempfile = 'temp.tex'
 
-def run_pandoc(infile, outfile, title, prefix = ''):
+def run_pandoc(renderer, infile, outfile, title, prefix = ''):
   print ('pandoc %s -> %s' % (infile, outfile), flush=True)
   with open(infile, encoding='utf-8') as source:
     tex = prefix + source.read()
@@ -555,7 +565,7 @@ def run_pandoc(infile, outfile, title, prefix = ''):
     subprocess.run ([
       pandoc, '-d', 'pandoc.defaults', '-i', tempfile, '-o', outfile,
       '-M', 'title=' + title
-    ], check=True)
+    ], stdin=renderer.stdout, stdout=renderer.stdin, check=True)
   finally:
     os.remove(tempfile)
 

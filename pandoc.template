@@ -28,8 +28,8 @@ $endif$
 $for(css)$
   <link rel="stylesheet" href="$css$">
 $endfor$
-$if(math)$
-  $math$
+$if(katex)$
+  <link rel="stylesheet" href="katex/katex.min.css">
 $endif$
 $for(header-includes)$
   $header-includes$
