@@ -534,11 +534,11 @@ def run_pandoc(renderer, infile, outfile, title, prefix = ''):
   tex = re.sub(r"{\\'o}", r'ó', tex)
   tex = re.sub(r'{\\"o}', r'ö', tex)
   tex = re.sub(r'{\\"u}', r'ü', tex)
-  tex = re.sub(r'{Her}', r'Her', tex)
   cites = {}
   def bibitem(match):
-    cites[match.group(2)] = match.group(1)
-    return r'\item[{\label{%s}[%s]}]' % (match.group(1), match.group(1))
+    label = re.sub(r'[{}]', '', match.group(1))
+    cites[match.group(2)] = label
+    return r'\item[{\label{%s}[%s]}]' % (label, label)
   tex = re.sub(r'\\bibitem\s*\[([^][]*)\]\s*{([^{}]*)}', bibitem, tex)
   def cite(match):
     out = []
