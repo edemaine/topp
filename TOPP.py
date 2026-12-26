@@ -538,7 +538,7 @@ def run_pandoc(renderer, infile, outfile, title, prefix = ''):
   cites = {}
   def bibitem(match):
     cites[match.group(2)] = match.group(1)
-    return r'\item[\label{%s}]' % match.group(1)
+    return r'\item[{\label{%s}[%s]}]' % (match.group(1), match.group(1))
   tex = re.sub(r'\\bibitem\s*\[([^][]*)\]\s*{([^{}]*)}', bibitem, tex)
   def cite(match):
     out = []
