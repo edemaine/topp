@@ -2,7 +2,7 @@
 * Problem: Simple Polygonalizations
 * Statement:
 Can the number of simple polygonalizations of
-a set of $n$ points in the plane be computed in polynomial time?
+a set of $n$ points in the plane be computed in polynomial ($n^{O(1)}$) time?
 A \emph{simple polygonalization} is a
 simple polygon whose vertices are the points.
 * Origin: Uncertain, pending investigation.
@@ -17,11 +17,16 @@ non-crossing Hamilton cycles, this framework yields an $n^{O(\sqrt n)}$
 algorithm for counting them.
 
 Eppstein~\cite{e-nchp-24} shows that all simple polygonalizations can be
-listed in time polynomial in the input size and the number of
-polygonalizations (Theorem~9). Exact counting takes polynomial time
-when the number of interior points of the convex hull is bounded, or
-when deleting a bounded number of points makes the set collinear
-(Section~6).
+listed in output-polynomial time (polynomial in $n$ and the number of
+polygonalizations). The proof shows that, if $m$ denotes the smaller of
+the number of points interior to the convex hull and the minimum number
+of points whose removal leaves a collinear set, then the logarithm of
+the number of simple polygonalizations is $\Theta(m \log \frac{n}{m} + m)$ for
+$m \ge 1$ (and there is at most $1$ polygonalization when $m = 0$).
+Consequently, the logarithm of the count can be approximated to within a
+constant factor in polynomial time, and whenever $m$ is bounded there
+are only $n^{O(m)}$ polygonalizations, so listing them computes the
+exact count in polynomial time.
 
 Certain special cases are known (e.g., for
 computing the number of
@@ -42,5 +47,5 @@ and references to relevant papers.
 \cite{mo-cgc42-01}
 * Categories: polygons; point sets
 * Entry Revision History:
-J. O'Rourke, 2 Aug. 2001; 1 Jan. 2003; J. Mallen, 18 June 2025.
+J. O'Rourke, 2 Aug. 2001; 1 Jan. 2003; J. Mallen, 18 June 2025; R. Pinho \& E. Demaine, 26 Dec. 2026.
 ---------------------------------------------------------
