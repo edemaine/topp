@@ -22,7 +22,11 @@ NETLIFY_CACHE_DIR="$NETLIFY_BUILD_BASE/cache"
 TEXLIVE_DIR="$NETLIFY_CACHE_DIR/texlive"
 TEXLIVE_BIN="$TEXLIVE_DIR/2020/bin/x86_64-linux"
 
-INSTALL_TL_URL="http://mirror.ctan.org/systems/texlive/tlnet/install-tl-unx.tar.gz"
+INSTALL_TL_URLS=(
+  "https://mirror.ctan.org/systems/texlive/tlnet/install-tl-unx.tar.gz"
+  "https://mirrors.mit.edu/CTAN/systems/texlive/tlnet/install-tl-unx.tar.gz"
+  "https://ctan.math.utah.edu/ctan/tex-archive/systems/texlive/tlnet/install-tl-unx.tar.gz"
+)
 INSTALL_TL="$NETLIFY_CACHE_DIR/install-tl-unx.tar.gz"
 
 #if [ ! -f $INSTALL_TL ] ; then
@@ -70,7 +74,18 @@ TEXMFSYSVAR $TEXLIVE_DIR/2020/texmf-var
 if [ ! -e "$INSTALL_TL_SUCCESS" ]; then
   echo "[$0] Installing TeX Live..."
 
-  curl -L "$INSTALL_TL_URL" -o "$INSTALL_TL"
+  downloaded=0
+  for url in "${INSTALL_TL_URLS[@]}"; do
+    if curl -fsSL --retry 3 --retry-delay 2 --retry-all-errors "$url" -o "$INSTALL_TL"; then
+      downloaded=1
+      break
+    fi
+    echo "[$0] Failed to download from $url, trying next mirror..." >&2
+  done
+  if [ "$downloaded" -ne 1 ]; then
+    echo "[$0] Failed to download install-tl from all mirrors." >&2
+    exit 1
+  fi
   tar xf "$INSTALL_TL"
   echo "$TEXLIVE_PROFILE" > texlive.profile
   INSTALL_TL_VERSION="$(tar tf "$INSTALL_TL" | grep -om1 '^install-tl-[0-9]*')"

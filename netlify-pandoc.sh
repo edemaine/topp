@@ -18,7 +18,7 @@ PANDOC_SUCCESS="$NETLIFY_CACHE_DIR/${PANDOC_DEB}-success"
 PANDOC_BIN="$PANDOC_DIR/usr/bin"
 
 if [ ! -e "$PANDOC_SUCCESS" ]; then
-  curl -fsSL "$PANDOC_URL" -o "$PANDOC_DEB"
+  curl -fsSL --retry 5 --retry-delay 2 --retry-all-errors "$PANDOC_URL" -o "$PANDOC_DEB"
   rm -rf "$PANDOC_DIR"
   dpkg -x "$PANDOC_DEB" "$PANDOC_DIR"
   rm -f "$PANDOC_DEB"
