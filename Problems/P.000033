@@ -24,7 +24,7 @@ If this statement is false, however, there still may be a polynomial-time
 algorithm to compute the sign.
 
 To quote 
-\htmladdnormallink{David Eppstein}{http://www.ics.uci.edu/~eppstein/junkyard/open.html}:
+\href{http://www.ics.uci.edu/~eppstein/junkyard/open.html}{David Eppstein}:
 ``A major bottleneck in proving NP-completeness 
 for geometric problems is a mismatch
 between the real-number and Turing machine models of computation:
@@ -42,11 +42,11 @@ proves that $-\lg r(n,k) \leq O(2^{2 k} \lg n)$.  (More generally,
 \cite{bfms-secsb-00, ms-gicsb-00} give finite algorithms to
 compute the sign of algebraic expressions such as sums of square roots,
 which are implemented and used in
-\htmladdnormallinkfoot{LEDA}{http://www.algorithmic-solutions.com/enleda.htm}
-and \htmladdnormallinkfoot{CORE}{http://www.cs.nyu.edu/exact/core/} for
+\href{http://www.algorithmic-solutions.com/enleda.htm}{LEDA}
+and \href{http://www.cs.nyu.edu/exact/core/}{CORE} for
 exact geometric computation.)
 
-John A. Anderson (\url{johnaa333@netzero.net}) has an unpublished proof
+John A. Anderson (\href{mailto:johnaa333@netzero.net}{\texttt{johnaa333@netzero.net}}) has an unpublished proof
 (Aug 2003) of a similar bound:
 $$
 r(n,k) \; \ge \; [4  k^2  n]^{1/2 - 2^{2k-2}} \;.
@@ -129,7 +129,7 @@ of the reals.
 * Appearances:
 \cite{o-6369-81};
 Usenet newsgroup 
-\htmladdnormallinkfoot{sci.math}{http://www.ics.uci.edu/~eppstein/junkyard/small-dist.html}
+\href{http://www.ics.uci.edu/~eppstein/junkyard/small-dist.html}{sci.math}
 25 Dec 90.
 * Categories: numerical computations
 * Entry Revision History:

@@ -11,6 +11,7 @@ warnings
 
 tex
 html
+node_modules/
 
 *.pyc
 
