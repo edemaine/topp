@@ -23,6 +23,19 @@ patterns, i.e., arrangements of items that can be obtained
 by a recursive sequence of edge-to-edge cuts. This result uses
 some nontrivial algebraic methods.
 
+For the concrete ISO~216 paper-size instances of packing A$n$ sheets into
+an A$m$ sheet ($0 \le m \le n \le 10$), Friedrich~\cite{f-afoa-26}
+determines the optimal packing for most pairs, including the largest case
+of packing A10 sheets ($37 \times 26$) into an A0 sheet ($1189 \times 841$):
+an explicit packing of $1038$ rectangles matched by a computer-verified
+upper bound via a dual LP weightmap on unit cells (every integer placement
+has weight at least~$1$, while the total weight is less than~$1039$).
+The complexity of these packings illustrates the challenge of the open
+problem. Friedrich also asks whether this weightmap LP relaxation always
+has integrality gap less than~$1$, and hosts an interactive packing tool
+with certified optimal packings for all pairs ($0 \le m \le n \le 10$) at
+\url{https://www.noel-friedrich.de/forp/}.
+
 * Related Open Problems: 
 What is the complexity of packing a maximal number of unit
 squares in a simple polygon? (Problem \ref{Problem.54})
@@ -36,5 +49,5 @@ erroneous. The precise nature of the difficulty is stated in
 * Categories:
 packing; optimization
 * Entry Revision History:
-S. P. Fekete, 17 Jan. 2004.
+S. P. Fekete, 17 Jan. 2004; R. Pinho \& E. Demaine, 16 Dec. 2026.
 ---------------------------------------------------------

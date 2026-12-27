@@ -237,13 +237,8 @@ FUNCTION {format.title}
 { title empty$
     { "" }
     { url empty$
-        { }
-        { "\htmladdnormallink{" }
-      if$
-      title "t" change.case$
-      url empty$
-        { }
-        { * "}{" * url * "}" * }
+        { title "t" change.case$ }
+        { "\href{" url * "}{" * title "t" change.case$ * "}" * }
       if$
     }
   if$
