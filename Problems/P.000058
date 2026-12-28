@@ -36,10 +36,20 @@ and $6$-colorings for broader families of triangles, including
 $6$-colorings for all except near-isosceles triangles whose
 second-longest side exceeds $0.992076$ times the longest side and whose
 shortest side is less than $1/5$ of the longest side.
+
+For side lengths $1\ge b\ge c$, Agarwal~\cite{a-hnssb-26} gives a
+criterion for when cyclically coloring equal-width parallel strips
+with $k\ge 3$ colors works for a nonobtuse triangle, allowing the width
+to vary.  In particular, for $b=1$ such a $3$-coloring exists if and
+only if $1/c^2\in[1,13]\cup[14,22]\cup[30,31]$.  Combining other
+strip widths with the hexagonal coloring of Aichholzer and
+Perz~\cite{ap-tcep-19} gives a $6$-coloring whenever $c\ge 0.05862$,
+including for obtuse triangles.
 * Related Open Problems: Problem~\ref{Problem.57}.
 * Reward: Ron Graham offers \$50 for a solution.
 * Appearances: \cite{o-cgc46-04}
 * Categories: combinatorial geometry
 * Entry Revision History:
-J. O'Rourke, 15 Aug. 2004; R. Pinho \& E. Demaine, 21 Dec. 2026.
+J. O'Rourke, 15 Aug. 2004; R. Pinho \& E. Demaine, 21 Dec. 2026;
+M. Agarwal, 28 Dec. 2026.
 ---------------------------------------------------------
