@@ -16,10 +16,15 @@ The constant $t$ is the \emph{stretch factor} or \emph{dilation}.
 Bose, Devroye, L\"offler, Snoeyink, and Verma~\cite{bdlsv-adts-11}
 constructed point sets in convex position whose Delaunay triangulation has
 stretch factor greater than $1.5810 > \pi/2 \approx 1.5708$.
-The exact worst-case stretch factor remains open: for points in convex
-position, it lies between $1.5810$~\cite{bdlsv-adts-11} and $1.5949$;
-for general planar point sets, it lies between $1.5932$~\cite{xz-ttbs-11}
-and $1.5949$~\cite[Theorem~1]{mcd-sfpdt-26}.
+The exact worst-case stretch factor for points in convex position
+remains open. A computational example~\cite{mercury-convex-26}
+gives a lower bound of $1.589484539923$.
+For general planar point sets, after the bounds of
+$1.5932$~\cite{xz-ttbs-11} and $1.5949$~\cite[Theorem~1]{mcd-sfpdt-26},
+preprints by Ai~\cite{ai-dstretch-26} and by Mo, Cheng, and
+Ding~\cite{mcd-ramulus-26} report the same exact supremum,
+approximately $1.59349860184618$. The general upper bound also
+applies to points in convex position.
 * Partial and Related Results:
 Chew conjectured that the Delaunay triangulation
 is a $t$-spanner~\cite{c-tapga-89} for some constant~$t$.
@@ -39,6 +44,9 @@ This history suggests the special case posed above.
 For points in convex position, Bose et al.~\cite{bdlsv-adts-11}
 showed that $18$ points suffice to exceed stretch factor $\pi/2 \approx 1.5708$
 and $222$ points exceed $1.5810$.
+A set of $262144$ integer points in strictly convex position
+is supplied with an integer certificate for a vertex pair of
+stretch greater than $1.589484539923$~\cite{mercury-convex-26}.
 On the upper-bound side for convex position, Cui, Kanj, and
 Xia~\cite{ckx-oddtp-09} proved a bound of $2.33$, which Tan, Chen, and
 Jiang~\cite{tcj-rsfd-24} improved to~$1.77$.
