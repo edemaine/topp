@@ -33,6 +33,15 @@ is the inverse Ackermann function.
 For integer coordinates in $\{1, \dots, \Delta\}^2$,
 Sharathkumar~\cite{s-sqabm-13} gave an exact
 $O(n^{3/2+\epsilon} \log(n\Delta))$-time algorithm for any fixed $\epsilon > 0$.
+For $n$ red and $n$ blue points with arbitrary real coordinates,
+a preprint by Ai~\cite{ai-epemb-26} reports a conditional zero-error
+algorithm for exact bipartite matching with expected running time
+$O_\epsilon(n^{9/5+\epsilon})$ for each fixed $\epsilon > 0$ on an exact real RAM.
+The bound assumes an $O_\eta(M^{1+\eta})$-time algorithm for each fixed
+$\eta > 0$ for minimum-cost perfect matching in feasible explicit bipartite
+graphs with real costs ($M$ counts vertices and edges), an augmented static
+additively weighted Voronoi diagram interface, and the specified
+machine simulations of both.
 For $(1+\epsilon)$-approximation, Varadarajan and Agarwal~\cite{va-aabnb-99}
 achieved $O((n/\epsilon)^{1.5} \log^5 n)$ time; Raghvendra and
 Agarwal~\cite{ra-nlta-20} then improved to randomized near-linear
