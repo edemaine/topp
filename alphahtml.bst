@@ -287,7 +287,14 @@ FUNCTION {format.date}
 }
 
 FUNCTION {format.btitle}
-{ title emphasize
+{ title empty$
+    { "" }
+    { url empty$
+        { title emphasize }
+        { "\href{" url * "}{" * title emphasize * "}" * }
+      if$
+    }
+  if$
 }
 
 FUNCTION {tie.or.space.connect}
