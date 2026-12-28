@@ -6,20 +6,22 @@ by an even number of quadrilaterals be partitioned into
 a hexahedral mesh compatible with the surface meshing?~\cite{be-ecct-99}
 * Origin: Uncertain.
 Scott Mitchell in~\cite{m-cqmsw-96}?
-* Status/Conjectures: Settled for straight-edge meshes with nonplanar
-faces~\cite{cs-cachm-06}; open for planar faces.
+* Status/Conjectures: Solved in December 2026 for polyhedral
+$3$-manifolds with strictly convex planar boundary quadrilaterals,
+using convex hexahedra with planar faces~\cite{c-scshm-26}.
 * Partial and Related Results:
 It was known that a topological hexahedral mesh
 exists~\cite{m-cqmsw-96,e-lchmg-96},
 with, in general, curved boundaries, but despite the availability of software
 that extends quadrilateral surface meshes to hexahedral volume meshes,
-it is not known if a ``geometric'' hexahedral mesh can
+it long remained open whether a ``geometric'' hexahedral mesh could
 be achieved, with all cells having planar faces.
 
 Carbonera and Shepherd~\cite{cs-cachm-06} provide an algorithm
-that extends a quadrilateral surface mesh to a hexahedral mesh where all
-the hexahedra have edges that are straight segments.
-In a sense, these hexahedra are intermediate between the 
+that extends a quadrilateral surface mesh of a convex region to a
+hexahedral mesh where all the hexahedra have edges that are straight
+segments.
+In a sense, these hexahedra are intermediate between the
 topological and geometric meshes mentioned above.
 The faces are not necessarily planar, but this is not a
 crucial aspect in some applications, such as fluid dynamics simulations.
@@ -28,8 +30,23 @@ Verhetsel~\cite[Section~6.2]{v-cthmg-24} constructs the first geometric
 hexahedral meshes with planar faces for Schneiders' pyramid and the
 octagonal spindle (tetragonal trapezohedron), preserving their
 prescribed boundary quadrangulations.
-The general question of whether a hexahedral mesh with planar faces
-always exists remains open.
+
+In December 2026, the PolyHex project~\cite{c-scshm-26} proved (with a
+Lean formalization) that a compact, connected, simply connected
+polyhedral $3$-manifold in $\R^3$ whose boundary is tiled face-to-face
+by strictly convex planar quadrilaterals admits a compatible mesh of
+convex hexahedra with planar faces if and only if the total number of
+boundary quadrilaterals is even.
+The solid may be nonconvex and its boundary disconnected, and all
+prescribed boundary vertices, edges, and faces are preserved without
+subdivision.
+A single such mesh can be chosen with rational vertices whenever the
+prescribed vertices are rational, and with at most $385{,}568\,T$
+hexahedra for every tetrahedralization of the solid into $T$ tetrahedra
+that splits each boundary quadrilateral along one diagonal and makes no
+other boundary changes.
+Strict convexity is necessary when each prescribed quadrilateral must
+be a facet of a convex hexahedron.
 * Related Open Problems: See~\cite{be-fcm-01} 
 for extension of the flipping operation
 described in Problem~\ref{Problem.28} to quadrilateral
@@ -39,5 +56,5 @@ and hexahedral meshes.
 \cite{mo-cgc42-01}
 * Categories: meshing
 * Entry Revision History:
-J. O'Rourke, 2 Aug. 2001; 18 Feb. 2002 (thanks to D. Eppstein); J. O'Rourke, 24 Oct. 2006; R. Pinho \& E. Demaine, 28 Dec. 2026.
+J. O'Rourke, 2 Aug. 2001; 18 Feb. 2002 (thanks to D. Eppstein); J. O'Rourke, 24 Oct. 2006; R. Pinho, Codex, \& E. Demaine, 28 Dec. 2026.
 ---------------------------------------------------------
