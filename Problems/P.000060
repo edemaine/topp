@@ -26,6 +26,18 @@ achieving regularity:  scale the polygon by $s > 0$,
 rotate the polygon, etc.
 The notion generalizes to arbitrary dimensions.
 
+For the vertex centroid, there is also a local quantitative question.
+Starting from $n$ labeled points affinely spanning $\mathbb{R}^d$,
+how many moves suffice to reach any sufficiently nearby target?
+For $d\ge 2$, an unpublished note by Agarwal~\cite{a-vcm-26} gives
+an upper bound of $dn+d$ moves ($2n+2$ in the plane), improving the
+$3dn$ bound in Proposition~10 of
+\href{https://arxiv.org/abs/2607.22981v3}{Guan's preprint}.
+Each move has a positive scale factor about the centroid of the other
+points.  The moves can stay in any prescribed open neighborhood of the
+initial configuration, with the allowable target distance depending
+on that neighborhood.
+
 A more difficult variant would be to use the area centroid
 rather than the vertex centroid, in which case $m(t)$ does
 not remain on $L$, so that a vertex move would have the flavor
@@ -35,5 +47,6 @@ of pursuit of a moving target.
 * Appearances:
 * Categories: polygons
 * Entry Revision History:
-J. O'Rourke, 1 Aug. 2005; S. Gray, 15 Aug. 2005.
+J. O'Rourke, 1 Aug. 2005; S. Gray, 15 Aug. 2005;
+M. Agarwal, 28 Dec. 2026.
 ---------------------------------------------------------
