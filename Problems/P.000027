@@ -6,7 +6,8 @@ by an even number of quadrilaterals be partitioned into
 a hexahedral mesh compatible with the surface meshing?~\cite{be-ecct-99}
 * Origin: Uncertain.
 Scott Mitchell in~\cite{m-cqmsw-96}?
-* Status/Conjectures: Partially closed, Fall 2006.
+* Status/Conjectures: Settled for straight-edge meshes with nonplanar
+faces~\cite{cs-cachm-06}; open for planar faces.
 * Partial and Related Results:
 It was known that a topological hexahedral mesh
 exists~\cite{m-cqmsw-96,e-lchmg-96},
@@ -15,19 +16,20 @@ that extends quadrilateral surface meshes to hexahedral volume meshes,
 it is not known if a ``geometric'' hexahedral mesh can
 be achieved, with all cells having planar faces.
 
-A new result~\cite{cs-cachm-06} settles the practical aspects
-of the problem, but leaves one question unresolved.
-This paper provides an explicit algorithm that extends a quadrilateral 
-surface mesh
-to a hexahedral mesh, where all the hexahedra have straight segment
-edges.  
+Carbonera and Shepherd~\cite{cs-cachm-06} provide an algorithm
+that extends a quadrilateral surface mesh to a hexahedral mesh where all
+the hexahedra have edges that are straight segments.
 In a sense, these hexahedra are intermediate between the 
 topological and geometric meshes mentioned above.
 The faces are not necessarily planar, but this is not a
-crucial aspect in applications, such as fluid dynamics simulations.
+crucial aspect in some applications, such as fluid dynamics simulations.
 
-The question of whether a hexahedral mesh with planar faces
-exists remains open.
+Verhetsel~\cite[Section~6.2]{v-cthmg-24} constructs the first geometric
+hexahedral meshes with planar faces for Schneiders' pyramid and the
+octagonal spindle (tetragonal trapezohedron), preserving their
+prescribed boundary quadrangulations.
+The general question of whether a hexahedral mesh with planar faces
+always exists remains open.
 * Related Open Problems: See~\cite{be-fcm-01} 
 for extension of the flipping operation
 described in Problem~\ref{Problem.28} to quadrilateral
@@ -37,5 +39,5 @@ and hexahedral meshes.
 \cite{mo-cgc42-01}
 * Categories: meshing
 * Entry Revision History:
-J. O'Rourke, 2 Aug. 2001; 18 Feb. 2002 (thanks to D. Eppstein); J. O'Rourke, 24 Oct. 2006.
+J. O'Rourke, 2 Aug. 2001; 18 Feb. 2002 (thanks to D. Eppstein); J. O'Rourke, 24 Oct. 2006; R. Pinho \& E. Demaine, 28 Dec. 2026.
 ---------------------------------------------------------
