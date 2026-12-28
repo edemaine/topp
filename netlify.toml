@@ -1,3 +1,6 @@
 [build]
 command = "python3 TOPP.py"
 publish = "html"
+
+[build.environment]
+NODE_VERSION = "24"

@@ -7,20 +7,29 @@ hyperplanes?)
 * Origin: Uncertain, pending investigation.
 * Status/Conjectures: Open.
 * Partial and Related Results:
-For a given set $P$ of $n$ points, $S\subset P$ is a {\em $k$-set}
-if $|S|=k$ and $S=P\cap H$ for some open halfspace $H$.
-Even for points in two dimensions the problem
-remains open: The maximum number of $k$-sets as a function of $n$ and $k$
-is known to be $O(n k^{1/3})$ by a recent advance of Dey~\cite{d-ibpks-98},
-while the best lower bound
-is only slightly superlinear due to T{\'o}th~\cite{t-psmks-00}. Moreover, 
-in the halving case $k = (n-2)/2$ where $n$ is even, Nivasch~\cite{n-isc-08} improved
-T{\'o}th's lower bound with a strictly larger constant in the exponent.
+For a given set $P$ of $n$ points, $S \subset P$ is a \emph{$k$-set}
+if $|S| = k$ and $S = P \cap H$ for some open halfspace $H$.
+Even in two dimensions, the maximum number of $k$-sets is unknown.
+Dey~\cite{d-ibpks-98} proved an upper bound of $O(n k^{1/3})$ for
+$1 \le k \le n/2$, giving $O(n^{4/3})$ for halving lines (lines through
+two points leaving $(n-2)/2$ points on each side, for even $n$).
+In September 2026, an OpenAI preprint~\cite{oai-psphl-26} improved
+these bounds to $O(n k^{1/3 - \epsilon})$ for $k$-sets with
+$1 \le k \le n/2$ (Corollary~1.3) and $O(n^{4/3 - \epsilon})$ for
+halving lines (Theorem~1.1), for an absolute but nonexplicit constant
+$\epsilon > 0$ (assuming no three points are collinear). The accompanying
+Lean formalization verifies everything except the standard shallow-cutting
+reduction from the uniform $k$-level bound (Theorem~1.2) to the
+$k$-sensitive bound (Corollary~1.3).
+The best lower bounds remain far below these upper bounds:
+T{\'o}th~\cite{t-psmks-00} proved a lower bound of
+$n e^{\Omega(\sqrt{\log k})}$, and Nivasch~\cite{n-isc-08} improved the
+constant in the exponent for halving lines.
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances:
 \cite{mo-cgc42-01}
 * Categories: combinatorial geometry; point sets
 * Entry Revision History:
-J. O'Rourke, 2 Aug. 2001; J. Mallen, 14 June 2025.
+J. O'Rourke, 2 Aug. 2001; J. Mallen, 14 June 2025; R. Pinho \& E. Demaine, 16 Dec. 2026.
 ---------------------------------------------------------
