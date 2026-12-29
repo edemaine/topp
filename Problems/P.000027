@@ -8,7 +8,7 @@ a hexahedral mesh compatible with the surface meshing?~\cite{be-ecct-99}
 Scott Mitchell in~\cite{m-cqmsw-96}?
 * Status/Conjectures: Solved in December 2026 for polyhedral
 $3$-manifolds with strictly convex planar boundary quadrilaterals,
-using convex hexahedra with planar faces~\cite{c-scshm-26}.
+using convex hexahedra with planar faces~\cite{y-scshm-26}.
 * Partial and Related Results:
 It was known that a topological hexahedral mesh
 exists~\cite{m-cqmsw-96,e-lchmg-96},
@@ -31,7 +31,7 @@ hexahedral meshes with planar faces for Schneiders' pyramid and the
 octagonal spindle (tetragonal trapezohedron), preserving their
 prescribed boundary quadrangulations.
 
-In December 2026, the PolyHex project~\cite{c-scshm-26} proved (with a
+In December 2026, Yu~\cite{y-scshm-26} proved (with a
 Lean formalization) that a compact, connected, simply connected
 polyhedral $3$-manifold in $\R^3$ whose boundary is tiled face-to-face
 by strictly convex planar quadrilaterals admits a compatible mesh of
