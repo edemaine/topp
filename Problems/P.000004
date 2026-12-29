@@ -7,9 +7,13 @@ For example, one standard setting~\cite{es-cufop-00,aps-sugo-08}
 considers convex objects of constant description complexity with a
 bounded ratio of circumradius to inradius.
 * Origin: Uncertain, pending investigation.
-* Status/Conjectures: Open.
-Conjectured to be nearly quadratic, e.g., $O(n^{2+\epsilon})$
-for any $\epsilon > 0$.
+* Status/Conjectures: Open in general.
+For the standard convex setting above, Yutong Ai~\cite[Theorem~1]{ai-nqfat-26}
+gives a proof of the conjectured $O(n^{2+\epsilon})$ bound for every
+$\epsilon>0$ in a preprint with a Lean~4 formalization.
+The result assumes uniformly bounded fatness and bounded total
+semialgebraic description complexity per body, including any supplied
+boundary patches. No general position assumption is required.
 * Partial and Related Results:
 In $\R^3$, an $O(n^{2+\epsilon})$ bound (for any $\epsilon > 0$) is
 known for the union of:
@@ -22,14 +26,6 @@ known for the union of:
       bounded below by a fixed positive constant, and hence also $n$
       cubes of arbitrary side lengths~\cite{es-uft3d-09}.
 \end{itemize}
-A preprint by Ai~\cite[Theorem~1]{ai-nqfat-26} reports the conjectured
-$O(n^{2+\epsilon})$ bound for compact convex bodies with nonempty
-interior, uniformly bounded fatness, and bounded total semialgebraic
-description complexity per body (including any supplied patches).
-The bound counts geometric vertices, edges, and faces of a refinement
-of the union boundary without counting coincident pieces repeatedly.
-No general position assumption is made.
-
 In $\R^2$, the analogous nearly linear bound $O(n^{1+\epsilon})$ (for
 any $\epsilon > 0$) holds for the union of $n$ fat convex objects of
 constant description complexity~\cite{es-cufop-00}.
