@@ -52,6 +52,7 @@ partition (and gave $92$- and $68$-piece partitions achieving $1.29573$
 and $1.29933$, respectively), and proved Damian and
 O'Rourke's conjecture that the infimum over all finite convex
 partitions of the square is $\gamma^* \approx 1.28868$ and is not attained.
+This theorem and the three explicit partitions are formalized in Lean~\cite{k-oarcps-26}.
 
 When pieces may be nonconvex and have curved boundaries, Damian and
 O'Rourke~\cite{do-prpcp2-04} attain the optimal circularity
@@ -59,5 +60,5 @@ $(1+\sqrt{2})/2 \approx 1.20711$ for the square with a $13$-piece partition
 (and $1.5$ for the equilateral triangle with $4$ pieces).
 * Categories: packing, meshing
 * Entry Revision History:
-J. O'Rourke, 16 Aug. 2004; R. Pinho \& E. Demaine, 17 Dec. 2026; Kish.\ \& E. Demaine, 28 Dec. 2026.
+J. O'Rourke, 16 Aug. 2004; R. Pinho \& E. Demaine, 17 Dec. 2026; Kish.\ \& E. Demaine, 29 Dec. 2026.
 ---------------------------------------------------------
