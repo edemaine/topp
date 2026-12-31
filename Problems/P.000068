@@ -20,8 +20,9 @@ What is the computational complexity of solving an instance of this problem?
 * Origin: Version posed by O'Rourke at the
 2005 \emph{Canadian Conference on Computational Geometry}~\cite{do-op05-06},
 and subsequently substantially developed and embellished in~\cite{bbddefkst-orcp-07}.
-* Status/Conjectures: Solved: proved NP-complete by Luka Uljaj~\cite{u-sflrrd-26}
-(for Hamiltonian paths; Hamiltonian cycles remain open).
+* Status/Conjectures: Solved. Deciding existence is NP-complete for
+Hamiltonian paths (Uljaj~\cite{u-sflrrd-26}) and Hamiltonian
+cycles~\cite{n-hcrd-26,k-nrhc-26}, even on square boards~\cite{h-fcrrd-26}.
 * Motivation:
 This problem was inspired by van Deventer's
 ``Rolling block mazes''~\cite{vD-rbm-04}.
@@ -53,8 +54,24 @@ a standard die admits a Hamiltonian path on a fully labeled rectangle is
 NP-complete, either with a free start or with an upper-left corner start
 (with free or prescribed initial orientation), accompanied by a
 Lean formalization.
-The complexity of deciding whether a fully labeled rectangle admits a
-rollable Hamiltonian cycle remains open.
+Two subsequent works~\cite{n-hcrd-26,k-nrhc-26} adapt Uljaj's construction
+to prove NP-completeness for Hamiltonian cycles on fully labeled rectangles.
+The closing roll must restore the initial orientation of the die.
+
+Hadfield~\cite{h-fcrrd-26} gives a solution-preserving reduction for
+both paths and cycles on fully labeled squares. Finding a first route
+and finding another given one are both ASP-complete. Given a valid route,
+deciding whether another exists is NP-complete and testing uniqueness
+is coNP-complete. Counting distinct routes (as undirected edge sets)
+is \#P-complete. These complexity results hold even if the die may
+spin freely about its vertical axis between rolls.
+
+For ordinary rolls with full return, Hadfield~\cite{h-fcrrd-26}
+shows by exhaustive computation for the smaller squares that the
+smallest square admitting two distinct cycles has side length~$12$.
+On any fully labeled rectangle the symmetric difference of two
+distinct cycles contains at least twelve edges, and the $12 \times 12$
+example attains this bound.
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances: \cite{do-op05-06}; see above.
@@ -62,5 +79,6 @@ rollable Hamiltonian cycle remains open.
 combinatorial geometry
 * Entry Revision History:
 J. O'Rourke, 17 Jul 2007; 2 Feb 2012;
-R. Pinho, L. Uljaj, \& E. Demaine, 11 Dec. 2026.
+R. Pinho, L. Uljaj, \& E. Demaine, 11 Dec. 2026;
+S. Hadfield, 30 Dec. 2026.
 ---------------------------------------------------------
