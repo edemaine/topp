@@ -6,16 +6,18 @@ Given an arbitrary polygon, transform it by a finite sequence of
 A \emph{vertex-centroid move} is a translation of
 a vertex $v$ along the line $vm$, where $m$ is the
 centroid of the vertices of the polygon, i.e.,
-$1/n$-th of the sum of the vertex coordinates.
+$1/n$th of the sum of the vertex coordinates.
 Vertices may move only one at a time, but in any
 order and any number of times.
 * Origin: Steve Gray, 2003.
-* Status/Conjectures: Solved for simple polygons in a preprint.
-Guan~\cite[Theorem~1 and Corollary~2]{g-eruVAC-26} shows that a simple
-polygon can be made regular by finitely many vertex-centroid moves,
-with simplicity and orientation preserved throughout.
-The moves can keep each moving vertex on the same side of the
-centroid of the other vertices.
+* Status/Conjectures: Solved, October 2026.
+Guan~\cite[Theorem~1 and Corollary~2]{g-eruvac-26} proves that any two
+simple labeled $n$-gons of the same orientation can be transformed into
+each other by finitely many positive vertex-centroid moves (each keeping
+the moving vertex on the same side of the centroid of the other
+vertices) while preserving simplicity, with straight angles allowed.
+In particular, every simple polygon can be made regular (even using only
+inward moves, or only outward moves).
 * Partial and Related Results:
 Let $v(t)$ and $m(t)$ be the positions of
 the moving vertex and centroid as a function of time $t$,
@@ -23,24 +25,42 @@ where $t$ runs from $0$ to $1$ during the vertex translation.
 Let $L$ be the line containing $v(0) m(0)$.
 As $v(t)$ moves on $L$, $m(t)$ remains on $L$.
 
-Guan also studies labeled configurations without a simplicity
-constraint. If a vertex at the centroid is immobile, collinear
-configurations stay collinear. All noncollinear configurations
-can be made regular~\cite[Corollary~2]{g-eruVAC-26}.
+For $n=3$, a triangle can be made equilateral in two moves.
+For arbitrary labeled planar configurations without a simplicity
+constraint, Guan~\cite[Corollary~2]{g-eruvac-26} shows that, if a vertex
+coinciding with the centroid (where the line $vm$ is undefined) may move
+along any line, then every configuration can be made regular, while if
+such a vertex cannot move, then a configuration can be made regular if
+and only if it is not collinear (using inward-only or outward-only
+moves).  Guan~\cite[Propositions~10 and~11]{g-eruvac-26} also shows that
+generic planar regularization requires at least $2n-4$ moves (and
+generic targets in $\mathbb{R}^d$ require at least $dn$ moves), while
+any target sufficiently close to an affinely spanning configuration in
+$\mathbb{R}^d$ is reachable in at most $3dn$ positive moves staying
+inside a prescribed neighborhood.
 
 One could set many other transformational goals besides
 achieving regularity:  scale the polygon by $s > 0$,
 rotate the polygon, etc.
 The notion generalizes to arbitrary dimensions.
+Guan~\cite[Theorems~1 and~8]{g-eruvac-26} achieves exact reachability
+to any target simple polygon of the same orientation, and in
+$\mathbb{R}^d$ to any affinely spanning configuration for $n \ge d+2$
+(or of the same simplex orientation for $n = d+1$); inward-only or
+outward-only moves reach any such target up to translation and positive
+scaling.
 
-A more difficult variant would be to use the area centroid
-rather than the vertex centroid, in which case $m(t)$ moves as the vertex moves.
-Guan's theorem also covers moves along the changing direction
-to the area centroid~\cite[Theorem~1]{g-eruVAC-26}.
+A more difficult variant uses the area centroid
+rather than the vertex centroid, in which case $m(t)$ does
+not remain on $L$, so that a vertex move has the flavor
+of pursuit of a moving target.
+Guan~\cite[Theorem~1]{g-eruvac-26} shows that the same exact
+reachability and one-sided shape control results hold for flows
+toward or away from the instantaneous area centroid.
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances:
 * Categories: polygons
 * Entry Revision History:
-J. O'Rourke, 1 Aug. 2005; S. Gray, 15 Aug. 2005.
+J. O'Rourke, 1 Aug. 2005; S. Gray, 15 Aug. 2005; R. Pinho \& E. Demaine, 31 Dec. 2026.
 ---------------------------------------------------------
