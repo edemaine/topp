@@ -17,5 +17,5 @@ metadata:
 #- topp.bib
 #- geom.bib
 
-html-math-method:
-  method: katex
+filters:
+  - render-math.lua

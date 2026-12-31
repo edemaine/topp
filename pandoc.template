@@ -24,12 +24,13 @@ $endif$
     ul > li > p:last-child { margin-bottom: 0; }
     figure { text-align: center; }
     figcaption { text-align: left; }
+    span.smallcaps { font-variant: small-caps; }
   </style>
 $for(css)$
   <link rel="stylesheet" href="$css$">
 $endfor$
-$if(math)$
-  $math$
+$if(katex)$
+  <link rel="stylesheet" href="katex/katex.min.css">
 $endif$
 $for(header-includes)$
   $header-includes$

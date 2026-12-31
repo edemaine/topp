@@ -237,13 +237,8 @@ FUNCTION {format.title}
 { title empty$
     { "" }
     { url empty$
-        { }
-        { "\htmladdnormallink{" }
-      if$
-      title "t" change.case$
-      url empty$
-        { }
-        { * "}{" * url * "}" * }
+        { title "t" change.case$ }
+        { "\href{" url * "}{" * title "t" change.case$ * "}" * }
       if$
     }
   if$
@@ -292,7 +287,14 @@ FUNCTION {format.date}
 }
 
 FUNCTION {format.btitle}
-{ title emphasize
+{ title empty$
+    { "" }
+    { url empty$
+        { title emphasize }
+        { "\href{" url * "}{" * title emphasize * "}" * }
+      if$
+    }
+  if$
 }
 
 FUNCTION {tie.or.space.connect}

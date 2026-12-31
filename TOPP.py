@@ -1,18 +1,16 @@
 #!/usr/bin/env python3
 
-import fileinput, glob, os, re, shutil, subprocess, sys, warnings
+import fileinput, glob, os, re, subprocess, sys, warnings
 from collections import UserDict, UserList
 import remove_url_spaces
 
-home_url = "http://cs.smith.edu/~orourke/TOPP/"
-public_html = "/Users/orourke/public_html/TOPP/"
 front_page_links_to_problems = 1
 warning_file = open ("warnings", "w+", encoding="utf-8")
 #latex2html = "/Users/edemaine/Packages/bin/latex2html"
 #if not os.path.exists (latex2html): latex2html = "latex2html"
 pandoc = 'pandoc'
 #latex = 'latex'
-latex = ['pdflatex']
+latex = ['pdflatex', '-interaction=nonstopmode']
 bibtex = ['bibtex']
 
 ## Netlify
@@ -33,10 +31,8 @@ def main ():
   make_category_list (problems, "tex/category_list.tex")
   subprocess.run ([*latex, 'master'], check=True)
   find_cites (problems, "master.aux")
-  # BibTeX can write a usable bibliography while reporting errors in individual entries.
   run ([*bibtex, 'master'],
-       "Warning", "Error", "couldn't open", "Repeated", "^ : ", "^I", "You're",
-       check=False)
+       "Warning", "Error", "couldn't open", "Repeated", "^ : ", "^I", "You're")
   remove_url_spaces.replace_file ("master.bbl")
   bibitems = grab_bibitems ("master.bbl")
   make_problems_latex (problems, "tex/problems.tex", "tex", bibitems)
@@ -47,11 +43,34 @@ def main ():
   #run ("cp master.tex Welcome.tex")
   #run ("cp master.aux Welcome.aux")
 
+  os.makedirs('html', exist_ok=True)
+  # Pandoc reads and writes files, leaving its two standard streams free
+  # for the Lua filter to talk directly to the same KaTeX process on each page.
+  with subprocess.Popen(['node', 'render-math.mjs'], stdin=subprocess.PIPE,
+                        stdout=subprocess.PIPE) as renderer:
+    make_html(problems, bibitems, renderer)
+  if renderer.returncode:
+    raise subprocess.CalledProcessError(renderer.returncode, renderer.args)
+
+  run (['cp', 'master.pdf', 'html/'])
+  run (['cp', 'Problems/problem.template', 'html/'])
+  run (['ln', '-f', '-s', 'index.html', 'html/Welcome.html']) # backward compatibility
+  run (['chmod', '-R', 'a+rX', 'html'], check=False)
+  #run ("chgrp -R topp Welcome && chmod -R g+rwX Welcome")
+
+  if warning_file.tell () > 0:
+    warning_file.flush ()
+    warning_file.seek (0)
+    sys.stderr.write (warning_file.read ())
+    print ("*** Warnings from TOPP.py are shown above and saved in 'warnings'. ***", file=sys.stderr)
+    sys.exit (1)
+
+def make_html(problems, bibitems, renderer):
   header = '\\section*{\\href{./}{The Open Problems Project}}\n\n'
   #footer = "The Open Problems Project - %s" % time.strftime ("%B %d, %Y")
   #os.system ("%s -noreuse -split 4 -toc_depth 3 -link 0 -image_type gif -no_math -html_version 3.2,math,latin1,unicode -local_icons -accent_images=normalsize -nofootnode -address '%s' -init_file dot_latex2html-init -custom_titles Welcome.tex" % (latex2html, footer))
         ## -no_navigation
-  if not os.path.isdir('html'): os.mkdir('html')
+  os.makedirs('html', exist_ok=True)
   for probnum in problems.problem_numbers ():
     problem = problems[probnum]
     prefix = header
@@ -59,10 +78,10 @@ def main ():
       prefix += '\\textbf{Next:} \\href{P%d.html}{%s}\n\n' % (probnum+1, problems[probnum+1].text_with_number_focus())
     if probnum-1 in problems:
       prefix += '\\textbf{Previous:} \\href{P%d.html}{%s}\n\n' % (probnum-1, problems[probnum-1].text_with_number_focus())
-    run_pandoc('tex/P%s.tex' % probnum, 'html/P%s.html' % probnum,
+    run_pandoc(renderer, 'tex/P%s.tex' % probnum, 'html/P%s.html' % probnum,
       'TOPP: ' + problem.text_with_number_focus(), prefix)
 
-  run_pandoc('tex/problems_by_number.tex', 'html/problems_by_number.html',
+  run_pandoc(renderer, 'tex/problems_by_number.tex', 'html/problems_by_number.html',
     'TOPP: Numerical List of All Problems', header)
 
   with open('tex/index_bib.tex', 'w', encoding='utf-8') as indexbib:
@@ -74,27 +93,13 @@ def main ():
       'cat', 'author.tex', 'intro.tex', 'tex/categorized_problem_list.tex',
       'tex/index_bib.tex', 'acknowledgments.tex'
     ], stdout=index, check=True)
-  run_pandoc('tex/index.tex', 'html/index.html',
+  run_pandoc(renderer, 'tex/index.tex', 'html/index.html',
     'TOPP: The Open Problems Project', '\\section*{The Open Problems Project}')
   # + '''
   #<h2>edited by <a href="http://erikdemaine.org/">Erik D. Demaine</a>, <a href="http://www.ams.sunysb.edu/~jsbm/">Joseph~S.~B.~Mitchell</a>, <a href="
   #''')
 
   #run ("cp master.ps master.pdf Welcome/")
-  run (['cp', 'master.pdf', 'html/'])
-  run (['cp', 'Problems/problem.template', 'html/'])
-  run (['ln', '-f', '-s', 'index.html', 'html/Welcome.html']) # backward compatibility
-  run (['chmod', '-R', 'a+rX', 'html'], check=False)
-  #run ("chgrp -R topp Welcome && chmod -R g+rwX Welcome")
-
-  if len (sys.argv) > 1:
-    print ("Copying files into public_html...")
-    #run ("cp -d -p Welcome/* %s" % public_html)
-    copy_files ("html/*", public_html)
-
-  if warning_file.tell () > 0:
-    print ("*** Warnings from TOPP.py are in the file 'warnings'.  Please inspect. ***")
-
 ##############################################################################
 
 class Problem (UserDict):
@@ -161,43 +166,6 @@ def run (command, *keep, check=True):
         warning_file.write (line)
   if check and process.returncode:
     raise subprocess.CalledProcessError (process.returncode, command)
-
-def copy_files (src_spec, dest_dir):
-  """Copy multiple files specified by glob pattern to target directory.
-
-  Attempts to preserve mode and modification times, and produces one unique
-  warning if this happens.
-
-  Doesn't preserve links of any kind, but that seems safest in the context
-  of LaTeX2HTML's hard links.
-
-  """
-  if not os.path.isdir (dest_dir):
-    warnings.warn ("%r is not a directory; failing to copy %r there" %
-                   (dest_dir, src_spec), TOPPWarning)
-    return
-  for src in glob.glob (src_spec):
-    dest = os.path.join (dest_dir, os.path.basename (src))
-    try:
-      shutil.copyfile (src, dest)
-      ## like shutil.copy but without preserving mode or anything
-    except OSError as e:
-      warnings.warn ("Failed to copy %r to %r: %s" % (src, dest, e),
-                     TOPPWarning)
-    else:
-      try:
-        copygroup (src, dest)
-        shutil.copymode (src, dest)
-        shutil.copystat (src, dest)
-      except OSError:
-        warnings.warn ("Unable to preserve some modes and/or modification "
-                       "times while copying %r to %r" % (src_spec, dest_dir),
-                       TOPPWarning)
-
-def copygroup (src, dest):
-  src_stat = os.stat (src)
-  dest_stat = os.stat (dest)
-  os.chown (dest, dest_stat.st_uid, src_stat.st_gid)
 
 ##############################################################################
 
@@ -317,6 +285,8 @@ def make_problems_latex (problems, outname, outdir = None, bibitems = None):
     outfile.write ("\\onebigbibfalse\n")
     outfile.write ("%end{latexonly}\n")
     outfile.write (bibitems['_commands'])
+    # Preserve master.bbl order (already sorted by BibTeX)
+    bib_order = {key: i for i, key in enumerate (bibitems)}
 
   for probnum in problems.problem_numbers ():
     if outdir: probfile = open (os.path.join(outdir, 'P%s.tex' % probnum), 'w', encoding='utf-8')
@@ -348,7 +318,7 @@ def make_problems_latex (problems, outname, outdir = None, bibitems = None):
 
     if bibitems and problem.cites:
       write (bibitems['_begin'])
-      for tag in problem.cites:
+      for tag in sorted (problem.cites, key=lambda t: bib_order.get (t, len (bib_order))):
         if tag in bibitems:
           write (bibitems[tag])
         else:
@@ -528,7 +498,7 @@ def find_cites (problems, auxfile):
       elif (match := citation_rec.match (line)):
         if problem is not None:
           problem.cites.append (match.group (1))
-        else:
+        elif match.group (1) != 'mo-cgc42-01':
           warnings.warn ("Citation %s used before a problem began; potentially dangerous" % match.group (1), TOPPWarning)
   for problem in problems.values ():
     ## Sort and remove duplicate citations
@@ -541,50 +511,51 @@ def find_cites (problems, auxfile):
 
 tempfile = 'temp.tex'
 
-def run_pandoc(infile, outfile, title, prefix = ''):
+pandoc_macros = r'''
+\renewcommand{\author}[1]{\subsubsection*{#1}}
+\renewcommand{\and}{, }
+\newenvironment{thebibliography}[1]{\section*{Bibliography}\begin{description}}{\end{description}}
+\newcommand{\newblock}{{}}
+\renewcommand{\epsilon}{\varepsilon}
+\newcommand{\etalchar}[1]{\textsuperscript{#1}}
+\newcommand{\problem}[1]{}
+\newenvironment{htmlonly}{}{}
+'''
+
+def run_pandoc(renderer, infile, outfile, title, prefix = ''):
   print ('pandoc %s -> %s' % (infile, outfile), flush=True)
   with open(infile, encoding='utf-8') as source:
-    tex = prefix + source.read()
+    tex = pandoc_macros + prefix + source.read()
   tex = re.sub(r'%begin{latexonly}(?:.|\n)*?%end{latexonly}', '', tex)
   tex = re.sub(r'\\label\s*{((Problem|Category)\.(\d+)|problems by number|categorized problem list)}', '', tex)
-  tex = re.sub(r'\\author\s*{((?:[^{}]|{[^{}]*})*)}', r'\\subsubsection*{\1}', tex)
-  tex = re.sub(r'\\and\b', ', ', tex)
   tex = re.sub(r'(Problem[\s~]*|)\\ref\s*{Problem\.(\d+)}', r'\\href{P\2.html}{\1\2}', tex)
-  tex = re.sub(r'\\htmlref\s*{([^{}]*)}\s*{Problem\.(\d+)}', r'\\href{P\2.html}{\1}', tex)
   tex = re.sub(r'\\htmlref\s*{([^{}]*)}\s*{([^{}]*)}', (lambda match: '\\href{%s}{%s}' % (match.group(2).replace(' ','_').replace('Problem.','P')+'.html', match.group(1))), tex)
-  tex = re.sub(r'\\htmladdnormallink\s*{([^{}]*)}\s*{([^{}]*)}', r'\\href{\2}{\1}', tex)
   tex = re.sub(r'\\hyperref\s*{([^{}]*)}\s*{([^{}]*)}\s*{([^{}]*)}\s*{([^{}]*)}', (lambda match: '\\href{%s}{%s}' % (match.group(4).replace(' ','_').replace('Problem.','P')+'.html', match.group(1))), tex)
-  tex = re.sub(r'\\begin\s*{thebibliography}\s*{[^{}]*}', r'''
-\\section*{Bibliography}
-\\begin{description}
-''', tex)
-  tex = re.sub(r'\\end\s*{thebibliography}', r'\\end{description}', tex)
-  tex = re.sub(r'\\newblock\b', r'', tex)
-  tex = re.sub(r'{\\etalchar{\+}}', r'+', tex)
-  tex = re.sub(r"{\\'e}", r'é', tex)
-  tex = re.sub(r"{\\'o}", r'ó', tex)
-  tex = re.sub(r'{\\"o}', r'ö', tex)
-  tex = re.sub(r'{\\"u}', r'ü', tex)
-  tex = re.sub(r'{Her}', r'Her', tex)
   cites = {}
   def bibitem(match):
-    cites[match.group(2)] = match.group(1)
-    return r'\item[\label{%s}]' % match.group(1)
+    label, key = match.group(1), match.group(2)
+    cites[key] = label
+    return r'\item[{\label{%s}[%s]}]' % (key, label)
   tex = re.sub(r'\\bibitem\s*\[([^][]*)\]\s*{([^{}]*)}', bibitem, tex)
   def cite(match):
     out = []
     for part in match.group(2).split(','):
       part = part.strip()
-      if part in cites: part = cites[part]
-      out.append('\\ref{%s}' % part)
+      if part in cites:
+        out.append(r'\href{#%s}{%s}' % (part, cites[part]))
+      else:
+        out.append(part)
     if match.group(1): out.append(match.group(1))
-    return ', '.join(out)
+    return '{}[%s]' % ', '.join(out)
   tex = re.sub(r'\\cite\s*(?:\[([^][]*)\]\s*)?{([^{}]*)}', cite, tex)
   def includegraphics(match):
     #run ("convert figs/%s.pdf html/%s.png" % (match.group(2), match.group(2)))
-    image = match.group(2) + '.png'
-    run (['cp', os.path.join('figs', image), os.path.join('html', image)])
-    return match.group(0)[:-1] + '.png}'
+    for ext in ('.svg', '.png'):
+      image = match.group(2) + ext
+      if os.path.exists (os.path.join('figs', image)):
+        run (['cp', os.path.join('figs', image), os.path.join('html', image)])
+        return match.group(0)[:-1] + ext + '}'
+    raise FileNotFoundError ("Missing figure %s (.svg or .png) in figs/" % match.group(2))
   tex = re.sub(r'\\includegraphics\s*(?:\[([^][]*)\]\s*)?{([^{}]*)}', includegraphics, tex)
   #print tex
   with open(tempfile, 'w', encoding='utf-8') as temp:
@@ -593,7 +564,7 @@ def run_pandoc(infile, outfile, title, prefix = ''):
     subprocess.run ([
       pandoc, '-d', 'pandoc.defaults', '-i', tempfile, '-o', outfile,
       '-M', 'title=' + title
-    ], check=True)
+    ], stdin=renderer.stdout, stdout=renderer.stdin, check=True)
   finally:
     os.remove(tempfile)
 

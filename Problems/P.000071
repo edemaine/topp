@@ -1,5 +1,5 @@
 * Number: 71
-* Problem: Stretch-Factor for Points in Convex Position
+* Problem: Stretch Factor for Points in Convex Position
 * Statement:
 For points $S$ in convex position
 (i.e., every point is on the hull of~$S$),
@@ -10,9 +10,19 @@ A geometric graph is a \emph{$t$-spanner}
 the shortest distance between the nodes following
 the edges of the graph is at most $t$ times the Euclidean distance
 between them.
-The constant $t$ is the \emph{stretch factor} or \emph{dilation}.
+The least such $t$ is the \emph{stretch factor} or \emph{dilation}.
 * Origin: Prosenjit Bose~\cite{do-op07-08}.
-* Status/Conjectures: Now closed: false.  [This entry awaiting updating.]
+* Status/Conjectures: Solved: false.
+Bose, Devroye, L\"offler, Snoeyink, and Verma~\cite{bdlsv-adts-11}
+constructed point sets in convex position whose Delaunay triangulation has
+stretch factor greater than $1.5810 > \pi/2 \approx 1.5708$.
+The exact worst-case stretch factor for points in convex position remains
+open, lying between $1.589484539923$~\cite{a-lbsfdt-26} and
+$1.59349860184619$~\cite{a-esfpdt-26,mcd-ramulus-26}.
+For general planar point sets, Ai~\cite{a-esfpdt-26}
+(with a Lean~4 formalization) and Mo, Cheng, and
+Ding~\cite{mcd-ramulus-26} independently determine the exact supremum,
+$1.59349860184618\ldots$ (never attained by any finite point set).
 * Partial and Related Results:
 Chew conjectured that the Delaunay triangulation
 is a $t$-spanner~\cite{c-tapga-89} for some constant~$t$.
@@ -29,12 +39,34 @@ $(\pi/2)$-spanner''~\cite[p.~470]{ns-gsn-07}.
 
 This history suggests the special case posed above.
 
-There is a new forthcoming result:~\cite{ckx-oddtp-09}.
+For points in convex position, Bose et al.~\cite{bdlsv-adts-11}
+showed that $18$ points suffice to exceed stretch factor $\pi/2 \approx 1.5708$
+and $222$ points exceed $1.5810$.
+Ai~\cite{a-lbsfdt-26} constructed a set of $262{,}144$ integer
+points in strictly convex position with an integer-certified stretch
+factor greater than $1.589484539923$.
+On the upper-bound side for convex position, Cui, Kanj, and
+Xia~\cite{ckx-oddtp-09} proved a bound of $2.33$, which Tan, Chen, and
+Jiang~\cite{tcj-rsfd-24} improved to~$1.77$.
+
+For general planar point sets, Bose et al.~\cite{bdlsv-adts-11}
+gave a lower bound of $1.5846$, which Xia and Zhang~\cite{xz-ttbs-11}
+improved to $1.5932$.
+For general upper bounds (which also apply to convex position),
+Xia~\cite{x-sfdt-13} broke the barrier of~$2$ with a bound of $1.998$, and
+Mo, Cheng, and Ding~\cite[Theorem~1]{mcd-sfpdt-26} proved a computer-assisted
+upper bound of $1.5949$, narrowing the gap to less than $0.0017$.
+In December 2026, Ai~\cite{a-esfpdt-26} (with a Lean~4
+formalization) and Mo, Cheng, and Ding~\cite{mcd-ramulus-26}
+independently determined the exact supremum to be
+$1.59349860184618\ldots$, the solution to an ODE with
+contact conditions; the same supremum holds in general position,
+and no finite Delaunay triangulation attains it.
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances: \cite{do-op07-08}.
 * Categories:
 spanners, Delaunay triangulations
 * Entry Revision History:
-J. O'Rourke, 29 Dec. 2008; 4 July 2009; 1 Apr. 2010.
+J. O'Rourke, 29 Dec. 2008; 4 July 2009; 1 Apr. 2010; R. Pinho \& E. Demaine, 12 Dec. 2026; Y. Ai \& E. Demaine, 30 Dec. 2026.
 ---------------------------------------------------------

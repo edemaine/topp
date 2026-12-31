@@ -7,6 +7,12 @@ The \emph{cost} of a matching is the total length
 of the edges in the matching.
 * Origin: Uncertain, pending investigation.
 * Status/Conjectures: Open.
+The best known exact algorithms run in $O(n^{1.5} \log^5 n)$ time for general
+planar point sets~\cite{v-dcamc-98}, and for bipartite matching in
+$O(n^2 \log^{10} n \cdot 2^{O(\alpha(\log n)^2)})$ expected
+time~\cite[Theorem~9.3]{kmrss-dpvd-20} (or $O(n^{3/2+\epsilon} \log(n\Delta))$
+time for integer coordinates in $\{1, \dots, \Delta\}^2$ and any fixed
+$\epsilon > 0$~\cite{s-sqabm-13}).
 * Partial and Related Results:
 An algorithm that achieves the minimum and runs
 in nearly $O(n^{2.5})$ time has long been available~\cite{v-ghm-89}.
@@ -19,14 +25,25 @@ $O((n/\epsilon^3) \log^6 n)$ time~\cite{va-aabnb-99}.
 A special case of considerable interest is bipartite matching,
 in which the points are red or blue and the matching connects
 points of different color.
-Here $O(n^{2+\epsilon})$ has been achieved~\cite{aes-vdsl3-99},
-and a $(1+\epsilon)$-approximation can be found in
-$O((n/\epsilon)^{1.5} \log^5 n)$ time~\cite{va-aabnb-99}.
+For exact matching, Agarwal, Efrat, and Sharir~\cite{aes-vdsl3-99} achieved
+$O(n^{2+\epsilon})$ time.
+Kaplan et al.~\cite[Theorem~9.3]{kmrss-dpvd-20} improved to expected
+time $O(n^2 \log^{10} n \cdot 2^{O(\alpha(\log n)^2)})$, where $\alpha$
+is the inverse Ackermann function.
+For integer coordinates in $\{1, \dots, \Delta\}^2$,
+Sharathkumar~\cite{s-sqabm-13} gave an exact
+$O(n^{3/2+\epsilon} \log(n\Delta))$-time algorithm for any fixed $\epsilon > 0$.
+For $(1+\epsilon)$-approximation, Varadarajan and Agarwal~\cite{va-aabnb-99}
+achieved $O((n/\epsilon)^{1.5} \log^5 n)$ time; Raghvendra and
+Agarwal~\cite{ra-nlta-20} then improved to randomized near-linear
+$n (\log^{O(1)} n) / \epsilon^{O(1)}$ time, and Agarwal, Chang, Raghvendra,
+and Xiao~\cite{acrx-dnla-22} gave a deterministic
+$n (\log^{O(1)} n) / \epsilon^{O(1)}$-time algorithm.
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances:
 \cite{mo-cgc42-01}
 * Categories: shortest paths
 * Entry Revision History:
-J. O'Rourke, 2 Aug. 2001; 30 Aug. 2001; 13 Dec. 01 (thanks to M. Sharir).
+J. O'Rourke, 2 Aug. 2001; 30 Aug. 2001; 13 Dec. 01 (thanks to M. Sharir); R. Pinho \& E. Demaine, 14 Dec. 2026.
 ---------------------------------------------------------

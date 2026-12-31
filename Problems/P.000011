@@ -1,18 +1,22 @@
 * Number: 11
 * Problem: 3SUM Hard Problems
 * Statement:
-Can the class of \emph{3SUM hard} problems
-be solved in subquadratic time?
-These problems can be reduced from the problem
-of determining whether,
-given three sets of integers, $A$, $B$, and $C$ with
-total size $n$, there are elements
-$a \in A$, $b \in B$, and $c \in C$ such that $a+b=c$.
+Which \emph{3SUM-hard} geometric problems admit truly subquadratic
+algorithms, running in $O(n^{2-\epsilon})$ time for some constant
+$\epsilon > 0$?
+\emph{3SUM} asks whether three sets of numbers $A$, $B$, and
+$C$ of total size $n$ contain elements $a \in A$, $b \in B$, and
+$c \in C$ with $a+b=c$.
+A problem is \emph{3SUM-hard} if 3SUM reduces to it in subquadratic
+time~\cite{go-copcg-95}.
 * Origin: \cite{go-copcg-95}.
-* Status/Conjectures: Open.
-Subquadratic time algorithms have been found (see~\cite{gp-tdlt-14, gs-ib3kl-17, c-mlfs3-18}), 
-but it is conjectured that 3SUM is unsolvable in $O(n^{2-\epsilon})$ time, 
-even in expectation~\cite{kpp-hlb3c-16}.
+* Status/Conjectures:
+The base 3SUM problem was solved in truly subquadratic
+$O(n^{2-\epsilon})$ time in October 2026~\cite{av-tsst-26,cimy-3sms-26},
+refuting the 3SUM hypothesis (previously conjectured to hold even in
+expectation~\cite{kpp-hlb3c-16}).
+Still open for many 3SUM-hard geometric problems, such as finding three
+collinear points or computing the area of the union of $n$ triangles.
 * Motivation:
 Many fundamental geometric problems fall in this class,
 e.g., computing the area of the union of $n$ triangles.
@@ -50,12 +54,34 @@ $O\left(\frac{n^2 \lg \lg n}{\lg n}\right)$, and then Chan~\cite{c-mlfs3-18}
 shaved off a nearly logarithmic factor to obtain an 
 $O\left(\frac{n^2 \left(\lg \lg n\right)^{O(1)}}{\lg^2 n}\right)$-time algorithm.
 
-* Related Open Problems: <none>
+In October 2026, Alman and Vassilevska Williams~\cite{av-tsst-26} gave
+the first truly subquadratic algorithms for 3SUM, achieving deterministic
+$O(n^{1.9992})$ time on a word RAM for polynomially bounded integers and
+randomized (Las Vegas) $O(n^{1.998})$ expected time on a real RAM for
+real inputs.
+Shortly thereafter, Chan, Itakura, Ma, and Yu~\cite{cimy-3sms-26} gave a
+simpler randomized truly subquadratic algorithm for integer 3SUM without
+matrix multiplication, derandomized real 3SUM to deterministic
+$O(n^{1.9998})$ time on a real RAM, and obtained randomized
+$O(n^{\lceil k/2 \rceil - \epsilon_k})$-time algorithms for integer
+$k$-SUM for every odd constant $k$.
+Because 3SUM-hardness reductions go from 3SUM to the geometric problems,
+these breakthroughs do not automatically transfer to 3SUM-hard geometric
+problems unless a reverse reduction to 3SUM preserves a polynomial
+saving.
+
+* Related Open Problems:
+Problem~\ref{Problem.41} (Sorting $X+Y$): deciding whether $X+Y$ has
+$n^2$ distinct elements is 3SUM-hard~\cite{bh-pctmh-01}, and
+polyhedral 3SUM---a restricted version of 3SUM---reduces to
+$(\min,+)$ convolution on the $X+Y$
+matrix~\cite{do-op05-06,bcdehilt-ncxy-06}.
 * Reward: <none>
 * Appearances:
 \cite{mo-cgc42-01}
 * Categories: lower bounds
 * Entry Revision History:
 J. O'Rourke, 2 Aug. 2001; Jeff Erickson, 20 June 2002; E. Demaine, 7 July 2005;
-Raphael Clifford, 7 July 2011; J. Mallen, 18 June 2025.
+Raphael Clifford, 7 July 2011; J. Mallen, 18 June 2025;
+R. Pinho \& E. Demaine, 5 Dec. 2026.
 ---------------------------------------------------------
