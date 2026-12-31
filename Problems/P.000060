@@ -28,8 +28,8 @@ As $v(t)$ moves on $L$, $m(t)$ remains on $L$.
 For $n=3$, a triangle can be made equilateral in two moves.
 For arbitrary labeled planar configurations without a simplicity
 constraint, Guan~\cite[Corollary~2]{g-eruvac-26} shows that, if a vertex
-coinciding with the centroid (where the line $vm$ is undefined) may move
-along any line, then every configuration can be made regular, while if
+$v$ coinciding with the centroid $m$ (where the line $vm$ is undefined)
+may move along any line, then every configuration can be made regular, while if
 such a vertex cannot move, then a configuration can be made regular if
 and only if it is not collinear (using inward-only or outward-only
 moves).  Guan~\cite[Propositions~10 and~11]{g-eruvac-26} also shows that
