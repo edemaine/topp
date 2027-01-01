@@ -8,13 +8,14 @@ including [KaTeX](https://katex.org/) for powerful LaTeX math rendering.
 In particular, this repository builds
 [the official TOPP problem list](https://topp.openproblem.net/)
 via [Netlify](https://www.netlify.com/).
-To build locally, install Python 3.10 or later, TeX Live, Pandoc 3, Node.js 24
+To build locally, install Python 3.10 or later, TeX Live, Pandoc 3.1.1 or newer, Node.js 24
 and pnpm 10. From the repository root, run `pnpm install --frozen-lockfile`
 and then `python3 TOPP.py`. The build renders math as HTML and MathML
 and copies KaTeX styles and fonts into `html/katex`. Reading the generated
 pages requires no JavaScript.
 
-The build starts one Node process running [KaTeX](render-math.mjs).
+The build starts one [KaTeX CLI](https://katex.org/docs/cli) process
+in JSON Lines mode (`katex --jsonl`).
 For each page, Pandoc reads and writes files, so its
 [Lua filter](render-math.lua) can use standard input and output to talk
 directly to that process. Each formula becomes an HTML inline node before

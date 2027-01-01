@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 
-import fileinput, glob, os, re, subprocess, sys, warnings
+import fileinput, glob, os, re, shutil, subprocess, sys, warnings
 from collections import UserDict, UserList
+from pathlib import Path
 import remove_url_spaces
 
 front_page_links_to_problems = 1
@@ -43,10 +44,16 @@ def main ():
   #run ("cp master.tex Welcome.tex")
   #run ("cp master.aux Welcome.aux")
 
-  os.makedirs('html', exist_ok=True)
+  katex = Path('node_modules/katex')
+  assets = Path('html/katex')
+  assets.mkdir(parents=True, exist_ok=True)
+  shutil.copyfile(katex / 'dist/katex.min.css', assets / 'katex.min.css')
+  shutil.copytree(katex / 'dist/fonts', assets / 'fonts', dirs_exist_ok=True)
+  shutil.copyfile(katex / 'LICENSE', assets / 'LICENSE')
+
   # Pandoc reads and writes files, leaving its two standard streams free
   # for the Lua filter to talk directly to the same KaTeX process on each page.
-  with subprocess.Popen(['node', 'render-math.mjs'], stdin=subprocess.PIPE,
+  with subprocess.Popen(['node', 'node_modules/katex/dist/cli.js', '--jsonl'], stdin=subprocess.PIPE,
                         stdout=subprocess.PIPE) as renderer:
     make_html(problems, bibitems, renderer)
   if renderer.returncode:
