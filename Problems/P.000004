@@ -7,13 +7,13 @@ For example, one standard setting~\cite{es-cufop-00,aps-sugo-08}
 considers convex objects of constant description complexity with a
 bounded ratio of circumradius to inradius.
 * Origin: Uncertain, pending investigation.
-* Status/Conjectures: Open in general.
-For the standard convex setting above, Yutong Ai~\cite[Theorem~1]{ai-nqfat-26}
-gives a proof of the conjectured $O(n^{2+\epsilon})$ bound for every
-$\epsilon>0$ in a preprint with a Lean~4 formalization.
-The result assumes uniformly bounded fatness and bounded total
-semialgebraic description complexity per body, including any supplied
-boundary patches. No general position assumption is required.
+* Status/Conjectures: Nearly solved, December 2026~\cite{a-nqbuf-26}.
+Ai~\cite{a-nqbuf-26} proves a nearly quadratic bound of
+$O(n^{2+\epsilon})$ for every $\epsilon > 0$ (with a Lean~4
+formalization) for the standard convex semialgebraic setting above.
+The tight subpolynomial factor above $n^2$ (between
+$\Omega(n^2 \alpha(n))$ and $O(n^{2+\epsilon})$) and other definitions
+of fatness (such as locally fat nonconvex objects) remain open.
 * Partial and Related Results:
 In $\R^3$, an $O(n^{2+\epsilon})$ bound (for any $\epsilon > 0$) is
 known for the union of:
@@ -24,8 +24,22 @@ known for the union of:
 \item $n$ congruent cubes~\cite{pss-ucc3d-01};
 \item $n$ tetrahedra of arbitrary sizes whose solid angles are all
       bounded below by a fixed positive constant, and hence also $n$
-      cubes of arbitrary side lengths~\cite{es-uft3d-09}.
+      cubes of arbitrary side lengths~\cite{es-uft3d-09};
+\item $n$ compact convex bodies with uniformly bounded fatness (bounded
+      ratio of circumradius to inradius) and bounded total semialgebraic
+      description complexity per body, including any supplied boundary
+      patches, with no general position assumption and coincident
+      geometric features counted once~\cite[Theorem~1]{a-nqbuf-26} (with
+      a Lean~4 formalization).
 \end{itemize}
+For fat convex polytopes of constant description complexity in $\R^3$,
+a lower bound of $\Omega(n^2 \alpha(n))$ (where $\alpha$ is the inverse
+Ackermann function) is known~\cite{es-uft3d-09,a-nqbuf-26}.  By
+contrast, convexity is essential under the global circumradius-to-inradius
+definition alone: connected nonconvex objects of constant description
+complexity with a bounded ratio of circumradius to inradius can have
+$\Omega(n^3)$ union complexity~\cite{a-nqbuf-26}.
+
 In $\R^2$, the analogous nearly linear bound $O(n^{1+\epsilon})$ (for
 any $\epsilon > 0$) holds for the union of $n$ fat convex objects of
 constant description complexity~\cite{es-cufop-00}.
@@ -38,5 +52,5 @@ in $\R^2$ and $\R^3$, see~\cite{aps-sugo-08}.
 * Categories: combinatorial geometry
 * Entry Revision History:
 J. O'Rourke, 1 Aug. 2001; 1 Jan. 2003 (B. Aronov comment);
-R. Pinho \& E. Demaine, 4 Dec. 2026.
+R. Pinho \& E. Demaine, 4 Dec. 2026; Y. Ai \& E. Demaine, 1 Jan. 2027.
 ---------------------------------------------------------
