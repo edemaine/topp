@@ -45,7 +45,10 @@ at least $2n-4$ moves and reaching a generic target in $\mathbb{R}^d$
 requires at least $dn$ moves, while a full-dimensional starting
 configuration in $\mathbb{R}^d$ can reach any sufficiently close target
 in at most $3dn$ positive moves staying inside a prescribed
-neighborhood.
+neighborhood.  Agarwal~\cite{a-vcm-26} improves this local upper bound
+to $dn+d$ positive moves ($2n+2$ in the plane), again staying inside any
+prescribed open neighborhood of the starting configuration, and gives an
+explicit neighborhood radius and path-following move bound.
 
 One could set many other transformational goals besides
 achieving regularity:  scale the polygon by $s > 0$,
@@ -72,5 +75,5 @@ area centroid $m(t)$.
 * Appearances:
 * Categories: polygons
 * Entry Revision History:
-J. O'Rourke, 1 Aug. 2005; S. Gray, 15 Aug. 2005; R. Pinho \& E. Demaine, 31 Dec. 2026.
+J. O'Rourke, 1 Aug. 2005; S. Gray, 15 Aug. 2005; R. Pinho, M. Agarwal, \& E. Demaine, 31 Dec. 2026.
 ---------------------------------------------------------
