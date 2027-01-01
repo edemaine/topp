@@ -285,6 +285,8 @@ def make_problems_latex (problems, outname, outdir = None, bibitems = None):
     outfile.write ("\\onebigbibfalse\n")
     outfile.write ("%end{latexonly}\n")
     outfile.write (bibitems['_commands'])
+    # Preserve master.bbl order (already sorted by BibTeX)
+    bib_order = {key: i for i, key in enumerate (bibitems)}
 
   for probnum in problems.problem_numbers ():
     if outdir: probfile = open (os.path.join(outdir, 'P%s.tex' % probnum), 'w', encoding='utf-8')
@@ -316,7 +318,7 @@ def make_problems_latex (problems, outname, outdir = None, bibitems = None):
 
     if bibitems and problem.cites:
       write (bibitems['_begin'])
-      for tag in problem.cites:
+      for tag in sorted (problem.cites, key=lambda t: bib_order.get (t, len (bib_order))):
         if tag in bibitems:
           write (bibitems[tag])
         else:

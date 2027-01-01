@@ -6,47 +6,74 @@ Given an arbitrary polygon, transform it by a finite sequence of
 A \emph{vertex-centroid move} is a translation of
 a vertex $v$ along the line $vm$, where $m$ is the
 centroid of the vertices of the polygon, i.e.,
-$1/n$-th of the sum of the vertex coordinates.
+$1/n$th of the sum of the vertex coordinates.
 Vertices may move only one at a time, but in any
 order and any number of times.
 * Origin: Steve Gray, 2003.
-* Status/Conjectures: Open.
+* Status/Conjectures: Solved, October 2026~\cite{g-eruvac-26}.
+Every simple polygon can be made regular by finitely many
+vertex-centroid moves while preserving simplicity (with straight angles
+allowed), even using only inward moves or only outward moves.  The
+global number of moves remains open in general; generically at least
+$2n-4$ moves are needed.
 * Partial and Related Results:
 Let $v(t)$ and $m(t)$ be the positions of
 the moving vertex and centroid as a function of time $t$,
 where $t$ runs from $0$ to $1$ during the vertex translation.
 Let $L$ be the line containing $v(0) m(0)$.
 As $v(t)$ moves on $L$, $m(t)$ remains on $L$.
+The notion generalizes to arbitrary dimensions.
 
 For $n=3$, a triangle can be made equilateral in two moves.
-Already for $n=4$ the situation is less clear.
+For any $n \ge 3$, Guan~\cite[Theorem~1]{g-eruvac-26} proves that every
+simple polygon can be made regular by finitely many positive
+vertex-centroid moves (each keeping the moving vertex on the same side
+of the centroid of the other vertices) while preserving simplicity, with
+straight angles allowed; in fact, inward-only moves suffice, as do
+outward-only moves, even when a vertex $v$ coinciding with the centroid
+$m$ (where the line $vm$ is undefined) cannot move.  If the polygon may
+be self-intersecting or degenerate (with no simplicity constraint during
+the motion), Guan~\cite[Corollary~2]{g-eruvac-26} shows that, if a
+vertex coinciding with the centroid may move along any line, then every
+polygon can be made regular (in its original vertex order), while if
+such a vertex cannot move, then a polygon can be made regular if and
+only if its vertices are not collinear, in which case inward-only or
+outward-only moves suffice.  Regarding the number of moves (when a
+vertex at the centroid cannot move), Guan~\cite[Propositions~10
+and~11]{g-eruvac-26} shows that generic planar regularization requires
+at least $2n-4$ moves and reaching a generic target in $\mathbb{R}^d$
+requires at least $dn$ moves, while a full-dimensional starting
+configuration in $\mathbb{R}^d$ can reach any sufficiently close target
+in at most $3dn$ positive moves staying inside a prescribed
+neighborhood.  Agarwal~\cite{a-vcm-26} improves this local upper bound
+to $dn+d$ positive moves ($2n+2$ in the plane), again staying inside any
+prescribed open neighborhood of the starting configuration, and gives an
+explicit neighborhood radius and path-following move bound.
 
 One could set many other transformational goals besides
 achieving regularity:  scale the polygon by $s > 0$,
 rotate the polygon, etc.
-The notion generalizes to arbitrary dimensions.
+Even when a vertex at the centroid cannot move, Guan~\cite[Theorems~1
+and~8]{g-eruvac-26} achieves exact reachability between any two simple
+labeled $n$-gons of the same orientation (preserving simplicity, with
+straight angles allowed), and in $\mathbb{R}^d$ between any two
+full-dimensional configurations of $n \ge d+2$ points (or of the same
+simplex orientation for $n = d+1$); inward-only or outward-only moves
+reach any such target up to translation and positive scaling.
 
-For the vertex centroid, there is also a local quantitative question.
-Starting from $n$ labeled points affinely spanning $\mathbb{R}^d$,
-how many moves suffice to reach any sufficiently nearby target?
-For $d\ge 2$, an unpublished note by Agarwal~\cite{a-vcm-26} gives
-an upper bound of $dn+d$ moves ($2n+2$ in the plane), improving the
-$3dn$ bound in Proposition~10 of
-\href{https://arxiv.org/abs/2607.22981v3}{Guan's preprint}.
-Each move has a positive scale factor about the centroid of the other
-points.  The moves can stay in any prescribed open neighborhood of the
-initial configuration, with the allowable target distance depending
-on that neighborhood.
-
-A more difficult variant would be to use the area centroid
+A more difficult variant uses the area centroid
 rather than the vertex centroid, in which case $m(t)$ does
-not remain on $L$, so that a vertex move would have the flavor
+not remain on $L$, so that a vertex move has the flavor
 of pursuit of a moving target.
+Guan~\cite[Theorem~1]{g-eruvac-26} shows that the same exact
+reachability and one-sided shape control results for simple polygons
+hold when each move follows a (generally curved) pursuit trajectory
+whose velocity always points directly toward or away from the current
+area centroid $m(t)$.
 * Related Open Problems: <none>
 * Reward: <none>
 * Appearances:
 * Categories: polygons
 * Entry Revision History:
-J. O'Rourke, 1 Aug. 2005; S. Gray, 15 Aug. 2005;
-M. Agarwal, 28 Dec. 2026.
+J. O'Rourke, 1 Aug. 2005; S. Gray, 15 Aug. 2005; R. Pinho, M. Agarwal, \& E. Demaine, 31 Dec. 2026.
 ---------------------------------------------------------
