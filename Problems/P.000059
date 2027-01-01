@@ -10,7 +10,9 @@ circularity near $1$, and noncircular pieces have circularity greater
 than $1$.  An optimal partition minimizes the maximum ratio over all
 pieces in the partition.
 * Origin: \cite{do-prpcp1-03}
-* Status/Conjectures: Open.
+* Status/Conjectures: Solved in December 2026 by Kish.~\cite{k-oarcps-26}:
+the infimum circularity over all finite convex partitions of a square is
+$\gamma^* \approx 1.28868$, and is not attained by any finite partition.
 * Motivation: This is a type of ``fat'' partition.
 * Partial and Related Results:
 It is known from~\cite{do-prpcp1-03} that the equilateral triangle
@@ -19,10 +21,13 @@ circularity of $1.5$, and that for
 all regular $k$-gons, for $k \ge 5$, 
 the one-piece partition is optimal.
 The square is a difficult intermediate case.
-It is known that the optimal ratio lies in the
-narrow interval
-$[1.28868, 1.29950]$.
-The upper bound is established by the $92$-piece partition shown
+Damian and O'Rourke~\cite{do-prpcp1-03} showed that the optimal ratio
+lies in the narrow interval
+$[1.28868, 1.29950]$, where the lower bound is the unique solution
+$\gamma^* \approx 1.28868$ to
+$\gamma^* = \frac{1 + \tan(\theta^*/2)}{\sqrt{2}} = \frac{1}{4} + \csc^2 \theta^*$
+for $\theta^* \in (0, 90^\circ]$.
+Their upper bound is established by the $92$-piece partition shown
 in Figure~\ref{stainedglass}.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%Figure Begin
 \begin{figure}[htbp]
@@ -37,11 +42,23 @@ equilateral triangle case, no finite partition achieves the
 optimal ratio, but rather optimality can be approached as
 closely as desired as the number of pieces goes to infinity.
 
+In October 2026, Kriebel~\cite{k-scrfr-26} improved the
+upper bound to $1.29552$ with a $121$-piece partition and reported a
+proof that the boundary of the square can be covered with ratios
+arbitrarily close to the lower bound, leaving the interior open.
+In December 2026, Kish.~\cite{k-oarcps-26} further
+improved the upper bound to $1.28910$ via an explicit $1169$-piece
+partition (and gave $92$- and $68$-piece partitions achieving $1.29573$
+and $1.29933$, respectively), and proved Damian and
+O'Rourke's conjecture that the infimum over all finite convex
+partitions of the square is $\gamma^* \approx 1.28868$ and is not attained.
+This theorem and the three explicit partitions are formalized in Lean~\cite{k-oarcps-26}.
+
 When pieces may be nonconvex and have curved boundaries, Damian and
 O'Rourke~\cite{do-prpcp2-04} attain the optimal circularity
 $(1+\sqrt{2})/2 \approx 1.20711$ for the square with a $13$-piece partition
 (and $1.5$ for the equilateral triangle with $4$ pieces).
 * Categories: packing, meshing
 * Entry Revision History:
-J. O'Rourke, 16 Aug. 2004; R. Pinho \& E. Demaine, 17 Dec. 2026.
+J. O'Rourke, 16 Aug. 2004; R. Pinho \& E. Demaine, 17 Dec. 2026; Kish.\ \& E. Demaine, 29 Dec. 2026.
 ---------------------------------------------------------
