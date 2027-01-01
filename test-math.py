@@ -5,19 +5,23 @@ import subprocess
 import tempfile
 
 
-def page(source):
+def page(source, *, expect_error=None):
   # Use Markdown so Pandoc passes TeX macro definitions through to KaTeX.
   infile.write_text(source, encoding='utf-8')
-  subprocess.run(['pandoc', '-d', 'pandoc.defaults', '-f', 'markdown',
-                  '-i', infile, '-o', outfile, '-M', 'title=Test'],
-                 stdin=renderer.stdout, stdout=renderer.stdin, timeout=20, check=True)
+  result = subprocess.run(['pandoc', '-d', 'pandoc.defaults', '-f', 'markdown',
+                           '-i', infile, '-o', outfile, '-M', 'title=Test'],
+                          stdin=renderer.stdout, stdout=renderer.stdin, timeout=20,
+                          check=expect_error is None, stderr=subprocess.PIPE if expect_error else None)
+  if expect_error:
+    assert result.returncode and expect_error in result.stderr, result.stderr
+    return
   return outfile.read_text(encoding='utf-8')
 
 
 css = 'href="katex/katex.min.css"'
 with (
   tempfile.TemporaryDirectory(dir='.') as folder,
-  subprocess.Popen(['node', 'render-math.mjs'], stdin=subprocess.PIPE,
+  subprocess.Popen(['node', 'node_modules/katex/dist/cli.js', '--jsonl'], stdin=subprocess.PIPE,
                    stdout=subprocess.PIPE) as renderer,
 ):
   # Relative paths work with both Cygwin Python and Windows Pandoc.
@@ -48,5 +52,8 @@ $$x < y
     assert f'<annotation encoding="application/x-tex">{tex}</annotation>' in result
     assert '<mn>2</mn>' in result and '<mn>3</mn>' in result
     assert '<mn>777</mn>' not in result
+  # A JSONL error reply must fail the page without killing the worker.
+  page(r'$\unknownCommand$', expect_error=b'unknownCommand')
+  assert '<mn>789</mn>' in page('$789$')
 
 assert renderer.returncode == 0

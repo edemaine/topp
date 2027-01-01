@@ -1,21 +1,19 @@
--- TOPP.py connects these streams to one Node process for the whole build.
--- Escape percent and line breaks so each request and response stays on one
--- line, even for multi-line equations.
+-- TOPP.py connects these streams to a single katex --jsonl process.
 local used = false
 
 local function render(m)
+  local options = {displayMode = m.mathtype == "DisplayMath", strict = "ignore"}
   if not used then
-    io.stdout:write("reset\n")
+    -- Reset once per page. Omit macros later so \gdef survives within it.
+    options.macros = {}
     used = true
   end
-  -- Node readline also splits on Unicode line and paragraph separators.
-  local tex = m.text:gsub("%%", "%%25"):gsub("\n", "%%0A"):gsub("\r", "%%0D")
-                    :gsub("\u{2028}", "%%E2%%80%%A8"):gsub("\u{2029}", "%%E2%%80%%A9")
-  io.stdout:write(m.mathtype, " ", tex, "\n")
+  io.stdout:write(pandoc.json.encode({tex = m.text, options = options}), "\n")
   io.stdout:flush()
   local line = assert(io.stdin:read("*l"), "KaTeX renderer stopped")
-  local html = line:gsub("%%0A", "\n"):gsub("%%0D", "\r"):gsub("%%25", "%%")
-  return pandoc.RawInline("html", html)
+  local reply = pandoc.json.decode(line)
+  if reply.error then error(reply.error.message, 0) end
+  return pandoc.RawInline("html", assert(reply.output, "Missing KaTeX output"))
 end
 
 -- Preserve plain TeX in image alt text instead of stripping raw HTML.
