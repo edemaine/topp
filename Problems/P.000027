@@ -47,6 +47,19 @@ that splits each boundary quadrilateral along one diagonal and makes no
 other boundary changes.
 Strict convexity is necessary when each prescribed quadrilateral must
 be a facet of a convex hexahedron.
+
+In concurrent work, Lin and Xu~\cite{lx-ecbaghm-26} gave a different
+construction with a uniform bound for one family of solids.
+They proved (with a Lean formalization) that every \emph{convex bicuboid},
+a convex polyhedron whose boundary is tiled face-to-face by ten strictly
+convex planar quadrilaterals with the connectivity of the boundary of two
+cubes glued along a face, admits such a mesh with at most $488$ hexahedra,
+even when the four vertices of the glued face are not coplanar.
+They also give a written proof, formalized only in part, of meshes with
+exactly $385F/2$ hexahedra for strictly star-shaped solids with an even
+number $F$ of boundary quadrilaterals, and with at most
+$73{,}920\,T + 3{,}850\,F$ hexahedra for the solids and tetrahedralizations
+in Yu's bound above.
 * Related Open Problems: See~\cite{be-fcm-01} 
 for extension of the flipping operation
 described in Problem~\ref{Problem.28} to quadrilateral
@@ -56,5 +69,5 @@ and hexahedral meshes.
 \cite{mo-cgc42-01}
 * Categories: meshing
 * Entry Revision History:
-J. O'Rourke, 2 Aug. 2001; 18 Feb. 2002 (thanks to D. Eppstein); J. O'Rourke, 24 Oct. 2006; R. Pinho, Z. Yu, \& E. Demaine, 28 Dec. 2026.
+J. O'Rourke, 2 Aug. 2001; 18 Feb. 2002 (thanks to D. Eppstein); J. O'Rourke, 24 Oct. 2006; R. Pinho, Z. Yu, \& E. Demaine, 28 Dec. 2026; H. Lin \& R. Xu, 1 Jan. 2027.
 ---------------------------------------------------------
